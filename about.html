@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方法与局限 · Flow/Diffusion 调研</title><meta name="description" content="调研方法、证据分级与已知局限。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="vol1.html" class="">卷一</a>
+<a href="vol2.html" class="">卷二</a>
+<a href="cross.html" class="">横切</a>
+<a href="search.html" class="">检索</a>
+<a href="about.html" class="on">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<header class="hero" style="padding:52px 0 20px"><div class="wrap"><h1 style="font-size:34px">方法与局限</h1>
+<p class="lead" style="font-size:16px">这份调研怎么做的、证据怎么分级、哪些地方不可靠。</p></div></header>
+<main class="wrap"><div class="prose">
+<p>这份调研的目标不是「列全所有论文」，而是给出一条可读的技术脉络：flow matching / diffusion 如何在数学上统一、在工程上加速、在六个应用域落地，以及多模态视觉在 2025–2027 年的七个方向（统一模型、OCR、编辑、视频、全模态、3D/GUI、检索）如何与生成模型交叉。</p>
+<p><strong>采集方式。</strong> 语料以 arXiv 为主：先用 arXiv HTML 检索页按标题/全词检索候选，再逐篇抓取 abs 页的标题、作者、日期与摘要；Semantic Scholar 用于补充引用数（配额有限，仅 71/885 篇有值，因此站点统计改用论文数、年份跨度与 2025+ 占比）。所有 885 篇都有摘要，札记基于摘要人工撰写，不依赖二手综述。</p>
+<p><strong>筛选口径。</strong> 收录标准：(a) 与 flow/diffusion 的建模、训练、采样、蒸馏、应用直接相关；(b) 多模态视觉方向要求与「视觉为中心」的理解/生成/检索相关；(c) 优先 2019–2026，经典奠基作不受年份限制。排除：纯语言模型（除非与多模态交叉）、纯语音识别（除非音视频联合）、纯工程博客与无摘要条目。领域归属可多选，一篇论文可同时出现在生成卷与应用卷。</p>
+<p><strong>札记写法。</strong> 每篇 2–3 句：第一句说「做了什么」（方法的核心机制），第二句说「为什么重要」（在脉络中的位置），必要时第三句说「局限或争议」。札记不是摘要翻译，而是按该领域的叙事线重写；同一篇论文在不同领域的札记会侧重不同侧面。</p>
+<p><strong>外部评审。</strong> 领域分类与卷帙结构在开工前经 ChatGPT 评审（19,134 字符，全文归档于项目根目录 chatgpt-review-full.txt），评审意见已落入分类调整：把 weather 从「视频生成」移到「科学应用」、把 textflow 明确为「文本流匹配/离散扩散」方向、把蒸馏拆成「采样蒸馏」与「token 压缩」两条线。</p>
+<p><strong>站点结构。</strong> 两卷 + 四个横切专题，共 21 个领域页、885 个论文条目页。每域固定结构：导语（问题、脉络、冷热）→ 核心公式 → 分方向札记 → 基准与数据 → 阅读路线（入门/进阶/前沿）→ 开放问题。首页给出全局入口，检索页支持标题、札记、摘要与领域编号的跨域搜索。</p>
+<h2>证据分级</h2><table><thead><tr><th>级别</th><th>含义</th></tr></thead><tbody><tr><td><b>E1</b></td><td>正式发表（顶会/顶刊）+ 开源代码与权重，结果可复现；本调研中作为「高置信」条目。</td></tr><tr><td><b>E2</b></td><td>顶会/顶刊发表但未开源，或开源但缺少关键训练细节；结论可信，复现需额外工作。</td></tr><tr><td><b>E3</b></td><td>arXiv 预印本 + 开源代码/权重；方法可信度较高，但未经同行评审。</td></tr><tr><td><b>E4</b></td><td>arXiv 预印本，无开源；结论依赖作者自报，需谨慎引用。</td></tr><tr><td><b>E5</b></td><td>技术报告/模型卡/厂商博客；工程细节丰富但缺少独立验证。</td></tr><tr><td><b>E6</b></td><td>二手综述、教程或新闻；仅用于建立背景，不作为技术结论的依据。</td></tr></tbody></table>
+<h2>已知局限</h2><p><strong>引用数缺失。</strong> Semantic Scholar 配额耗尽，885 篇中仅 71 篇有引用数；站点不以引用数排序，检索排序用「标题命中 &gt; 札记命中 &gt; 领域命中 &gt; 摘要命中」的加权，空查询按年份倒序。这是数据获取的限制，不是方法选择。</p>
+<p><strong>摘要级札记。</strong> 札记基于 arXiv 摘要，未逐篇读全文；对方法细节（损失函数、训练配方、消融）的判断可能不完整。涉及「这篇到底怎么实现」的问题，应以原文为准。</p>
+<p><strong>领域归属有主观性。</strong> 一篇论文常跨多个领域（如 VLA 同时属于具身、视频世界模型、RL），本调研按「主要贡献」归类，允许交叉列出；不同读者可能有不同归类。</p>
+<p><strong>时间截止。</strong> 语料截止 2026 年 12 月初的 arXiv 列表；2026 年 12 月之后的论文未覆盖，部分 2026 年 11–12 月的条目仍是预印本，结论可能随后续版本变化。</p>
+<p><strong>中文术语不统一。</strong> flow matching 在不同社区译作「流匹配」「流匹配模型」「概率流」，本调研统一用「流匹配」；rectified flow 用「整流」；consistency model 用「一致性模型」；distillation 在生成语境用「蒸馏」，在 token 语境用「压缩」。</p>
+<p><strong>未做定量复现。</strong> 本调研是文献调研，不包含任何实验复现；文中「某方法优于某方法」的说法均来自原作者报告，未经独立验证。</p>
+<p><strong>ChatGPT 评审的边界。</strong> 外部评审帮助校正了分类与叙事，但评审本身也基于摘要级信息，不构成对具体论文技术细节的背书。</p>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

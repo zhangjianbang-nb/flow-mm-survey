@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seedance 1.0: Exploring the Boundaries of Video Generation Models · 调研条目</title><meta name="description" content="Seedance 1.0: Exploring the Boundaries of Video Generation Models">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A4.html">A4</a> / 2506.09113</div>
+<div class="prose"><h1>Seedance 1.0: Exploring the Boundaries of Video Generation Models</h1>
+<div class="dstats"><div class="dstat">年份 <b>2025</b></div><div class="dstat">引用 <b>311</b></div><div class="dstat">arXiv <b>2506.09113</b></div></div>
+<p style="color:var(--muted);font-size:14px">Yu Gao, Hao-Yuan Guo, Tuyen Hoang, Weilin Huang, Lu Jiang, Fang-Yuan Kong, Huixia Li, Jia-Shi Li</p>
+<div class="note"><b>中文札记：</b>Seedance 1.0 系统研究提示词跟随、运动合理性与视觉质量的三角平衡，并给出多阶段训练与数据配方。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Notable breakthroughs in diffusion modeling have propelled rapid improvements in video generation, yet current foundational model still face critical challenges in simultaneously balancing prompt following, motion plausibility, and visual quality. In this report, we introduce Seedance 1.0, a high-performance and inference-efficient video foundation generation model that integrates several core technical improvements: (i) multi-source data curation augmented with precision and meaningful video captioning, enabling comprehensive learning across diverse scenarios; (ii) an efficient architecture design with proposed training paradigm, which allows for natively supporting multi-shot generation and jointly learning of both text-to-video and image-to-video tasks. (iii) carefully-optimized post-training approaches leveraging fine-grained supervised fine-tuning, and video-specific RLHF with multi-dimensional reward mechanisms for comprehensive performance improvements; (iv) excellent model acceleration achieving ~10x inference speedup through multi-stage distillation strategies and system-level optimizations. Seedance 1.0 can generate a 5-second video at 1080p resolution only with 41.4 seconds (NVIDIA-L20). Compared to state-of-the-art video generation models, Seedance 1.0 stands out with high-quality and fast video generation having superior spatiotemporal fluidity with structural stability, precise instruction adherence in complex multi-subject contexts, native multi-shot narrative coherence with consistent subject representation.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2506.09113" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2506.09113" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A4.html">A4</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.00103.html">LTX-Video: Realtime Video Latent Diffusion</a>（2024）</li><li><a href="2511.18870.html">HunyuanVideo 1.5 Technical Report</a>（2025）</li><li><a href="2502.07825.html">Pre-Trained Video Generative Models as World Simulators</a>（2025）</li><li><a href="2601.17323.html">SkyReels-V3 Technique Report</a>（2026）</li><li><a href="2510.08271.html">SViM3D: Stable Video Material Diffusion for Single Image 3D Generation</a>（2025）</li><li><a href="2611.39940.html">TSD: Few-Step Video Diffusion with Temporal Subspace Distillation</a>（2026）</li><li><a href="2611.38678.html">Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation</a>（2026）</li><li><a href="2612.01792.html">TransLayers: Video Layered Depth Recovery in Transparent Scenes</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

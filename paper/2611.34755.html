@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fewer Parameters, Longer Runtimes: The Wall-Clock Cost of Hybrid Quantum Physics-Informed Neural Networks · 调研条目</title><meta name="description" content="Fewer Parameters, Longer Runtimes: The Wall-Clock Cost of Hybrid Quantum Physics-Informed Neural Networks">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / 2611.34755</div>
+<div class="prose"><h1>Fewer Parameters, Longer Runtimes: The Wall-Clock Cost of Hybrid Quantum Physics-Informed Neural Networks</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.34755</b></div></div>
+<p style="color:var(--muted);font-size:14px">Leyan Lyu, Shabnam Jabeen</p>
+<div class="note"><b>中文札记：</b>该条目暂无中文札记，见下方摘要。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">While hybrid quantum-classical physics-informed neural networks (QCPINNs) are often described as efficient because they have fewer trainable parameters than classical PINNs, parameter count does not measure wall-clock cost. To examine this gap on a one-dimensional seawater temperature diffusion benchmark, with the quantum circuits simulated on a CPU, we time the four cumulative stages a PINN needs (the forward pass, the first- and second-order input gradients, and the PDE-loss parameter gradient) for a classical PINN, four hybrid configurations that differ in qubit count and circuit depth, and size-matched classical controls that share the hybrids&#x27; classical layers. We find that the hybrids are 14-56x slower than the classical PINN for the forward pass and 10-97x slower for the PDE-loss parameter gradient, and even against the size-matched controls, they remain 9-85x slower. Further, over the tested ranges, runtime increased approximately exponentially with qubit count, approximately linearly with circuit depth, and sub-linearly with batch size, while for the circuit-only forward pass, a second simulator backend was 10-165x slower under the same calling pattern. Although the hybrids have 38-44% fewer parameters than the classical PINN, this reduction comes from their smaller classical layers, as the quantum circuit accounts for at most 2.5% of each hybrid&#x27;s parameters. Yet parameter count failed to predict runtime even among the classical networks, since the size-matched controls, despite having fewer parameters than the classical PINN, run slower than it. Our conclusion is that fewer parameters did not mean lower cost: every hybrid took at least ten times longer than the classical PINN at every stage, and the gap grew quickly with the number of qubits.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.34755" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.34755" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A8.html">A8</a></p>
+<h2>同域论文</h2><ul><li><a href="2606.29172.html">CORDEX-ML-Bench: A Benchmark for Data-Driven Regional Climate Downscaling -Experiment Design and Overview</a>（2026）</li><li><a href="2602.03924.html">WIND: Weather Inverse Diffusion for Zero-Shot Atmospheric Modeling</a>（2026）</li><li><a href="2606.14570.html">Regional Climate Model Emulation with Diffusion Approaches: What is the Added Value of Generative Machine Learning?</a>（2026）</li><li><a href="2602.13416.html">High-Resolution Climate Projections Using Diffusion-Based Downscaling of a Lightweight Climate Emulator</a>（2026）</li><li><a href="2609.37487.html">Physics-Guided Flow-Map Matching for Precipitation Nowcasting</a>（2026）</li><li><a href="2611.34967.html">Assessing Diffusion and Rectified Flow Models for Multivariate Statistical Climate Downscaling in the Canary Islands</a>（2026）</li><li><a href="2611.22283.html">Towards Physics-Constrained Rectified Flow for Climate Downscaling: What Projections Can Certify?</a>（2026）</li><li><a href="2612.01749.html">A Discrete-Continuous Mixture Formulation for Diffusion-Based Probabilistic Forecasting of Photovoltaic Power</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

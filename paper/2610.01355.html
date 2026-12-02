@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discrete Wasserstein Flows for One-Step Generative Modeling · 调研条目</title><meta name="description" content="Discrete Wasserstein Flows for One-Step Generative Modeling">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A1.html">A1</a> / 2610.01355</div>
+<div class="prose"><h1>Discrete Wasserstein Flows for One-Step Generative Modeling</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2610.01355</b></div></div>
+<p style="color:var(--muted);font-size:14px">Alessandro Micheli, Andrea Zerio, Samir Bhatt</p>
+<div class="note"><b>中文札记：</b>在有限状态空间上用离散 Wasserstein 几何定义相对 KL 的梯度流，通过马尔可夫跳转在粒子层实现，并摊销成一步生成器。是「离散扩散 + 一步生成」的理论接口。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">We introduce a new framework for one-step generative modelling on finite state spaces. To extend drifting beyond continuous domains, we use discrete Wasserstein geometry to define a target-relative KL gradient flow over the transitions of a reversible Markov kernel. We realize this probability flow at the particle level through Markov jumps and amortize the resulting transport updates into a latent-conditioned generator, so that the iterative dynamics are required only during training while inference remains one-step. In a controlled setting where the underlying distributions and transport dynamics can be computed exactly, we verify KL dissipation, consistency between the particle dynamics and the probability flow, and the predicted numerical scaling. We further show that a finite-capacity neural generator can track these exact transport targets while retaining one-step generation. These results validate the basic construction and provide a foundation for scaling Discrete Drifting to structured discrete data.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2610.01355" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2610.01355" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A1.html">A1</a></p>
+<h2>同域论文</h2><ul><li><a href="2612.01062.html">PNRG: Black-Box Backdoor Detection for Text-to-Image Diffusion Models via Prompt-Null Reconstruction Gap</a>（2026）</li><li><a href="2611.39667.html">Road-Guided Stochastic Interpolants for Refined Trajectory Generation</a>（2026）</li><li><a href="2611.39648.html">Decentralized Predictor--Corrector Sampling for Offline Edge Optimization</a>（2026）</li><li><a href="2611.19565.html">Conditional Stochastic User Equilibrium as a Gibbs Distribution: Tractable Flow Laws and Exact Path-Free Sampling</a>（2026）</li><li><a href="2611.18542.html">Elliptic Sampling: Optimal Interpolant Schedules for Gaussians and Beyond</a>（2026）</li><li><a href="2611.06711.html">Energy-Guided Transport for Projection-Free Physics-Informed Flow Matching</a>（2026）</li><li><a href="2610.40618.html">An ODE-based Sampler for Discrete Diffusion Models</a>（2026）</li><li><a href="2610.16275.html">A Survey of Flow Matching in Reinforcement Learning</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

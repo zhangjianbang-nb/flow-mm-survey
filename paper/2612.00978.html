@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents · 调研条目</title><meta name="description" content="Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/B8.html">B8</a> / 2612.00978</div>
+<div class="prose"><h1>Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2612.00978</b></div></div>
+<p style="color:var(--muted);font-size:14px">Shan You, Fei Wang, Wenhao Li, Ruixuan Zhang, Feng Lv, Qiming Zhang, Pu Li, Zheng Zhang</p>
+<div class="note"><b>中文札记：</b>Kairos3.2 以「可操控性」为中心缩放 world-action 预训练：物理能力不等于可被可靠指挥，强调指令跟随与状态可控。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">General-purpose agents excel at reasoning, planning, and tool use, yet reliable physical task completion remains challenging. World-action models (WAMs) can bridge this gap, but physical capability alone does not make them reliably accessible to an agent. We identify steerability as a core WAM requirement in agentic systems: correctly executing the current instruction across temporal granularities and under instruction updates. Pretraining steerable WAMs at scale faces two challenges: episode-level supervision rarely covers multi-granularity instructions, and missing action labels and embodiment heterogeneity hinder capability transfer. We present Kairos 3.2, a steerability-centric foundation WAM that scales egocentric pretraining to 200K hours. Hierarchical instruction trees align behaviors with instructions spanning atomic motions, subtasks, and long-horizon goals. We extract complementary 32-dim latent actions and 256-dim Omni Unified Action Space (OmniUAS) actions, and introduce Latent2Real to transfer large-scale motion priors into cross-embodiment control. A nested MoT-in-MoT architecture combines selective parameter sharing, single-pass future video prediction, and latent-physical action co-denoising; an action-conditioned world model guides action selection in the agent loop. Scaling pretraining from 50K to 200K hours raises real-robot few-shot success from 46.4% to 75.0% (vs. 50.0% real-only) and sequential-subtask success from 46.7% to 63.3%, with strong out-of-distribution, zero-shot, and one-shot transfer. As a shared-checkpoint generalist, Kairos 3.2 outperforms all prior generalists on four benchmarks and surpasses every specialist on RoboCasa50. Paired with an agent averaging 1.09 calls per episode, it achieves state-of-the-art results on LIBERO-Plus (96.5%), RoboTwin 2.0 (90.6%; 91.3% with world-model selection), and RoboCasa50 (84.2%).</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2612.00978" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2612.00978" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/B7.html">B7</a> <a class="tag" href="../dom/B8.html">B8</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.03575.html">Cosmos World Foundation Model Platform for Physical AI</a>（2025）</li><li><a href="2504.07981.html">ScreenSpot-Pro: GUI Grounding for Professional High-Resolution Computer Use</a>（2025）</li><li><a href="2601.01528.html">DrivingGen: A Comprehensive Benchmark for Generative Video World Models in Autonomous Driving</a>（2026）</li><li><a href="2510.03853.html">UGround: Towards Unified Visual Grounding with Unrolled Transformers</a>（2025）</li><li><a href="2509.25794.html">Point-It-Out: Benchmarking Embodied Reasoning for Vision Language Models in Multi-Stage Visual Grounding</a>（2025）</li><li><a href="2509.21552.html">Learning GUI Grounding with Spatial Reasoning from Visual Feedback</a>（2025）</li><li><a href="2506.17103.html">TransDreamerV3: Implanting Transformer In DreamerV3</a>（2025）</li><li><a href="2610.19100.html">GroundGUI: GUI Grounding by High-Quality Data and Distillation-to-Reinforcement Learning</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

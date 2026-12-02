@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame Context Packing and Drift Prevention in Next-Frame-Prediction Video Diffusion Models · 调研条目</title><meta name="description" content="Frame Context Packing and Drift Prevention in Next-Frame-Prediction Video Diffusion Models">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A4.html">A4</a> / 2504.12626</div>
+<div class="prose"><h1>Frame Context Packing and Drift Prevention in Next-Frame-Prediction Video Diffusion Models</h1>
+<div class="dstats"><div class="dstat">年份 <b>2025</b></div><div class="dstat">arXiv <b>2504.12626</b></div></div>
+<p style="color:var(--muted);font-size:14px">Zhang, Lvmin, Cai, Shengqu, Li, Muyang, Wetzstein, Gordon, Agrawala, Maneesh</p>
+<div class="note"><b>中文札记：</b>FramePack 按帧重要性压缩历史上下文，使「下一帧预测」在固定上下文长度内装下更多帧，并给出防漂移的训练技巧。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">We present a neural network structure, FramePack, to train next-frame (or next-frame-section) prediction models for video generation. FramePack compresses input frame contexts with frame-wise importance so that more frames can be encoded within a fixed context length, with more important frames having longer contexts. The frame importance can be measured using time proximity, feature similarity, or hybrid metrics. The packing method allows for inference with thousands of frames and training with relatively large batch sizes. We also present drift prevention methods to address observation bias (error accumulation), including early-established endpoints, adjusted sampling orders, and discrete history representation. Ablation studies validate the effectiveness of the anti-drifting methods in both single-directional video streaming and bi-directional video generation. Finally, we show that existing video diffusion models can be finetuned with FramePack, and analyze the differences between different packing schedules.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2504.12626" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2504.12626" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A4.html">A4</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.00103.html">LTX-Video: Realtime Video Latent Diffusion</a>（2024）</li><li><a href="2506.09113.html">Seedance 1.0: Exploring the Boundaries of Video Generation Models</a>（2025）</li><li><a href="2511.18870.html">HunyuanVideo 1.5 Technical Report</a>（2025）</li><li><a href="2502.07825.html">Pre-Trained Video Generative Models as World Simulators</a>（2025）</li><li><a href="2601.17323.html">SkyReels-V3 Technique Report</a>（2026）</li><li><a href="2510.08271.html">SViM3D: Stable Video Material Diffusion for Single Image 3D Generation</a>（2025）</li><li><a href="2611.39940.html">TSD: Few-Step Video Diffusion with Temporal Subspace Distillation</a>（2026）</li><li><a href="2611.38678.html">Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

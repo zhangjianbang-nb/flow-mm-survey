@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emu3: Next-Token Prediction is All You Need · 调研条目</title><meta name="description" content="Emu3: Next-Token Prediction is All You Need">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/B1.html">B1</a> / 2409.18869</div>
+<div class="prose"><h1>Emu3: Next-Token Prediction is All You Need</h1>
+<div class="dstats"><div class="dstat">年份 <b>2024</b></div><div class="dstat">arXiv <b>2409.18869</b></div></div>
+<p style="color:var(--muted);font-size:14px">Wang, Xinlong, Zhang, Xiaosong, Luo, Zhengxiong, Sun, Quan, Cui, Yufeng, Wang, Jinsheng, Zhang, Fan, Wang, Yueze</p>
+<div class="note"><b>中文札记：</b>Emu3 证明「下一 token 预测就够了」：把图像离散化成 token，与文本一起做自回归，理解与生成共享同一目标。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">While next-token prediction is considered a promising path towards artificial general intelligence, it has struggled to excel in multimodal tasks, which are still dominated by diffusion models (e.g., Stable Diffusion) and compositional approaches (e.g., CLIP combined with LLMs). In this paper, we introduce Emu3, a new suite of state-of-the-art multimodal models trained solely with next-token prediction. By tokenizing images, text, and videos into a discrete space, we train a single transformer from scratch on a mixture of multimodal sequences. Emu3 outperforms several well-established task-specific models in both generation and perception tasks, surpassing flagship models such as SDXL and LLaVA-1.6, while eliminating the need for diffusion or compositional architectures. Emu3 is also capable of generating high-fidelity video via predicting the next token in a video sequence. We simplify complex multimodal model designs by converging on a singular focus: tokens, unlocking great potential for scaling both during training and inference. Our results demonstrate that next-token prediction is a promising path towards building general multimodal intelligence beyond language. We open-source key techniques and models to support further research in this direction.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2409.18869" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2409.18869" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/B1.html">B1</a></p>
+<h2>同域论文</h2><ul><li><a href="2502.13923.html">Qwen2.5-VL Technical Report</a>（2025）</li><li><a href="2511.21631.html">Qwen3-VL Technical Report</a>（2025）</li><li><a href="2508.18265.html">InternVL3.5: Advancing Open-Source Multimodal Models in Versatility, Reasoning, and Efficiency</a>（2025）</li><li><a href="2510.26583.html">Emu3.5: Native Multimodal Models are World Learners</a>（2025）</li><li><a href="2612.02022.html">GeoSCORE: Geometry-Aware Scoring for Structured Visual Prediction in Large Multimodal Models</a>（2026）</li><li><a href="2612.01985.html">Guiding Unified Multimodal Models to Generate Images from Long Prompts</a>（2026）</li><li><a href="2612.01618.html">WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation</a>（2026）</li><li><a href="2612.00832.html">From Understanding to Recommendation: Benchmarking and Empowering Multimodal Large Language Models for Portrait Photography</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

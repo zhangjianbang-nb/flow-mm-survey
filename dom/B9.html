@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B9 检索、嵌入与多模态 RAG · Flow/Diffusion 调研</title><meta name="description" content="把「看得懂」变成「找得到」：统一嵌入空间与证据级检索">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="on">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷二</h4><a href="B1.html" class=""><span class="num">B1</span>多模态基础模型与统一理解生成</a><a href="B2.html" class=""><span class="num">B2</span>OCR 与文档解析</a><a href="B3.html" class=""><span class="num">B3</span>图像编辑与可控生成</a><a href="B4.html" class=""><span class="num">B4</span>视频理解与流式记忆</a><a href="B5.html" class=""><span class="num">B5</span>全模态交互与音视频联合生成</a><a href="B6.html" class=""><span class="num">B6</span>3D 生成、重建与空间推理</a><a href="B7.html" class=""><span class="num">B7</span>视觉定位、GUI 与具身 grounding</a><a href="B8.html" class=""><span class="num">B8</span>世界模型、VLA 与具身智能</a><a href="B9.html" class="on"><span class="num">B9</span>检索、嵌入与多模态 RAG</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol2.html">卷二</a> / B9</div>
+<div class="prose"><h1>检索、嵌入与多模态 RAG</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Retrieval, Embeddings and Multimodal RAG</div>
+<p style="color:var(--muted);font-size:17px">把「看得懂」变成「找得到」：统一嵌入空间与证据级检索</p>
+<div class="dstats"><div class="dstat">论文 <b>49</b></div><div class="dstat">年份 <b>2021–2026</b></div><div class="dstat">2025+ <b>45</b></div><div class="dstat">冷热 <b>2026 年的多模态检索主线是「开放嵌入模型 + 证据级重排」：EmbeddingGemma 2 与 OpenEmbed 把全模态嵌入开源化，SieveVL 把重排做成亚十亿参数的可定位组件。</b></div></div><p>多模态检索是「理解」走向「应用」的桥梁：模型不仅要看懂图片/页面/视频，还要在亿万候选中找到证据。嵌入模型负责「把不同模态压进同一个可比空间」，RAG 系统负责「检索、重排、把证据喂给读者」。</p>
+<p>嵌入的基础是对比学习。CLIP 用图文对比把图像与文本对齐，成为零样本分类与检索的起点；SigLIP 把对比损失换成 sigmoid 形式，去掉全局 softmax 的批内耦合，小批量也能训好；BLIP 用「理解 + 生成」双任务做视觉-语言预训练，兼顾检索与描述。</p>
+<p>文档检索是 2024 年的分水岭。ColPali 用「页面截图 + 多向量 late interaction」直接检索视觉文档，跳过 OCR 与解析；ViDoRe 提供视觉文档检索的评测基准，ViDoRe V2 则把任务扩展到更细的粒度。MMDocRAG 与 M3DocRAG 把多页文档问答做成「检索 + 多模态阅读」的完整流程，证明「先检索页面、再让 VLM 读」优于「先 OCR、再文本 RAG」。</p>
+<p>2026 年，嵌入模型走向「开放 + 全模态」。EmbeddingGemma 2 原生统一文本、图像、音频、视频的表示；OpenEmbed 公开后训练数据、配方与权重，把「前沿嵌入」从 API 变成可复现研究；SigLIP-HD 用「由细到粗」的监督把高分辨率视觉表示做得更细；Granite Embedding Vision R2 面向企业级视觉文档检索，748M 参数直接检索页面图像；OmniEVIE 用「证据向量」保留局部证据，解决单向量嵌入「丢细节」的问题。</p>
+<p>RAG 系统一侧的关键词是「证据」。SieveVL 做亚十亿参数的双粒度证据重排与定位，把粗检索器放进来的「视觉相似但无关」页面挡在读者之外；区域级多向量检索把「页面里的某个表格/图」作为检索单元；VTG-RAG 用时间图检索长视频证据；Pix2Evidence 同时找「内容」与「支撑答案的证据」；RouteDRAG 学习「路由 + 控制」agentic 执行；OpticalRAG 在像素空间做压缩，省掉把长文档塞进上下文的 token 开销；VisR-RAG-Fin 把金融报告这种复杂视觉文档做成 RAG 基准。</p>
+<p>还有一条相邻线是「生成式推荐」：Omni-SID 讨论连续多模态嵌入与离散语义 ID 的取舍——前者对齐异构观测，后者分配有限目录。它提醒我们：嵌入不只是检索用，也是「把世界离散化」的基础设施。</p>
+<p>读这一域要区分三层：表示层（CLIP/SigLIP/EmbeddingGemma）、检索层（ColPali/多向量/区域级）、系统层（RAG 路由/重排/压缩）。三层的问题不同：表示层看对齐质量，检索层看召回与粒度，系统层看端到端答案正确率与成本。</p><div class="formula">$$s(q,d)=\max_{i}\max_{j}\;\big\langle E_q(q)_i,\;E_d(d)_j\big\rangle$$<div class="cap">多向量 late interaction 检索（ColBERT/ColPali 式）：查询与文档各出多个向量，逐对取最大内积再求和/取最大。它保留局部证据，代价是存储与打分成本高于单向量。</div></div><h2>对比学习与嵌入基础</h2><p>图文对比对齐、sigmoid 对比损失、理解+生成双任务预训练。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2103.00020.html">Learning Transferable Visual Models From Natural Language Supervision</a></div>
+<div class="meta"><span class="yr">2021</span> <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">arXiv:2103.00020</a></div>
+<p class="note">CLIP 用 4 亿图文对的对比学习把图像与文本对齐，零样本分类与检索成为可能；是多模态嵌入的奠基之作。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2303.15343.html">Sigmoid Loss for Language Image Pre-Training</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2303.15343" target="_blank" rel="noopener">arXiv:2303.15343</a></div>
+<p class="note">SigLIP 把对比损失换成 sigmoid 形式，去掉批内 softmax 耦合，小批量也能训好；成为后续 VLM 视觉塔的默认选择。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2201.12086.html">BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2201.12086" target="_blank" rel="noopener">arXiv:2201.12086</a></div>
+<p class="note">BLIP 用「理解 + 生成」双任务做视觉-语言预训练，兼顾检索与描述；引入 captioner/filter 清洗网络数据。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>视觉文档检索</h2><p>页面截图多向量检索、视觉文档评测、多页文档问答、多模态阅读。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2407.01449.html">ColPali: Efficient Document Retrieval with Vision Language Models</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2407.01449" target="_blank" rel="noopener">arXiv:2407.01449</a></div>
+<p class="note">ColPali 用页面截图 + 多向量 late interaction 直接检索视觉文档，跳过 OCR 与解析；把「文档检索」从文本管道变成视觉任务。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2505.17166.html">ViDoRe Benchmark V2: Raising the Bar for Visual Retrieval</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 90</span> <a href="https://arxiv.org/abs/2505.17166" target="_blank" rel="noopener">arXiv:2505.17166</a></div>
+<p class="note">ViDoRe V2 把视觉文档检索评测扩展到更细粒度与更多任务，检验模型是否真的「看懂页面」而不只是匹配关键词。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2505.16470.html">Benchmarking Retrieval-Augmented Multimodal Generation for Document Question Answering</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2505.16470" target="_blank" rel="noopener">arXiv:2505.16470</a></div>
+<p class="note">MMDocRAG 把多页文档问答做成「检索 + 多模态阅读」的完整流程，系统比较「先 OCR 再文本 RAG」与「直接检索页面」的差异。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2411.04952.html">M3DocRAG: Multi-modal Retrieval is What You Need for Multi-page Multi-document Understanding</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2411.04952" target="_blank" rel="noopener">arXiv:2411.04952</a></div>
+<p class="note">M3DocRAG 用多模态模型做多文档、多页、多证据的问答：检索页面后让 VLM 直接读，避免解析损失。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>2026 嵌入前沿</h2><p>全模态统一嵌入、开放数据配方、由细到粗高分辨率、企业级页面检索、证据向量。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2610.37364.html">EmbeddingGemma 2: Unified and Efficient Multimodal Representations</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.37364" target="_blank" rel="noopener">arXiv:2610.37364</a></div>
+<p class="note">EmbeddingGemma 2 原生统一文本、图像、音频、视频与组合的表示，是开源全模态嵌入的代表；对音视频检索与跨模态对齐有直接影响。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.02432.html">OpenEmbed: A Family of Frontier Multimodal Embedding Models with Open Data, Code, and Weights</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.02432" target="_blank" rel="noopener">arXiv:2612.02432</a></div>
+<p class="note">OpenEmbed 公开前沿多模态嵌入的后训练数据、配方与权重，把「嵌入模型」从 API 变成可复现研究；对社区基线意义大。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2607.09488.html">SigLIP-HD by Fine-to-Coarse Supervision</a></div>
+<div class="meta"><span class="yr">2026</span> <span>International Conference on Learning Representations</span> <a href="https://arxiv.org/abs/2607.09488" target="_blank" rel="noopener">arXiv:2607.09488</a></div>
+<p class="note">SigLIP-HD 用「由细到粗」的监督提升高分辨率视觉表示：细粒度 token 与全局语义分层监督，缓解「高分辨率带来噪声 token」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.35217.html">Granite Embedding Vision R2</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.35217" target="_blank" rel="noopener">arXiv:2611.35217</a></div>
+<p class="note">Granite Embedding Vision R2 是 748M 多语言视觉文档检索模型，直接用文本查询检索页面图像，面向企业级规模。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.32203.html">OmniEVIE: Evidence-Vector-Informed Embedding for Multi-modal Retrieval</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.32203" target="_blank" rel="noopener">arXiv:2611.32203</a></div>
+<p class="note">OmniEVIE 用「证据向量」保留局部证据，服务密集页面、细粒度实体、有序视频与 agent 工具/记忆的检索；解决单向量丢细节。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>多模态 RAG 系统</h2><p>证据重排与定位、区域级多向量、长视频时间图、双证据、agentic 路由、像素压缩、金融基准、语义 ID。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2611.40413.html">SieveVL: A Sub-Billion Dual-Granularity Evidence Reranker and Localizer for Multimodal Retrieval-Augmented Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.40413" target="_blank" rel="noopener">arXiv:2611.40413</a></div>
+<p class="note">SieveVL 是亚十亿参数的双粒度证据重排与定位器：粗检索器放进来的视觉相似干扰页、冗余页与未剪枝表单被挡在读者之外。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.27542.html">When Visually Rich Documents Meet Multi-Vector Retrieval for Region-level Retrieval-Augmented Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.27542" target="_blank" rel="noopener">arXiv:2611.27542</a></div>
+<p class="note">把「视觉丰富文档」与多向量检索结合做区域级 RAG：检索单元从「整页」细化到「页内区域」，提升表格/图的证据精度。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.18746.html">VTG-RAG: Long-Video Reasoning via Query-Adaptive Coarse-to-Fine Sampling and Temporal Graph Retrieval</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.18746" target="_blank" rel="noopener">arXiv:2611.18746</a></div>
+<p class="note">VTG-RAG 做长视频推理：查询自适应由粗到细采样 + 时间图检索，在长时序中定位稀疏证据并保留时间结构。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.41335.html">Pix2Evidence: A Multimodal RAG System for Text and Visual Evidence</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.41335" target="_blank" rel="noopener">arXiv:2610.41335</a></div>
+<p class="note">Pix2Evidence 同时检索「相关内容」与「支撑答案的证据」：截图检索保留页面结构，但要解决「文字事实与视觉证据分离」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.36444.html">RouteDRAG: Learning to Route and Control Agentic Execution for Multimodal Document RAG</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.36444" target="_blank" rel="noopener">arXiv:2610.36444</a></div>
+<p class="note">RouteDRAG 学习「路由 + 控制」agentic 执行：跨页、表格、图表的复杂问题需要多步检索与工具调用，路由决定走哪条路径。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.13675.html">OpticalRAG: Pixel-Space Compression for Token-Efficient Retrieval-Augmented Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.13675" target="_blank" rel="noopener">arXiv:2611.13675</a></div>
+<p class="note">OpticalRAG 在像素空间做压缩，用视觉 token 替代长文本上下文；在 token 预算受限时保留细粒度版面信息。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.24822.html">VisR-RAG-Fin: Benchmarking Multimodal RAG over Visually Rich Financial Documents</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.24822" target="_blank" rel="noopener">arXiv:2610.24822</a></div>
+<p class="note">VisR-RAG-Fin 是金融视觉文档 RAG 基准：密集文本 + 表格 + 图表的复杂版面，检验检索与阅读在真实企业文档上的表现。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.40810.html">Omni-SID: Preserving Cross-Modal Retrieval Through Semantic Tokenization for Generative Recommendation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.40810" target="_blank" rel="noopener">arXiv:2611.40810</a></div>
+<p class="note">Omni-SID 讨论连续多模态嵌入与离散语义 ID 的取舍：前者对齐异构观测，后者分配有限目录；为生成式推荐保留跨模态检索能力。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>ViDoRe / ViDoRe V2</td><td>视觉文档检索的标准评测，V2 扩展粒度与任务。</td></tr><tr><td>MMDocRAG / M3DocRAG</td><td>多页/多文档的多模态问答流程评测。</td></tr><tr><td>VisR-RAG-Fin</td><td>金融视觉文档 RAG 基准。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2103.00020.html">Learning Transferable Visual Models From Natural Language Supervision</a>、<a href="../paper/2303.15343.html">Sigmoid Loss for Language Image Pre-Training</a>、<a href="../paper/2407.01449.html">ColPali: Efficient Document Retrieval with Vision Language Models</a></li><li><strong>进阶</strong>：<a href="../paper/2505.16470.html">Benchmarking Retrieval-Augmented Multimodal Generation for Document Question Answering</a>、<a href="../paper/2411.04952.html">M3DocRAG: Multi-modal Retrieval is What You Need for Multi-page Multi-document Understanding</a>、<a href="../paper/2610.37364.html">EmbeddingGemma 2: Unified and Efficient Multimodal Representations</a></li><li><strong>前沿</strong>：<a href="../paper/2611.40413.html">SieveVL: A Sub-Billion Dual-Granularity Evidence Reranker and Localizer for Multimodal Retrieval-Augmented Generation</a>、<a href="../paper/2611.32203.html">OmniEVIE: Evidence-Vector-Informed Embedding for Multi-modal Retrieval</a>、<a href="../paper/2611.13675.html">OpticalRAG: Pixel-Space Compression for Token-Efficient Retrieval-Augmented Generation</a>、<a href="../paper/2610.36444.html">RouteDRAG: Learning to Route and Control Agentic Execution for Multimodal Document RAG</a></li></ul><h2>趋势判断</h2><p>嵌入的「全模态统一」仍不成熟：音视频与文本的粒度差异大，统一空间容易牺牲单模态精度。</p>
+<p>多向量检索的存储成本高：页面级 late interaction 在大规模企业库中难以承受。</p>
+<p>RAG 评测与真实业务脱节：多数基准是问答准确率，缺少「证据是否被正确引用」的审计。</p>
+<p>长视频检索的时间结构建模刚起步：VTG-RAG 类方法仍依赖启发式采样。</p></div><div class="pager"><a href="B8.html">← B8 世界模型、VLA 与具身智能</a><a href="T1.html">T1 数据、训练与后训练配方 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

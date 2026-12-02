@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A4 视频生成与世界模型 · Flow/Diffusion 调研</title><meta name="description" content="从潜空间视频扩散到流式交互生成——视频模型正在变成可玩的「世界」">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="on">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷一</h4><a href="A1.html" class=""><span class="num">A1</span>数学与理论基础</a><a href="A2.html" class=""><span class="num">A2</span>流/扩散方法与蒸馏</a><a href="A3.html" class=""><span class="num">A3</span>图像生成与扩散 Transformer</a><a href="A4.html" class="on"><span class="num">A4</span>视频生成与世界模型</a><a href="A5.html" class=""><span class="num">A5</span>语音、音频与音视频联合生成</a><a href="A6.html" class=""><span class="num">A6</span>文本流匹配与扩散语言模型</a><a href="A7.html" class=""><span class="num">A7</span>分子、蛋白与材料生成</a><a href="A8.html" class=""><span class="num">A8</span>天气、气候与物理仿真</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol1.html">卷一</a> / A4</div>
+<div class="prose"><h1>视频生成与世界模型</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Video Generation and World Models</div>
+<p style="color:var(--muted);font-size:17px">从潜空间视频扩散到流式交互生成——视频模型正在变成可玩的「世界」</p>
+<div class="dstats"><div class="dstat">论文 <b>48</b></div><div class="dstat">年份 <b>2019–2026</b></div><div class="dstat">2025+ <b>37</b></div><div class="dstat">冷热 <b>2026 年的主战场是流式自回归：因果教师、语义强制、单块反向传播、免训练分辨率外推，目标都是「低延迟、长时长、可交互」。</b></div></div><p>视频生成是扩散模型最贵的应用：时空 token 数量随分辨率与时长爆炸，直接训练全分辨率潜变量几乎不可行。2023 年 Align your Latents 把 Latent Diffusion 扩展到视频，用时序层与条件帧保证一致性；2024 年 Latte 把 DiT 搬进视频，用时空注意力建模；Sora 的技术报告则把「时空 patch + 大规模 DiT」确立为路线。</p>
+<p>2024–2025 年是开源与旗舰并进的阶段。Open-Sora Plan、CogVideoX、HunyuanVideo、Wan 相继开源，把 720p/1080p、十秒级生成带到可复现水平；LTX-Video 用极致压缩的潜空间做实时生成；Seedance 1.0 与 SkyReels-V3 则把提示词跟随、运动合理性与画质三角平衡写进技术报告。</p>
+<p>效率是另一条主线。Pyramidal Flow Matching 用金字塔式多尺度流匹配降低全分辨率训练成本；FramePack 用帧级重要性压缩历史上下文，让「下一帧预测」在固定上下文长度内装下更多帧；AnimateDiff 与 SVD 则分别代表「个性化动画」与「大规模视频扩散」两条应用路线。</p>
+<p>2026 年的关键词是「流式」与「交互」。Causal Self Forcing 指出因果学生应从因果教师蒸馏，而不是从双向教师硬迁；Semantic Forcing 用语义演化约束跨事件转场；GOCS 只对最后一个 chunk 反传，把长序列 on-policy 训练的激活内存压下来；ARLIFT 在不重训的前提下做分辨率外推；Agentic LongLive 用异步 agent 记忆维持长故事的一致性。</p>
+<p>同时，视频模型被重新定义为世界模型：Pre-Trained Video Generative Models as World Simulators 研究如何把静态提示的视频生成器变成可交互模拟器。这条线直接连接卷二的世界模型与 VLA 域——视频生成不再只是「出片」，而是「预测未来」。</p>
+<p>读这一域建议按「表示（潜空间/像素）→ 架构（UNet/DiT/自回归）→ 训练（全序列/流式/少步）→ 应用（创作/世界模型）」四层推进。注意区分「离线高质量生成」与「在线低延迟生成」两种目标，它们的评测口径完全不同。</p><div class="formula">$$p_\theta(x_{1:T}\mid c)=\prod_{k=1}^{K} p_\theta\big(x_k \mid x_{<k}, c\big),\qquad x_k \sim \mathrm{Flow}_\theta(\cdot\mid x_{<k}, c)$$<div class="cap">流式自回归视频生成的分解：把长视频切成块，每块以历史块与提示为条件、用少步流/扩散采样。延迟由块大小与采样步数决定，一致性由历史条件与记忆机制保证。</div></div><h2>潜空间视频扩散的起点</h2><p>把图像 LDM 扩展到视频、用 DiT 建模时空、以及 Sora 式路线综述。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2304.08818.html">Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2304.08818" target="_blank" rel="noopener">arXiv:2304.08818</a></div>
+<p class="note">Align your Latents 把 Latent Diffusion 扩展到视频：在潜空间加时序层，用低帧率条件帧做长视频外推。是「视频 LDM」的起点。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2401.03048.html">Latte: Latent Diffusion Transformer for Video Generation</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2401.03048" target="_blank" rel="noopener">arXiv:2401.03048</a></div>
+<p class="note">Latte 把 DiT 的空间注意力扩展为时空注意力，用 patch 化视频 latent 训练纯 Transformer 视频模型；验证了 DiT 在视频上的可扩展性。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2402.17177.html">Sora: A Review on Background, Technology, Limitations, and Opportunities of Large Vision Models</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2402.17177" target="_blank" rel="noopener">arXiv:2402.17177</a></div>
+<p class="note">Sora 技术综述：系统梳理时空 patch、大规模 DiT、可变分辨率与时长训练等要素，是理解「视频基础模型」路线的入门材料。</p>
+<div class="tags"><span class="tag survey">综述</span></div>
+</div></div><h2>开源与旗舰模型</h2><p>Open-Sora、CogVideoX、HunyuanVideo、Wan、LTX、Seedance、SkyReels 的配方对比。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2412.00131.html">Open-Sora Plan: Open-Source Large Video Generation Model</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2412.00131" target="_blank" rel="noopener">arXiv:2412.00131</a></div>
+<p class="note">Open-Sora Plan 开源大规模视频生成模型，给出数据、架构、训练阶段与推理优化的完整配方，是复现视频 DiT 的重要参照。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2408.06072.html">CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2408.06072" target="_blank" rel="noopener">arXiv:2408.06072</a></div>
+<p class="note">CogVideoX 用 3D 因果 VAE 压缩时空、专家 Transformer 做文本-视频对齐，在开源模型中率先把质量与推理成本平衡好。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2412.03603.html">HunyuanVideo: A Systematic Framework For Large Video Generative Models</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2412.03603" target="_blank" rel="noopener">arXiv:2412.03603</a></div>
+<p class="note">HunyuanVideo 系统框架：数据清洗、双流 DiT、图像-视频联合训练与推理加速，是 2024 年开源视频模型的旗舰之一。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2503.20314.html">Wan: Open and Advanced Large-Scale Video Generative Models</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2503.20314" target="_blank" rel="noopener">arXiv:2503.20314</a></div>
+<p class="note">Wan 开源系列把 1.3B/14B 多尺寸、图生视频与特效能力做成产品级模型；技术报告详细披露数据与训练策略。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2511.18870.html">HunyuanVideo 1.5 Technical Report</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 188</span> <a href="https://arxiv.org/abs/2511.18870" target="_blank" rel="noopener">arXiv:2511.18870</a></div>
+<p class="note">HunyuanVideo 1.5 技术报告：在 1.5 代上改进运动质量、提示词跟随与推理效率，是 2025 年底开源视频模型的代表。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2501.00103.html">LTX-Video: Realtime Video Latent Diffusion</a></div>
+<div class="meta"><span class="yr">2024</span> <span>arXiv.org</span> <span>引用 725</span> <a href="https://arxiv.org/abs/2501.00103" target="_blank" rel="noopener">arXiv:2501.00103</a></div>
+<p class="note">LTX-Video 用极高压缩率的潜空间与实时级采样，把视频生成延迟压到秒级；代表「实时视频」这一极端效率路线。</p>
+<div class="tags"><span class="tag new">前沿</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2506.09113.html">Seedance 1.0: Exploring the Boundaries of Video Generation Models</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 311</span> <a href="https://arxiv.org/abs/2506.09113" target="_blank" rel="noopener">arXiv:2506.09113</a></div>
+<p class="note">Seedance 1.0 系统研究提示词跟随、运动合理性与视觉质量的三角平衡，并给出多阶段训练与数据配方。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2601.17323.html">SkyReels-V3 Technique Report</a></div>
+<div class="meta"><span class="yr">2026</span> <span>arXiv.org</span> <span>引用 21</span> <a href="https://arxiv.org/abs/2601.17323" target="_blank" rel="noopener">arXiv:2601.17323</a></div>
+<p class="note">SkyReels-V3 用统一多模态 in-context 学习框架做条件视频生成，覆盖参考图、音频、镜头控制等多种条件。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>效率、长视频与个性化</h2><p>金字塔流匹配、帧上下文压缩、动画个性化、大规模视频扩散。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2410.05954.html">Pyramidal Flow Matching for Efficient Video Generative Modeling</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2410.05954" target="_blank" rel="noopener">arXiv:2410.05954</a></div>
+<p class="note">Pyramidal Flow Matching 用多尺度金字塔潜变量与流匹配，避免全分辨率直接训练，显著降低视频生成的计算量。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2504.12626.html">Frame Context Packing and Drift Prevention in Next-Frame-Prediction Video Diffusion Models</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2504.12626" target="_blank" rel="noopener">arXiv:2504.12626</a></div>
+<p class="note">FramePack 按帧重要性压缩历史上下文，使「下一帧预测」在固定上下文长度内装下更多帧，并给出防漂移的训练技巧。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2307.04725.html">AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2307.04725" target="_blank" rel="noopener">arXiv:2307.04725</a></div>
+<p class="note">AnimateDiff 在冻结的文生图模型上插入运动模块，用短视频微调获得个性化动画能力；是「低成本视频化」的经典路线。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2311.15127.html">Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2311.15127" target="_blank" rel="noopener">arXiv:2311.15127</a></div>
+<p class="note">Stable Video Diffusion 用大规模视频数据训练潜空间视频扩散，系统研究数据筛选与运动表示；是开源视频扩散的早期里程碑。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2510.27364.html">Fine-Tuning Open Video Generators for Cinematic Scene Synthesis: A Small-Data Pipeline with LoRA and Wan2.1 I2V</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <a href="https://arxiv.org/abs/2510.27364" target="_blank" rel="noopener">arXiv:2510.27364</a></div>
+<p class="note">用 LoRA 与 Wan2.1 I2V 做小数据电影级场景微调：两阶段解耦「视觉风格」与「运动生成」，是制作向的实用管线。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>2026 流式交互与世界模型</h2><p>因果蒸馏、语义强制、单块反传、免训练外推、agent 记忆——低延迟长故事的五种解法。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2502.07825.html">Pre-Trained Video Generative Models as World Simulators</a></div>
+<div class="meta"><span class="yr">2025</span> <span>AAAI Conference on Artificial Intelligence</span> <span>引用 57</span> <a href="https://arxiv.org/abs/2502.07825" target="_blank" rel="noopener">arXiv:2502.07825</a></div>
+<p class="note">研究如何把预训练视频生成器变成可交互世界模拟器：用动作条件与历史帧训练，让模型响应玩家输入而非静态提示。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.38678.html">Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.38678" target="_blank" rel="noopener">arXiv:2611.38678</a></div>
+<p class="note">Causal Self Forcing 发现因果学生从双向教师蒸馏存在架构错配，改用因果教师后学生更强；对「蒸馏教师怎么选」给出反直觉结论。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.41909.html">Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.41909" target="_blank" rel="noopener">arXiv:2611.41909</a></div>
+<p class="note">Semantic Forcing 用语义演化（事件级计划）约束流式生成，解决跨事件转场不合理与事件内重复的问题。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2612.01998.html">GOCS: Gradient Backpropagation of One Chunk is All You Need for Streaming Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01998" target="_blank" rel="noopener">arXiv:2612.01998</a></div>
+<p class="note">GOCS 只对最后一个 chunk 做梯度反传，把流式视频 on-policy 训练的激活内存从「随 rollout 长度增长」压成常数级。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2612.01190.html">ARLIFT: Training-Free Resolution Extrapolation for Few-Step Autoregressive Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01190" target="_blank" rel="noopener">arXiv:2612.01190</a></div>
+<p class="note">ARLIFT 免训练地把少步自回归视频模型外推到更高分辨率：用低分辨率生成提供结构、高分辨率生成做细节，避免误差沿历史传播。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2612.01206.html">Video-PiD: One-Step High Resolution Streaming Pixel Diffusion Renderer for Video World Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01206" target="_blank" rel="noopener">arXiv:2612.01206</a></div>
+<p class="note">Video-PiD 做一步高分辨率流式像素扩散渲染器：跳过「潜空间解码 + 单独精修」的串行开销，直接输出像素级画面。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.34907.html">Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.34907" target="_blank" rel="noopener">arXiv:2611.34907</a></div>
+<p class="note">Agentic LongLive 用异步 agent 记忆维持长交互故事中人物/物体/场景的一致性；把「离线多镜头规划」改造成「在线增量记忆」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>VBench / VBench-2.0</td><td>视频生成的综合评测：主体一致性、运动合理性、美学质量、文本对齐等维度。</td></tr><tr><td>GenEval-Video / MovieGenBench</td><td>提示词跟随与人类偏好的视频专项评测。</td></tr><tr><td>WorldScore / 交互一致性</td><td>世界模型路线的评测：动作响应、物理合理性、长时一致性。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2304.08818.html">Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models</a>、<a href="../paper/2401.03048.html">Latte: Latent Diffusion Transformer for Video Generation</a>、<a href="../paper/2402.17177.html">Sora: A Review on Background, Technology, Limitations, and Opportunities of Large Vision Models</a></li><li><strong>进阶</strong>：<a href="../paper/2408.06072.html">CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer</a>、<a href="../paper/2412.03603.html">HunyuanVideo: A Systematic Framework For Large Video Generative Models</a>、<a href="../paper/2503.20314.html">Wan: Open and Advanced Large-Scale Video Generative Models</a>、<a href="../paper/2410.05954.html">Pyramidal Flow Matching for Efficient Video Generative Modeling</a></li><li><strong>前沿</strong>：<a href="../paper/2611.38678.html">Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation</a>、<a href="../paper/2612.01998.html">GOCS: Gradient Backpropagation of One Chunk is All You Need for Streaming Video Generation</a>、<a href="../paper/2612.01206.html">Video-PiD: One-Step High Resolution Streaming Pixel Diffusion Renderer for Video World Models</a>、<a href="../paper/2502.07825.html">Pre-Trained Video Generative Models as World Simulators</a></li></ul><h2>趋势判断</h2><p>流式生成的「一致性」缺乏统一度量：人物/场景在长故事中漂移，现有 VBench 指标覆盖不足。</p>
+<p>因果 vs 双向教师之争刚起步：Causal Self Forcing 的结论需要更多独立复现。</p>
+<p>世界模型的「可交互」与「可评测」脱节：多数演示是定性视频，缺少可复现的动作-结果协议。</p>
+<p>算力门槛仍在：开源旗舰的训练成本以千卡计，学术团队只能做微调与效率研究。</p></div><div class="pager"><a href="A3.html">← A3 图像生成与扩散 Transformer</a><a href="A5.html">A5 语音、音频与音视频联合生成 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

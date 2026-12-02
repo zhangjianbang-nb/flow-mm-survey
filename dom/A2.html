@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2 流/扩散方法与蒸馏 · Flow/Diffusion 调研</title><meta name="description" content="从 DDPM 到流匹配，再到一步生成的蒸馏谱系——生成模型的方法主干">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="on">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷一</h4><a href="A1.html" class=""><span class="num">A1</span>数学与理论基础</a><a href="A2.html" class="on"><span class="num">A2</span>流/扩散方法与蒸馏</a><a href="A3.html" class=""><span class="num">A3</span>图像生成与扩散 Transformer</a><a href="A4.html" class=""><span class="num">A4</span>视频生成与世界模型</a><a href="A5.html" class=""><span class="num">A5</span>语音、音频与音视频联合生成</a><a href="A6.html" class=""><span class="num">A6</span>文本流匹配与扩散语言模型</a><a href="A7.html" class=""><span class="num">A7</span>分子、蛋白与材料生成</a><a href="A8.html" class=""><span class="num">A8</span>天气、气候与物理仿真</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol1.html">卷一</a> / A2</div>
+<div class="prose"><h1>流/扩散方法与蒸馏</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Flow Matching, Diffusion and Distillation</div>
+<p style="color:var(--muted);font-size:17px">从 DDPM 到流匹配，再到一步生成的蒸馏谱系——生成模型的方法主干</p>
+<div class="dstats"><div class="dstat">论文 <b>72</b></div><div class="dstat">年份 <b>2020–2026</b></div><div class="dstat">2025+ <b>61</b></div><div class="dstat">冷热 <b>2026 年的方法主线是「分布匹配 + 轨迹正则」的融合：DMD 一脉在诊断自身更新，flow map 一脉在追求任意步数都自洽的教师。</b></div></div><p>这一域是整份调研的方法主干。扩散模型用一条离散或连续的加噪链定义生成过程，流匹配则直接回归连接两端分布的速度场；两者共享同一个连续性方程，差别在于「路径怎么选、速度怎么参数化」。</p>
+<p>扩散一侧的四块基石是 DDPM、DDIM、iDDPM 与 EDM：DDPM 给出变分下界与去噪目标，DDIM 把采样变成确定性隐式过程，iDDPM 改进噪声调度与方差，EDM 把预处理、训练噪声分布、采样器解耦成可分析的设计空间。DPM-Solver 则把采样看成 ODE 数值解，用指数积分器把步数压到 10 步量级。</p>
+<p>流匹配一侧由 FM、Rectified Flow 与 Stochastic Interpolants 三篇构成：FM 回归条件速度场，Rectified Flow 用直线插值把传输路径拉直，Stochastic Interpolants 把流与扩散统一成同一个插值框架。2026 年这条线继续向几何推广——黎曼流形上的切片传输耦合、用 Hopf–Lax 公式定义形态学速度场实现一步生成。</p>
+<p>蒸馏是方法域的第二条主线。Progressive Distillation 把步数折半递归蒸馏；Consistency Model 一脉要求「任意时刻都能直接映射到终点」；Shortcut 与 Flow Map Matching 学习有限区间上的平均速度；Align Your Flow 把 flow map 蒸馏扩展到连续时间；MeanFlow 学「长跳」；SiD 用得分恒等式做少步蒸馏；CTM 把一致性轨迹推广到图像编辑。</p>
+<p>2026 年的蒸馏研究进入「诊断期」：eDMD 用端点分布匹配替代轨迹匹配，轨迹正则化蒸馏试图兼顾两种范式，FisherDistill 用闭式 Fisher 判别器做分布对齐，Disagreement-Aware DMD 让 DMD 用自己的更新信号做诊断，还有工作系统研究 on-policy 蒸馏在扩散模型里的迁移机制。</p>
+<p>读这一域的顺序建议：先 DDPM/DDIM/EDM 建立扩散语言，再 FM/Rectified Flow/Stochastic Interpolants 建立流语言，最后按「轨迹对齐 vs 分布匹配」两条线读蒸馏。公式只需记住两个：去噪目标和流匹配目标。</p><div class="formula">$$\mathcal{L}_{\mathrm{FM}}(\theta)=\mathbb{E}_{t,\,x_0,x_1}\Big\|v_\theta(x_t,t)-\big(\dot\alpha_t x_1+\dot\beta_t x_0\big)\Big\|^2,\qquad x_t=\alpha_t x_1+\beta_t x_0$$<div class="cap">流匹配的回归目标：给定插值路径 x_t，网络只需拟合其时间导数（条件速度）。扩散模型的去噪目标可写成它的特例（α_t 为噪声调度、β_t 为信号调度）。</div></div><h2>扩散模型的四块基石</h2><p>变分目标、确定性采样、噪声调度、设计空间与快速 ODE 求解器。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2006.11239.html">Denoising Diffusion Probabilistic Models</a></div>
+<div class="meta"><span class="yr">2020</span> <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">arXiv:2006.11239</a></div>
+<p class="note">DDPM 用两个马尔可夫链定义前向加噪与反向去噪，把训练目标化简成预测噪声的均方误差，并给出与去噪得分匹配的等价关系。它是现代扩散模型的原点。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2010.02502.html">Denoising Diffusion Implicit Models</a></div>
+<div class="meta"><span class="yr">2020</span> <a href="https://arxiv.org/abs/2010.02502" target="_blank" rel="noopener">arXiv:2010.02502</a></div>
+<p class="note">DDIM 发现同一训练目标对应一族非马尔可夫推理过程，取确定性版本后可以用更少步数采样，并支持潜空间插值。它把「采样器」从训练中解耦出来。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2102.09672.html">Improved Denoising Diffusion Probabilistic Models</a></div>
+<div class="meta"><span class="yr">2021</span> <a href="https://arxiv.org/abs/2102.09672" target="_blank" rel="noopener">arXiv:2102.09672</a></div>
+<p class="note">iDDPM 系统改进噪声调度（余弦调度）与反向方差，使扩散在低步数下更稳定；首次让扩散模型在 ImageNet 上超过 GAN 的 FID。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2206.00364.html">Elucidating the Design Space of Diffusion-Based Generative Models</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2206.00364" target="_blank" rel="noopener">arXiv:2206.00364</a></div>
+<p class="note">EDM 把扩散的设计空间拆成预处理、训练噪声分布、ODE 求解器三块，逐块做消融，给出 Deterministic Sampler 与随机采样器的统一配方。是工程上最常被照抄的论文之一。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2206.00927.html">DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2206.00927" target="_blank" rel="noopener">arXiv:2206.00927</a></div>
+<p class="note">DPM-Solver 把概率流 ODE 的解写成指数积分形式，利用半线性结构做高阶近似，在 10–20 步内达到千步采样的质量。它让「扩散采样 = ODE 数值解」成为共识。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>流匹配与插值统一</h2><p>回归速度场、拉直路径、统一流与扩散；2026 年走向黎曼几何与形态学一步映射。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2210.02747.html">Flow Matching for Generative Modeling</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2210.02747" target="_blank" rel="noopener">arXiv:2210.02747</a></div>
+<p class="note">Flow Matching 直接指定两端分布之间的插值路径，回归条件速度场，训练无需模拟 SDE。它把生成问题变成「学一个传输映射」，是流模型的开篇。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2209.14577.html">Rectified Flow: A Marginal Preserving Approach to Optimal Transport</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2209.14577" target="_blank" rel="noopener">arXiv:2209.14577</a></div>
+<p class="note">Rectified Flow 用直线插值连接噪声与数据，并迭代「拉直」轨迹，使少步采样更准；同时给出与最优传输的联系。是 SD3、Flux 等模型的理论源头之一。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2303.08797.html">Stochastic Interpolants: A Unifying Framework for Flows and Diffusions</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2303.08797" target="_blank" rel="noopener">arXiv:2303.08797</a></div>
+<p class="note">Stochastic Interpolants 把流匹配与扩散统一成同一个插值框架：只要指定插值系数与噪声项，就能同时得到概率流 ODE 与反向 SDE。是「流与扩散本是一家」的正式表述。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2612.01362.html">Circularly Sliced Transport Couplings for Riemannian Flow Matching</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01362" target="_blank" rel="noopener">arXiv:2612.01362</a></div>
+<p class="note">针对黎曼条件流匹配的端点耦合问题，提出循环切片传输耦合，用一维切片近似测地线代价，在保持低传输成本的同时避免昂贵的匹配计算。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.40051.html">Morphological Flow Matching: One-Step Generation via Hopf-Lax Formula in Riemannian Manifolds</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.40051" target="_blank" rel="noopener">arXiv:2611.40051</a></div>
+<p class="note">MorphoFM 用学习到的标量势的形态学腐蚀定义速度场（Hopf–Lax 公式），构造连续一步映射；解决了普通一步流映射无法分离不相连模态的问题。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>少步蒸馏的谱系</h2><p>从步数折半到任意步自洽：Progressive、Consistency、Shortcut、Flow Map、MeanFlow、SiD。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2202.00512.html">Progressive Distillation for Fast Sampling of Diffusion Models</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2202.00512" target="_blank" rel="noopener">arXiv:2202.00512</a></div>
+<p class="note">Progressive Distillation 把教师的两步采样蒸馏成学生的一步，再递归折半，用少量步数逼近教师。它是最早的「少步蒸馏」范式，后续一致性模型可视为其连续时间推广。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2410.12557.html">One Step Diffusion via Shortcut Models</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2410.12557" target="_blank" rel="noopener">arXiv:2410.12557</a></div>
+<p class="note">Shortcut Models 让网络同时接收当前噪声水平与大跳步长，学习有限区间上的平均速度；单模型即可在 1–128 步之间切换，无需多阶段蒸馏。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2406.07507.html">Flow map matching with stochastic interpolants: A mathematical framework for consistency models</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2406.07507" target="_blank" rel="noopener">arXiv:2406.07507</a></div>
+<p class="note">Flow Map Matching 用随机插值框架学习两点之间的 flow map，并给出其与扩散模型、一致性模型的数学关系；是 flow map 蒸馏的理论基础。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2506.14603.html">Align Your Flow: Scaling Continuous-Time Flow Map Distillation</a></div>
+<div class="meta"><span class="yr">2025</span> <span>Neural Information Processing Systems</span> <span>引用 116</span> <a href="https://arxiv.org/abs/2506.14603" target="_blank" rel="noopener">arXiv:2506.14603</a></div>
+<p class="note">Align Your Flow 把连续时间 flow map 蒸馏扩展到大规模文生图，指出一致性模型在步数增加时性能反而下降的问题，并给出「任意步数都自洽」的训练方案。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2410.11081.html">Simplifying, Stabilizing and Scaling Continuous-Time Consistency Models</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2410.11081" target="_blank" rel="noopener">arXiv:2410.11081</a></div>
+<p class="note">sCM 简化并稳定连续时间一致性模型的训练：去掉离散时间网格与昂贵的高阶导数，用雅可比向量积近似，把一致性训练扩展到 1.5B 参数级模型。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2511.13019.html">MeanFlow Transformers with Representation Autoencoders</a></div>
+<div class="meta"><span class="yr">2025</span> <span>Computer Vision and Pattern Recognition</span> <span>引用 6</span> <a href="https://arxiv.org/abs/2511.13019" target="_blank" rel="noopener">arXiv:2511.13019</a></div>
+<p class="note">MeanFlow 用「平均速度」代替瞬时速度，学习从噪声到数据的长跳；本文进一步把它与表征自编码器结合，解决潜空间 MeanFlow 训练不稳定的问题。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2505.12674.html">Few-Step Diffusion via Score identity Distillation</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 16</span> <a href="https://arxiv.org/abs/2505.12674" target="_blank" rel="noopener">arXiv:2505.12674</a></div>
+<p class="note">SiD 用得分恒等式构造蒸馏损失，不需要真实图像或教师合成图像即可蒸馏高分辨率文生图模型；在少步生成上兼顾质量与训练成本。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2403.12510.html">Generalized Consistency Trajectory Models for Image Manipulation</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2403.12510" target="_blank" rel="noopener">arXiv:2403.12510</a></div>
+<p class="note">CTM 把一致性轨迹模型推广到图像编辑与修复：利用扩散的迭代结构做细粒度控制，同时保留少步采样的效率。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>2026 蒸馏前沿：诊断与融合</h2><p>端点匹配、轨迹正则、闭式判别器、自诊断 DMD，以及 on-policy 蒸馏的机理研究。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2611.17194.html">eDMD: Endpoint Distribution Matching for Few-Step Diffusion Distillation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.17194" target="_blank" rel="noopener">arXiv:2611.17194</a></div>
+<p class="note">eDMD 指出多步蒸馏中 fake score model 与学生的分布跟踪存在偏差，改用端点分布匹配作为主信号，减少对中间轨迹的依赖。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.12978.html">Trajectory-Regularized Distribution Distillation for One-Step Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.12978" target="_blank" rel="noopener">arXiv:2611.12978</a></div>
+<p class="note">轨迹正则化分布蒸馏：把「轨迹对齐」与「分布匹配」两种范式结合，用教师 ODE 轨迹做正则、用分布匹配做主干，缓解极小采样预算下轨迹监督退化的问题。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.07604.html">FisherDistill: Diffusion Distribution Distillation via Closed-Form Fisher Critics</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.07604" target="_blank" rel="noopener">arXiv:2611.07604</a></div>
+<p class="note">FisherDistill 用闭式 Fisher 判别器替代对抗判别器做分布对齐，避免 GAN 式训练的不稳定，同时缩小激进蒸馏后的残余分布差距。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.11898.html">Disagreement-Aware Distribution Matching Distillation for Few-Step Diffusion Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.11898" target="_blank" rel="noopener">arXiv:2611.11898</a></div>
+<p class="note">让 DMD 用自身更新过程中已有的信号做诊断（disagreement-aware），在不增加额外监督的前提下改进少步蒸馏的优化方向。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.39838.html">Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.39838" target="_blank" rel="noopener">arXiv:2611.39838</a></div>
+<p class="note">系统研究扩散模型中的 on-policy 蒸馏：通过受控比较与轨迹干预，分析「学生自己走轨迹」时的知识迁移机制，覆盖文生图、编辑与多图组合。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2608.15215.html">The Distributional View of Knowledge Distillation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2608.15215" target="_blank" rel="noopener">arXiv:2608.15215</a></div>
+<p class="note">从分布视角重写知识蒸馏：教师不应被表示成单个软化输出，而应表示成一个分布族；指出逐点 KL 对「错误 token 分到多少概率」是盲的。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>ImageNet 256×256 FID</td><td>扩散/流模型最经典的无条件生成基准；EDM、SiD、sCM 都以此为主战场。</td></tr><tr><td>COCO / GenEval（文生图）</td><td>文生图蒸馏论文常用 FID、CLIP Score 与 GenEval 组合评估。</td></tr><tr><td>NFE–质量曲线</td><td>少步蒸馏的核心口径：横轴是网络前向次数，纵轴是 FID/人类偏好，比较「同等算力下的质量」。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2006.11239.html">Denoising Diffusion Probabilistic Models</a>、<a href="../paper/2010.02502.html">Denoising Diffusion Implicit Models</a>、<a href="../paper/2206.00364.html">Elucidating the Design Space of Diffusion-Based Generative Models</a>、<a href="../paper/2210.02747.html">Flow Matching for Generative Modeling</a></li><li><strong>进阶</strong>：<a href="../paper/2303.08797.html">Stochastic Interpolants: A Unifying Framework for Flows and Diffusions</a>、<a href="../paper/2209.14577.html">Rectified Flow: A Marginal Preserving Approach to Optimal Transport</a>、<a href="../paper/2410.12557.html">One Step Diffusion via Shortcut Models</a>、<a href="../paper/2406.07507.html">Flow map matching with stochastic interpolants: A mathematical framework for consistency models</a></li><li><strong>前沿</strong>：<a href="../paper/2506.14603.html">Align Your Flow: Scaling Continuous-Time Flow Map Distillation</a>、<a href="../paper/2410.11081.html">Simplifying, Stabilizing and Scaling Continuous-Time Consistency Models</a>、<a href="../paper/2611.17194.html">eDMD: Endpoint Distribution Matching for Few-Step Diffusion Distillation</a>、<a href="../paper/2611.12978.html">Trajectory-Regularized Distribution Distillation for One-Step Generation</a>、<a href="../paper/2611.39838.html">Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights</a></li></ul><h2>趋势判断</h2><p>轨迹对齐与分布匹配的融合是当前主流方向，但两者的理论关系仍未理清：什么条件下分布匹配优于轨迹监督，缺乏统一结论。</p>
+<p>一步生成的质量上限受教师分布覆盖影响：教师没学到的模态，学生更不可能生成；「蒸馏能否超过教师」仍是开放问题。</p>
+<p>蒸馏评测碎片化：FID、CLIP、人类偏好、GenEval 各用各的，跨论文的 NFE–质量曲线难以直接比较。</p>
+<p>视频与多模态蒸馏刚开始：时序一致性、音画同步等约束使「轨迹」定义本身变复杂。</p></div><div class="pager"><a href="A1.html">← A1 数学与理论基础</a><a href="A3.html">A3 图像生成与扩散 Transformer →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MLIPDiff: Guiding Denoising Diffusion Models for Structure-Based Drug Design via Machine-Learned Interatomic Potentials · 调研条目</title><meta name="description" content="MLIPDiff: Guiding Denoising Diffusion Models for Structure-Based Drug Design via Machine-Learned Interatomic Potentials">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A7.html">A7</a> / 2610.33315</div>
+<div class="prose"><h1>MLIPDiff: Guiding Denoising Diffusion Models for Structure-Based Drug Design via Machine-Learned Interatomic Potentials</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2610.33315</b></div></div>
+<p style="color:var(--muted);font-size:14px">Yiyan Liao, Amin Tavakoli, Yu Zhang, Anima Anandkumar</p>
+<div class="note"><b>中文札记：</b>MLIPDiff 用机器学习原子间势在推理时引导扩散对接，修正与蛋白碰撞的非物理位姿；把物理先验注入生成过程而非只做事后筛选。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Diffusion models have become a dominant approach to structure-based drug design. However, because they are trained primarily to fit reference structures, they often place ligands in physically implausible poses that clash with the protein. We introduce MLIPDiff, an inference-time guidance method that can be applied to pretrained diffusion models for ligand generation. The method uses physics-informed guidance from UMA (Universal Models for Atoms), a machine-learned interatomic potential (MLIP). The guidance combines four weighted energy terms (protein-ligand interaction, ligand strain, steric clash, and pocket anchoring) and uses the original model checkpoint without retraining. On CrossDocked2020, MLIPDiff completely eliminates protein-ligand collisions while preserving the ligand&#x27;s local geometry, improving bond-length distributions and physical plausibility relative to the base model. Compared to models such as NucleusDiff that are specifically designed to reduce atomic clashes, MLIPDiff achieves clash-free structures without compromising local geometry. It maintains the base model&#x27;s PoseBusters pass rate and attains the best median Vina Score, Vina Min, and Vina Dock, surpassing both the base model and NucleusDiff, with a median of 59.6\% of ligands per pocket binding more strongly than the reference. MLIPDiff thus addresses a limitation of prior methods by generating physically plausible structures with favorable predicted binding affinity using a single frozen model and no additional training.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2610.33315" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2610.33315" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A7.html">A7</a></p>
+<h2>同域论文</h2><ul><li><a href="2610.08937.html">A Shortcut to Structure in AlphaFold 3</a>（2026）</li><li><a href="2612.02346.html">Learned Handed Frames for Chirality-Aware Equivariant Molecular Diffusion</a>（2026）</li><li><a href="2612.00782.html">MolGPF: A Periodic-Table-Wide Generative Pre-trained Flow Model for 3D Molecules</a>（2026）</li><li><a href="2611.36538.html">Tomographic Mapping of Primordial Minihalos through Rotational Emission Lines of Molecular Hydrogen</a>（2026）</li><li><a href="2611.35022.html">Scalable and Accurate Generative Sampling of Molecular Equilibrium Ensembles</a>（2026）</li><li><a href="2611.33985.html">MolGPAO: Molecular Generative Pre-trained Autoregressive Octrees with Seamless Speculative Decoding</a>（2026）</li><li><a href="2611.33543.html">Effects of Yttrium doping on Proton Conductivity in Ba(Fe, Co, Zr, Y)O$_{3-δ}$ Cathode Materials for Proton Ceramic Fuel Cells</a>（2026）</li><li><a href="2611.23725.html">XANES-Guided Molecular Structure Generation via Conditional Diffusion and Forward Spectral Prediction</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

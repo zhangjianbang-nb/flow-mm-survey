@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fine-Tuning Open Video Generators for Cinematic Scene Synthesis: A Small-Data Pipeline with LoRA and Wan2.1 I2V · 调研条目</title><meta name="description" content="Fine-Tuning Open Video Generators for Cinematic Scene Synthesis: A Small-Data Pipeline with LoRA and Wan2.1 I2V">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A4.html">A4</a> / 2510.27364</div>
+<div class="prose"><h1>Fine-Tuning Open Video Generators for Cinematic Scene Synthesis: A Small-Data Pipeline with LoRA and Wan2.1 I2V</h1>
+<div class="dstats"><div class="dstat">年份 <b>2025</b></div><div class="dstat">arXiv <b>2510.27364</b></div></div>
+<p style="color:var(--muted);font-size:14px">Meftun Akarsu, Kerem Catay, Sedat Bin Vedat, Enes Kutay Yarkan, Ilke Senturk, Arda Sar, Dafne Eksioglu</p>
+<div class="note"><b>中文札记：</b>用 LoRA 与 Wan2.1 I2V 做小数据电影级场景微调：两阶段解耦「视觉风格」与「运动生成」，是制作向的实用管线。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">We present a practical pipeline for fine-tuning open-source video diffusion transformers to synthesize cinematic scenes for television and film production from small datasets. The proposed two-stage process decouples visual style learning from motion generation. In the first stage, Low-Rank Adaptation (LoRA) modules are integrated into the cross-attention layers of the Wan2.1 I2V-14B model to adapt its visual representations using a compact dataset of short clips from Ay Yapim&#x27;s historical television film El Turco. This enables efficient domain transfer within hours on a single GPU. In the second stage, the fine-tuned model produces stylistically consistent keyframes that preserve costume, lighting, and color grading, which are then temporally expanded into coherent 720p sequences through the model&#x27;s video decoder. We further apply lightweight parallelization and sequence partitioning strategies to accelerate inference without quality degradation. Quantitative and qualitative evaluations using FVD, CLIP-SIM, and LPIPS metrics, supported by a small expert user study, demonstrate measurable improvements in cinematic fidelity and temporal stability over the base model. The complete training and inference pipeline is released to support reproducibility and adaptation across cinematic domains.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2510.27364" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2510.27364" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A4.html">A4</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.00103.html">LTX-Video: Realtime Video Latent Diffusion</a>（2024）</li><li><a href="2506.09113.html">Seedance 1.0: Exploring the Boundaries of Video Generation Models</a>（2025）</li><li><a href="2511.18870.html">HunyuanVideo 1.5 Technical Report</a>（2025）</li><li><a href="2502.07825.html">Pre-Trained Video Generative Models as World Simulators</a>（2025）</li><li><a href="2601.17323.html">SkyReels-V3 Technique Report</a>（2026）</li><li><a href="2510.08271.html">SViM3D: Stable Video Material Diffusion for Single Image 3D Generation</a>（2025）</li><li><a href="2611.39940.html">TSD: Few-Step Video Diffusion with Temporal Subspace Distillation</a>（2026）</li><li><a href="2611.38678.html">Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

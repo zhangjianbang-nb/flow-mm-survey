@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HalluWord: A Benchmark for Word-Level Detection of Self-Generated Hallucinations in Vision-Language Models · 调研条目</title><meta name="description" content="HalluWord: A Benchmark for Word-Level Detection of Self-Generated Hallucinations in Vision-Language Models">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/T4.html">T4</a> / 2611.40884</div>
+<div class="prose"><h1>HalluWord: A Benchmark for Word-Level Detection of Self-Generated Hallucinations in Vision-Language Models</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.40884</b></div></div>
+<p style="color:var(--muted);font-size:14px">Dengyao Shi, Tianyu Fu, Fei Hu, Anyang Su, Hanning Wang, Shuo Wang, Minghui Wu, Chenxu Zhao</p>
+<div class="note"><b>中文札记：</b>HalluWord 做词级幻觉检测：不只判断「有没有幻觉」，还要定位「从哪个词开始编」；跨模型复用检测器是难点。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Differences in internal representations, tokenization, and native error patterns hinder hallucination detector reuse across vision-language models (VLMs). Training a separate detector for each model incurs additional word-level annotation costs. We introduce HalluWord, a dataset of 91,869 usable native responses from six heterogeneous VLMs with word-level hallucination annotations. HalluWord provides training data and an evaluation benchmark of 1,500 shared image--question pairs from five datasets, comprising 9,000 responses across ten question categories with balanced AI-generated and non-AI-generated images. Responses remain unmodified, preserving each model&#x27;s naturally occurring hallucinations. The benchmark supports both probe-based and VLM-based detection, with per-model evaluation and protocols for assessing transfer without target hallucination labels. We explore two cross-model approaches: OmniProbe aligns heterogeneous representations to reuse a frozen source probe, while OmniDetect uses a shared post-trained external VLM to localize hallucinated words. HalluWord provides a common testbed for fine-grained hallucination detection and cross-model detector reuse. this https URL</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.40884" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.40884" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/T4.html">T4</a></p>
+<h2>同域论文</h2><ul><li><a href="2612.00832.html">From Understanding to Recommendation: Benchmarking and Empowering Multimodal Large Language Models for Portrait Photography</a>（2026）</li><li><a href="2612.01883.html">Who Is in the Image? Benchmarking Any Identity Anonymization in Multimodal Large Language Models</a>（2026）</li><li><a href="2612.02269.html">Minimum-Sufficient Decoding for Hallucination Mitigation in Audio-Visual LLMs</a>（2026）</li><li><a href="2611.41580.html">OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory</a>（2026）</li><li><a href="2612.01413.html">3AGameFactory-GameBench: A Benchmark for Evaluating LLMs&#x27; Real-World Game Development Capabilities</a>（2026）</li><li><a href="2612.01254.html">ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages</a>（2026）</li><li><a href="2612.01089.html">Human-Centered Evaluation of Large Language Models: Multi-Problem Reasoning, Writing Competence, and Visual Referential Communication</a>（2026）</li><li><a href="2612.00540.html">Predicting LLM Benchmark Performance from Few Labels: LLM-Rated Item Difficulty and Hierarchical Shrinkage for Cold-Start Evaluation</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

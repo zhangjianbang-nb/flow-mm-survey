@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A5 语音、音频与音视频联合生成 · Flow/Diffusion 调研</title><meta name="description" content="从 TTS 到音乐，再到「声音与画面同时发生」的联合生成">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="on">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷一</h4><a href="A1.html" class=""><span class="num">A1</span>数学与理论基础</a><a href="A2.html" class=""><span class="num">A2</span>流/扩散方法与蒸馏</a><a href="A3.html" class=""><span class="num">A3</span>图像生成与扩散 Transformer</a><a href="A4.html" class=""><span class="num">A4</span>视频生成与世界模型</a><a href="A5.html" class="on"><span class="num">A5</span>语音、音频与音视频联合生成</a><a href="A6.html" class=""><span class="num">A6</span>文本流匹配与扩散语言模型</a><a href="A7.html" class=""><span class="num">A7</span>分子、蛋白与材料生成</a><a href="A8.html" class=""><span class="num">A8</span>天气、气候与物理仿真</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol1.html">卷一</a> / A5</div>
+<div class="prose"><h1>语音、音频与音视频联合生成</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Speech, Audio and Joint Audio-Video Generation</div>
+<p style="color:var(--muted);font-size:17px">从 TTS 到音乐，再到「声音与画面同时发生」的联合生成</p>
+<div class="dstats"><div class="dstat">论文 <b>42</b></div><div class="dstat">年份 <b>2021–2026</b></div><div class="dstat">2025+ <b>35</b></div><div class="dstat">冷热 <b>2026 年的音视频联合生成进入「数据规模化 + 语义蓝图 + 蒸馏稳定化」阶段：GenAV-1.5M 补数据、Baton 补语义、OmniOPD 补训练稳定性。</b></div></div><p>音频生成比图像生成更难被「看见」，但它的技术线同样清晰。2021 年 Grad-TTS 把扩散引入语音合成，用得分匹配生成 mel 频谱；2023 年 AudioLDM 用潜空间扩散做文本到音频，Voicebox 用流式非自回归模型做多语言语音填充与合成，MusicLM 则把音乐生成写成层次化的语义 token 建模。</p>
+<p>2024–2025 年，流匹配成为语音生成的主流：F5-TTS 用条件流匹配 + DiT 做零样本声音克隆，CosyVoice 2 用流式流匹配做低延迟合成。这条线的共同点是「把文本/时长作为条件、把 mel 作为目标」，训练目标比扩散更简单，采样步数更少。</p>
+<p>音视频联合生成是 2025–2026 年增长最快的子域。Seeing and Hearing 用扩散潜变量对齐器做开放域视觉-音频联合生成；UniAVGen 用非对称跨模态交互处理音视频 token 数量差异；AV-Link 用时间对齐的扩散特征做跨模态条件；OmniVAE 则从 VAE 层面做跨模态对齐，让联合生成共享一个潜空间。</p>
+<p>2026 年的关键进展有三类。数据侧：GenAV-1.5M 放出 154 万条野外音视频片段，填补「高质量配对数据稀缺」的空白。语义侧：Baton 用显式语义蓝图（事件、声源、时间戳）指导联合去噪，解决「粗文本嵌入丢细节」的问题。训练侧：OmniOPD 用 on-policy 蒸馏稳定异构音频/视频奖励的联合优化，UniAVC 用渐进训练与非对称调度减少对配对语料的依赖。</p>
+<p>评测也在补课：AVGen-Bench 做多粒度文本到音视频评测，AVC-Reward 做事件级音画一致性奖励，CAST-Bench 追踪多镜头中「每个声音的来源」。这些基准的共同问题是「音画同步」难以自动度量，目前多依赖人类偏好或奖励模型。</p>
+<p>音乐与通用音频一侧，Stable Audio 3 用可变长度潜扩散覆盖「短音效到几分钟音乐」，YuE2 把符号音乐规划与音频渲染统一。语音一侧，X-Pred MeanFlow 与 DriftTTS 分别从「流式解码」与「无教师少步」两个方向压缩推理成本。</p><div class="formula">$$\mathcal{L}_{\mathrm{CFM}}=\mathbb{E}_{t,\,m_0,m_1}\Big\|v_\theta(m_t,t\mid c)-(m_1-m_0)\Big\|^2,\qquad m_t=(1-t)\,m_0+t\,m_1$$<div class="cap">条件流匹配（CFM）用于语音/音频：m_0 是噪声 mel，m_1 是目标 mel，c 是文本、时长或说话人条件。F5-TTS、CosyVoice 2 一脉都用这个目标；推理时从噪声沿速度场积分到 mel。</div></div><h2>语音与音频生成的奠基</h2><p>扩散 TTS、潜空间音频、流式语音填充、层次化音乐建模。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2105.06337.html">Grad-TTS: A Diffusion Probabilistic Model for Text-to-Speech</a></div>
+<div class="meta"><span class="yr">2021</span> <a href="https://arxiv.org/abs/2105.06337" target="_blank" rel="noopener">arXiv:2105.06337</a></div>
+<p class="note">Grad-TTS 把扩散过程用于 mel 频谱生成，用得分匹配训练、用随机微分方程采样；是最早把扩散 TTS 做到可用质量的论文之一。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2301.12503.html">AudioLDM: Text-to-Audio Generation with Latent Diffusion Models</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2301.12503" target="_blank" rel="noopener">arXiv:2301.12503</a></div>
+<p class="note">AudioLDM 用潜空间扩散做文本到音频，以 CLAP 嵌入为条件；把「音频生成」从语音扩展到音效、音乐与环境声。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2306.15687.html">Voicebox: Text-Guided Multilingual Universal Speech Generation at Scale</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2306.15687" target="_blank" rel="noopener">arXiv:2306.15687</a></div>
+<p class="note">Voicebox 用流式非自回归模型做多语言语音生成、填充与编辑；提出「语音填充」任务，展示统一模型处理多种语音任务的可能。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2301.11325.html">MusicLM: Generating Music From Text</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2301.11325" target="_blank" rel="noopener">arXiv:2301.11325</a></div>
+<p class="note">MusicLM 把音乐生成写成层次化语义 token 的建模问题，用 MuLan 音频-文本对齐与 SoundStream 解码；是文本到音乐的重要里程碑。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2412.10117.html">CosyVoice 2: Scalable Streaming Speech Synthesis with Large Language Models</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2412.10117" target="_blank" rel="noopener">arXiv:2412.10117</a></div>
+<p class="note">CosyVoice 2 用流式流匹配做低延迟语音合成，支持边输入边出声；把「流式」作为语音产品的核心指标。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>流匹配语音与少步解码</h2><p>条件流匹配做零样本克隆，流式 MeanFlow 与无教师 drift 压缩推理成本。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2410.06885.html">F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2410.06885" target="_blank" rel="noopener">arXiv:2410.06885</a></div>
+<p class="note">F5-TTS 用条件流匹配 + DiT 做零样本声音克隆，训练目标简单、采样步数少；是开源 TTS 中被复现最多的配方之一。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2609.12728.html">X-Pred MeanFlow for Streaming Token-to-Mel Speech Decoding</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.12728" target="_blank" rel="noopener">arXiv:2609.12728</a></div>
+<p class="note">X-Pred MeanFlow 把 MeanFlow 用到流式 token-to-mel 解码：用 x-prediction 参数化与长跳采样减少神经函数评估次数，面向实时对话场景。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.03390.html">DriftTTS: Few-Step Text-to-Speech Without Distillation via Distribution-Matching Drift</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.03390" target="_blank" rel="noopener">arXiv:2610.03390</a></div>
+<p class="note">DriftTTS 不依赖教师蒸馏、不做对抗训练，用分布匹配 drift 直接训练少步 mel 生成器；对「少步一定要蒸馏」的默认假设提出替代。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>音视频联合生成</h2><p>潜变量对齐、非对称交互、时间对齐特征、跨模态 VAE、语义蓝图、旗舰联合模型。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2402.17723.html">Seeing and Hearing: Open-domain Visual-Audio Generation with Diffusion Latent Aligners</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2402.17723" target="_blank" rel="noopener">arXiv:2402.17723</a></div>
+<p class="note">Seeing and Hearing 用扩散潜变量对齐器做开放域视觉-音频联合生成：先生成一种模态，再用对齐器条件生成另一种。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2511.03334.html">UniAVGen: Unified Audio and Video Generation with Asymmetric Cross-Modal Interactions</a></div>
+<div class="meta"><span class="yr">2025</span> <span>Computer Vision and Pattern Recognition</span> <span>引用 48</span> <a href="https://arxiv.org/abs/2511.03334" target="_blank" rel="noopener">arXiv:2511.03334</a></div>
+<p class="note">UniAVGen 用非对称跨模态交互处理音视频 token 数量差异（视频 token 多、音频 token 少），在同一扩散框架内联合生成。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2412.15191.html">AV-Link: Temporally-Aligned Diffusion Features for Cross-Modal Audio-Video Generation</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2412.15191" target="_blank" rel="noopener">arXiv:2412.15191</a></div>
+<p class="note">AV-Link 用时间对齐的扩散特征做跨模态条件：把视频扩散中间层的时序特征注入音频分支，反之亦然。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2607.23855.html">OmniVAE: An Audio-Video VAE with Cross-Modal Alignment for Joint Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2607.23855" target="_blank" rel="noopener">arXiv:2607.23855</a></div>
+<p class="note">OmniVAE 是音视频联合 VAE：在压缩层做跨模态对齐，让两种模态共享潜空间；解决「分开编码导致细粒度对应丢失」的问题。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2605.25195.html">Baton: Explicit Semantic Blueprints for Joint Video-Audio Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <span>arXiv.org</span> <span>引用 9</span> <a href="https://arxiv.org/abs/2605.25195" target="_blank" rel="noopener">arXiv:2605.25195</a></div>
+<p class="note">Baton 用显式语义蓝图（事件、声源、时间戳）指导联合生成，替代粗粒度文本嵌入；在复杂语义场景下提升音画同步与稳定性。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.05608.html">Kandinsky 6.0 Video: Foundation Models for Synchronized Video and Audio Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.05608" target="_blank" rel="noopener">arXiv:2610.05608</a></div>
+<p class="note">Kandinsky 6.0 Video 系列（3B/29B）生成 5 秒视频 + 44kHz 同步音频，支持唇形同步；是开源联合生成的旗舰之一。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.37711.html">SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.37711" target="_blank" rel="noopener">arXiv:2611.37711</a></div>
+<p class="note">SANA-Video 2.5 用 16B 混合线性注意力骨干，在单卡上秒级生成 5–15 秒 768p 带声视频；线性注意力使长时生成的状态成本固定。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>2026 数据、评测与蒸馏</h2><p>百万级配对数据、多粒度基准、事件级一致性奖励、on-policy 蒸馏与统一创作。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2611.36699.html">GenAV-1.5M: Scaling In-the-Wild Audio-Visual Data for Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.36699" target="_blank" rel="noopener">arXiv:2611.36699</a></div>
+<p class="note">GenAV-1.5M 放出 154 万条野外音视频片段，覆盖 182 类场景；系统披露筛选、对齐与质量控制流程，填补联合生成的数据缺口。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2604.08540.html">AVGen-Bench: A Task-Driven Benchmark for Multi-Granular Evaluation of Text-to-Audio-Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <span>arXiv.org</span> <span>引用 25</span> <a href="https://arxiv.org/abs/2604.08540" target="_blank" rel="noopener">arXiv:2604.08540</a></div>
+<p class="note">AVGen-Bench 做任务驱动的多粒度文本到音视频评测，覆盖语义对齐、时间同步与感知质量三个层面。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.22321.html">AVC-Reward: Event-Centric Audio-Video Consistency Evaluation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.22321" target="_blank" rel="noopener">arXiv:2610.22321</a></div>
+<p class="note">AVC-Reward 用事件级音画一致性做奖励建模：判断「这个声音是否来自这个事件、是否在该时刻发生」，可用于训练与评测。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.05422.html">CAST-Bench: Tracing Every Sound to Its Source in Multi-Shot Audio-Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.05422" target="_blank" rel="noopener">arXiv:2611.05422</a></div>
+<p class="note">CAST-Bench 追踪多镜头音视频生成中「每个声音的来源」，检验模型是否理解声源与画面的对应关系。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.02803.html">OmniOPD: Stable On-Policy Distillation for Joint Audio-Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.02803" target="_blank" rel="noopener">arXiv:2611.02803</a></div>
+<p class="note">OmniOPD 用 on-policy 蒸馏稳定联合音视频生成：把音频/视频各自的 RL 教师能力迁移到一个学生，缓解异构奖励的跨模态干扰。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.24791.html">UniAVC: Unified Audio-Video Creation via Progressive Training and Asymmetric Scheduling</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.24791" target="_blank" rel="noopener">arXiv:2610.24791</a></div>
+<p class="note">UniAVC 用渐进训练与非对称调度做统一音视频创作：支持联合合成、双向跨模态生成与指令编辑，减少对配对语料的依赖。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.11361.html">SepGen: Multi-Stem Audio-Video Separation and Generation in a Single Model</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.11361" target="_blank" rel="noopener">arXiv:2610.11361</a></div>
+<p class="note">SepGen 在一个模型里做多轨音视频分离与生成：把场景拆成视频、几何与各声源波形，支持新视角下的声源定位与渲染。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2605.17991.html">Stable Audio 3</a></div>
+<div class="meta"><span class="yr">2026</span> <span>arXiv.org</span> <span>引用 14</span> <a href="https://arxiv.org/abs/2605.17991" target="_blank" rel="noopener">arXiv:2605.17991</a></div>
+<p class="note">Stable Audio 3 是可变长度潜扩散音频模型家族（small/medium/large），覆盖短音效到数分钟音乐，并支持编辑。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2609.33757.html">YuE2: Unifying Symbolic and Audio Music Generation at Frontier Quality</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.33757" target="_blank" rel="noopener">arXiv:2609.33757</a></div>
+<p class="note">YuE2 用符号规划统一符号音乐与音频生成：先规划旋律/和声/曲式，再渲染成完整歌曲，兼顾结构与音质。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>WER / SIM（TTS）</td><td>语音合成的词错率与说话人相似度，是零样本克隆的标准口径。</td></tr><tr><td>FAD / CLAP score（音频）</td><td>音频生成的分布距离与文本-音频对齐度。</td></tr><tr><td>AVGen-Bench / AVC-Reward / CAST-Bench</td><td>音视频联合生成的语义、同步与声源一致性评测。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2105.06337.html">Grad-TTS: A Diffusion Probabilistic Model for Text-to-Speech</a>、<a href="../paper/2301.12503.html">AudioLDM: Text-to-Audio Generation with Latent Diffusion Models</a>、<a href="../paper/2410.06885.html">F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching</a></li><li><strong>进阶</strong>：<a href="../paper/2402.17723.html">Seeing and Hearing: Open-domain Visual-Audio Generation with Diffusion Latent Aligners</a>、<a href="../paper/2511.03334.html">UniAVGen: Unified Audio and Video Generation with Asymmetric Cross-Modal Interactions</a>、<a href="../paper/2607.23855.html">OmniVAE: An Audio-Video VAE with Cross-Modal Alignment for Joint Generation</a>、<a href="../paper/2605.25195.html">Baton: Explicit Semantic Blueprints for Joint Video-Audio Generation</a></li><li><strong>前沿</strong>：<a href="../paper/2611.36699.html">GenAV-1.5M: Scaling In-the-Wild Audio-Visual Data for Generation</a>、<a href="../paper/2610.05608.html">Kandinsky 6.0 Video: Foundation Models for Synchronized Video and Audio Generation</a>、<a href="../paper/2611.02803.html">OmniOPD: Stable On-Policy Distillation for Joint Audio-Video Generation</a>、<a href="../paper/2611.37711.html">SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation</a></li></ul><h2>趋势判断</h2><p>音画同步的自动度量仍不成熟：人类偏好与奖励模型是主流，但奖励模型本身可能被「看起来同步」的伪影欺骗。</p>
+<p>联合生成的数据壁垒高：GenAV-1.5M 是重要补充，但版权与隐私问题会限制其扩散。</p>
+<p>语音与音乐的「可控性」差距大：TTS 已能精细控制韵律/情感，音乐生成的结构控制仍弱。</p>
+<p>流式联合生成（边生成边播放）的延迟与一致性权衡尚无系统研究。</p></div><div class="pager"><a href="A4.html">← A4 视频生成与世界模型</a><a href="A6.html">A6 文本流匹配与扩散语言模型 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

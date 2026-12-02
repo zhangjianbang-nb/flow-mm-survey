@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B6 3D 生成、重建与空间推理 · Flow/Diffusion 调研</title><meta name="description" content="从多视图生成到前馈重建，再到「真正理解空间」的推理">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="on">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷二</h4><a href="B1.html" class=""><span class="num">B1</span>多模态基础模型与统一理解生成</a><a href="B2.html" class=""><span class="num">B2</span>OCR 与文档解析</a><a href="B3.html" class=""><span class="num">B3</span>图像编辑与可控生成</a><a href="B4.html" class=""><span class="num">B4</span>视频理解与流式记忆</a><a href="B5.html" class=""><span class="num">B5</span>全模态交互与音视频联合生成</a><a href="B6.html" class="on"><span class="num">B6</span>3D 生成、重建与空间推理</a><a href="B7.html" class=""><span class="num">B7</span>视觉定位、GUI 与具身 grounding</a><a href="B8.html" class=""><span class="num">B8</span>世界模型、VLA 与具身智能</a><a href="B9.html" class=""><span class="num">B9</span>检索、嵌入与多模态 RAG</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol2.html">卷二</a> / B6</div>
+<div class="prose"><h1>3D 生成、重建与空间推理</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">3D Generation, Reconstruction and Spatial Reasoning</div>
+<p style="color:var(--muted);font-size:17px">从多视图生成到前馈重建，再到「真正理解空间」的推理</p>
+<div class="dstats"><div class="dstat">论文 <b>47</b></div><div class="dstat">年份 <b>2022–2026</b></div><div class="dstat">2025+ <b>41</b></div><div class="dstat">冷热 <b>2026 年的 3D 主线是「流式前馈重建 + 几何 token 推理」：Stable3R 做流式重建、GT-VLM 把几何先验变成可推理的 token。</b></div></div><p>3D 是多模态里最「重」的模态：数据稀缺、表示多样（点云、网格、高斯、隐式场）、评测主观。扩散模型进入 3D 的第一种方式是「用 2D 先验生成多视图」——DreamFusion 用 2D 扩散的 SDS 损失优化 NeRF，MVDream 用多视图扩散保证一致性；第二种方式是「直接生成 3D 表示」——Hunyuan3D 与 TRELLIS 用结构化潜变量生成网格与高斯。</p>
+<p>2025 年的转折点是前馈重建。VGGT 用一个大 Transformer 从多视图直接回归相机位姿、深度与点图，把「逐场景优化」变成「一次前向」；Depth Anything with Any Prior 把深度基础模型扩展到任意先验条件。这条线让 3D 重建从「研究级优化」变成「基础模型能力」。</p>
+<p>2026 年，前馈重建开始处理「流式」与「任意相机」。Stable3R 把离线前馈模型改造成流式架构，发现朴素 KV-cache 会漂移，提出稳定几何参考；FoundSurface 从未标定图像直接重建表面；Any3R 支持任意相机类型（鱼眼、全景）；MeRM 用神经几何 token 做高保真网格重建；FlowRig 用流匹配统一 3D/4D 网格的骨架生成。</p>
+<p>3D 生成一侧，TRELLIS 用结构化潜变量（SLAT）统一文本/图像到 3D 的生成，支持多种输出格式；Hunyuan3D 1.0 把文本到 3D 与图像到 3D 统一进一个框架。2026 年的新问题是「生成与重建的边界」——当重建足够强，生成是否只需要「补全没看到的部分」？</p>
+<p>空间推理是另一条线，且与 3D 重建互补。ScanQA 是最早的 3D 场景问答基准；Uni3D 用统一 3D 表征做大规模预训练。2026 年，MURIS 用「地图中心」的多模态模型做室内空间推理；Humans in Space 测「动态人类 grounding」的空间推理；GT-VLM 把几何先验组织成 geometry token 让 VLM 能「推理并行动」；SpatialProbe 诊断 VLM 内部 3D 表征，发现模型「看得懂」但「想不出」。</p>
+<p>读这一域要分清「表示」与「任务」：点图/高斯/网格/SLAT 是表示，重建/生成/问答/导航是任务。同一个表示可以服务多个任务，但评测口径完全不同——重建看几何误差，生成看感知质量，推理看答案正确率。</p><div class="formula">$$C(p)=\sum_{i\in\mathcal{N}}c_i\,\alpha_i\prod_{j<i}\big(1-\alpha_j\big)$$<div class="cap">3D 高斯泼溅的 alpha 合成：每个像素的颜色是沿视线排序的高斯贡献加权和。前馈重建模型输出逐像素高斯/点图参数，再用可微渲染与真值图像监督。</div></div><h2>3D 表示与场景问答</h2><p>3D 场景问答基准、统一 3D 表征的大规模预训练。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2112.10482.html">ScanQA: 3D Question Answering for Spatial Scene Understanding</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2112.10482" target="_blank" rel="noopener">arXiv:2112.10482</a></div>
+<p class="note">ScanQA 是最早的 3D 场景问答基准：给定扫描点云与问题，要求模型定位物体并回答；把「语言 grounding」扩展到三维空间。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2310.06773.html">Uni3D: Exploring Unified 3D Representation at Scale</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2310.06773" target="_blank" rel="noopener">arXiv:2310.06773</a></div>
+<p class="note">Uni3D 用统一 3D 表征做大规模预训练，把点云编码器扩展到十亿参数级；证明 3D 也能走「大模型 + 大规模数据」路线。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>3D 生成</h2><p>SDS 优化、多视图扩散、结构化潜变量、统一文/图到 3D、神经几何 token。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2209.14988.html">DreamFusion: Text-to-3D using 2D Diffusion</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2209.14988" target="_blank" rel="noopener">arXiv:2209.14988</a></div>
+<p class="note">DreamFusion 用 2D 扩散的 SDS（得分蒸馏采样）损失优化 NeRF，无需 3D 数据即可文本到 3D；开启「用 2D 先验做 3D」的时代。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2308.16512.html">MVDream: Multi-view Diffusion for 3D Generation</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2308.16512" target="_blank" rel="noopener">arXiv:2308.16512</a></div>
+<p class="note">MVDream 用多视图扩散模型生成一致的多视图图像，再重建 3D；解决单视图 SDS 的「多面不一致」问题。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2411.02293.html">Hunyuan3D 1.0: A Unified Framework for Text-to-3D and Image-to-3D Generation</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2411.02293" target="_blank" rel="noopener">arXiv:2411.02293</a></div>
+<p class="note">Hunyuan3D 1.0 把文本到 3D 与图像到 3D 统一进一个框架，用两阶段（粗几何 + 细纹理）生成高质量网格。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2412.01506.html">Structured 3D Latents for Scalable and Versatile 3D Generation</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2412.01506" target="_blank" rel="noopener">arXiv:2412.01506</a></div>
+<p class="note">TRELLIS 用结构化潜变量（SLAT）统一文本/图像到 3D 的生成，支持网格、高斯、神经场多种输出格式；是 3D 生成的代表作。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.35307.html">MeRM: Large Mesh Reconstruction Model via Neural Geometry Tokens</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.35307" target="_blank" rel="noopener">arXiv:2611.35307</a></div>
+<p class="note">MeRM 用神经几何 token 做稀疏 RGB 的高保真网格重建：把几何歧义交给 token 化的先验，而不是逐场景优化。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>前馈重建与深度</h2><p>一次前向回归位姿/深度/点图、任意先验深度、流式重建、未标定表面、任意相机、骨架生成。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2503.11651.html">VGGT: Visual Geometry Grounded Transformer</a></div>
+<div class="meta"><span class="yr">2025</span> <span>Computer Vision and Pattern Recognition</span> <span>引用 2450</span> <a href="https://arxiv.org/abs/2503.11651" target="_blank" rel="noopener">arXiv:2503.11651</a></div>
+<p class="note">VGGT 用一个 Transformer 从多视图直接回归相机位姿、深度图与点图，把「逐场景优化」变成「一次前向」；是 3D 基础模型的转折点。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2505.10565.html">Depth Anything with Any Prior</a></div>
+<div class="meta"><span class="yr">2025</span> <span>International Conference on Learning Representations</span> <span>引用 57</span> <a href="https://arxiv.org/abs/2505.10565" target="_blank" rel="noopener">arXiv:2505.10565</a></div>
+<p class="note">Depth Anything with Any Prior 把深度基础模型扩展到任意先验条件（稀疏深度、法线、相机内参），提升跨域鲁棒性。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.41722.html">Stable3R: Streaming 3D Reconstruction with Stable Geometric References</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.41722" target="_blank" rel="noopener">arXiv:2611.41722</a></div>
+<p class="note">Stable3R 做流式 3D 重建：把离线前馈模型改成因果注意力 + KV-cache，发现朴素缓存会漂移，提出稳定几何参考。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.34128.html">FoundSurface: Feedforward Ray-Based 3D Scene Surface Reconstruction from Unposed Images</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.34128" target="_blank" rel="noopener">arXiv:2611.34128</a></div>
+<p class="note">FoundSurface 从未标定图像做前馈表面重建：用射线式表示弥补点图方法「离散稀疏」的缺陷。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.36150.html">Any3R: Feedforward 3D Reconstruction from Any Camera Type</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.36150" target="_blank" rel="noopener">arXiv:2610.36150</a></div>
+<p class="note">Any3R 支持任意相机类型（针孔、鱼眼、全景）的前馈 3D 重建；把「相机模型假设」从骨干网络中解耦。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.03775.html">FlowRig: Unified Skeleton Generation for 3D and 4D Meshes via Flow Matching</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.03775" target="_blank" rel="noopener">arXiv:2611.03775</a></div>
+<p class="note">FlowRig 用流匹配统一 3D 静态网格与 4D 动态网格的骨架生成，把「自动绑骨」变成一次前馈。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>空间推理与几何 token</h2><p>地图中心推理、动态人类 grounding、几何 token 推理行动、内部 3D 表征诊断。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2611.41423.html">MURIS: A Map-Centric Multimodal Model and Benchmark for Indoor Spatial Reasoning</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.41423" target="_blank" rel="noopener">arXiv:2611.41423</a></div>
+<p class="note">MURIS 用「地图中心」的多模态模型做室内空间推理：地图作为紧凑空间记忆，支持多房间探索与长时程导航。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.00948.html">Humans in Space: Benchmarking Dynamic Human-Grounded Spatial Reasoning</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.00948" target="_blank" rel="noopener">arXiv:2612.00948</a></div>
+<p class="note">Humans in Space 测「动态人类 grounding」的空间推理：行走、转身、搬运会改变场景的空间含义，模型需跟踪这种变化。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.41145.html">GT-VLM: Learning to Reason and Act with Geometry Tokens</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.41145" target="_blank" rel="noopener">arXiv:2611.41145</a></div>
+<p class="note">GT-VLM 把预训练 3D 几何先验组织成 geometry token，让 VLM 能「基于几何推理并行动」；弥补纯语义 VLM 的空间短板。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.39740.html">SpatialProbe: Diagnosing Internal 3D Representations of Vision-Language Models for Fine-Grained Spatial Reasoning</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.39740" target="_blank" rel="noopener">arXiv:2611.39740</a></div>
+<p class="note">SpatialProbe 诊断 VLM 内部 3D 表征：模型对「看到的」空间理解不错，但对「没看到的」细粒度空间推理远落后于人类。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>ScanQA / SQA3D</td><td>3D 场景问答与情境问答基准。</td></tr><tr><td>T3Bench / 3D 生成人类偏好</td><td>文本到 3D 的质量与一致性评测。</td></tr><tr><td>VGGT / 重建几何误差</td><td>相机位姿、深度、点图的几何误差指标。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2112.10482.html">ScanQA: 3D Question Answering for Spatial Scene Understanding</a>、<a href="../paper/2209.14988.html">DreamFusion: Text-to-3D using 2D Diffusion</a>、<a href="../paper/2308.16512.html">MVDream: Multi-view Diffusion for 3D Generation</a></li><li><strong>进阶</strong>：<a href="../paper/2412.01506.html">Structured 3D Latents for Scalable and Versatile 3D Generation</a>、<a href="../paper/2503.11651.html">VGGT: Visual Geometry Grounded Transformer</a>、<a href="../paper/2505.10565.html">Depth Anything with Any Prior</a></li><li><strong>前沿</strong>：<a href="../paper/2611.41722.html">Stable3R: Streaming 3D Reconstruction with Stable Geometric References</a>、<a href="../paper/2611.41145.html">GT-VLM: Learning to Reason and Act with Geometry Tokens</a>、<a href="../paper/2611.39740.html">SpatialProbe: Diagnosing Internal 3D Representations of Vision-Language Models for Fine-Grained Spatial Reasoning</a></li></ul><h2>趋势判断</h2><p>3D 数据仍是瓶颈：前馈模型依赖合成数据与大场景扫描，真实长尾场景覆盖不足。</p>
+<p>生成与重建的边界模糊：当重建足够强，「生成」是否只是「补全」缺乏概念框架。</p>
+<p>空间推理评测与真实需求脱节：基准多为静态问答，机器人/AR 需要动态、交互式空间理解。</p>
+<p>表示不统一：点图、高斯、网格、SLAT 各有优劣，跨表示的比较与转换仍麻烦。</p></div><div class="pager"><a href="B5.html">← B5 全模态交互与音视频联合生成</a><a href="B7.html">B7 视觉定位、GUI 与具身 grounding →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

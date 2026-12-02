@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YuE2: Unifying Symbolic and Audio Music Generation at Frontier Quality · 调研条目</title><meta name="description" content="YuE2: Unifying Symbolic and Audio Music Generation at Frontier Quality">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A5.html">A5</a> / 2609.33757</div>
+<div class="prose"><h1>YuE2: Unifying Symbolic and Audio Music Generation at Frontier Quality</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2609.33757</b></div></div>
+<p style="color:var(--muted);font-size:14px">Ruibin Yuan, Jiahao Pan, Junyan Jiang, Zhiyue Wu, Ziya Zhou, Jiankai Sun, Yizhi Li, Ge Zhang</p>
+<div class="note"><b>中文札记：</b>YuE2 用符号规划统一符号音乐与音频生成：先规划旋律/和声/曲式，再渲染成完整歌曲，兼顾结构与音质。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Symbolic models make melody, harmony, rhythm, and form explicit but typically stop before a finished recording; audio models produce complete songs while leaving composition implicit. We introduce YuE2, which unifies symbolic and audio music generation at frontier quality through symbolic planning. A single AR-NAR Mixture-of-Transformers (MoT) first writes a readable score specifying melody and harmony, expands it into semantic music tokens, and realizes it as full-song audio. In comparisons using the same checkpoint, experts prefer symbolic planning for overall quality and musicality, with 49.3% of overall preferences versus 34.6% without planning. Experts also favor the unified model over a separate language model and diffusion Transformer. On WildSongBench, YuE2 scores 6.73 on SongBench Global Avg, exceeding all evaluated public baselines. Selecting from eight candidates (best-of-8), YuE2 reaches 6.96, the highest observed mean among all evaluated systems. Expert listening further establishes its competitiveness with proprietary song generators, favoring best-of-8 over Suno v4.5 and yielding nearly balanced preferences against Suno v5. To learn this generation process from recordings without aligned scores, we introduce MERT2 and SheetSage2 to supply semantic and symbolic supervision. MERT2 sets a new state of the art in music representation learning, surpassing previous best results on 14 of 15 MARBLE metrics; SheetSage2 leads 12 of 15 benchmark-metric pairs in our lead-sheet transcription comparison. The same checkpoint follows score edits while largely preserving unedited musical content and generates zero-shot covers without cover-specific training. Its readable score also enables agentic music editing, with external language models translating user feedback into revisions of the composition.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2609.33757" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2609.33757" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A5.html">A5</a></p>
+<h2>同域论文</h2><ul><li><a href="2511.03334.html">UniAVGen: Unified Audio and Video Generation with Asymmetric Cross-Modal Interactions</a>（2025）</li><li><a href="2605.17991.html">Stable Audio 3</a>（2026）</li><li><a href="2605.25195.html">Baton: Explicit Semantic Blueprints for Joint Video-Audio Generation</a>（2026）</li><li><a href="2607.23855.html">OmniVAE: An Audio-Video VAE with Cross-Modal Alignment for Joint Generation</a>（2026）</li><li><a href="2609.12728.html">X-Pred MeanFlow for Streaming Token-to-Mel Speech Decoding</a>（2026）</li><li><a href="2611.38394.html">Text-to-Music Models for Chiptune Video Game Music Generation</a>（2026）</li><li><a href="2612.01798.html">GenViC: Learning to Generate, Verify, and Commit for Agentic Long Audio-Video Generation</a>（2026）</li><li><a href="2612.01296.html">What Words Cannot Carry: Paralinguistic Listening Notes for On-Policy Speech Language Model Distillation</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

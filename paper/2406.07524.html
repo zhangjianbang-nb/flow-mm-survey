@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple and Effective Masked Diffusion Language Models · 调研条目</title><meta name="description" content="Simple and Effective Masked Diffusion Language Models">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A6.html">A6</a> / 2406.07524</div>
+<div class="prose"><h1>Simple and Effective Masked Diffusion Language Models</h1>
+<div class="dstats"><div class="dstat">年份 <b>2024</b></div><div class="dstat">arXiv <b>2406.07524</b></div></div>
+<p style="color:var(--muted);font-size:14px">Sahoo, Subham Sekhar, Arriola, Marianne, Schiff, Yair, Gokaslan, Aaron, Marroquin, Edgar, Chiu, Justin T, Rush, Alexander, Kuleshov, Volodymyr</p>
+<div class="note"><b>中文札记：</b>MDLM 把掩码扩散化简成「只预测被掩码 token」的极简目标，去掉辅助损失与复杂调度，证明简单配方也能达到强质量。是后续 LLaDA 一脉的训练基础。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">While diffusion models excel at generating high-quality images, prior work reports a significant performance gap between diffusion and autoregressive (AR) methods in language modeling. In this work, we show that simple masked discrete diffusion is more performant than previously thought. We apply an effective training recipe that improves the performance of masked diffusion models and derive a simplified, Rao-Blackwellized objective that results in additional improvements. Our objective has a simple form -- it is a mixture of classical masked language modeling losses -- and can be used to train encoder-only language models that admit efficient samplers, including ones that can generate arbitrary lengths of text semi-autoregressively like a traditional language model. On language modeling benchmarks, a range of masked diffusion models trained with modern engineering practices achieves a new state-of-the-art among diffusion models, and approaches AR perplexity. We provide the code, along with a blog post and video tutorial on the project page: this https URL</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2406.07524" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2406.07524" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A6.html">A6</a></p>
+<h2>同域论文</h2><ul><li><a href="2508.15487.html">Dream 7B: Diffusion Large Language Models</a>（2025）</li><li><a href="2505.19223.html">LLaDA 1.5: Variance-Reduced Preference Optimization for Large Language Diffusion Models</a>（2025）</li><li><a href="2506.17298.html">Mercury: Ultra-Fast Language Models Based on Diffusion</a>（2025）</li><li><a href="2505.16933.html">LLaDA-V: Large Language Diffusion Models with Visual Instruction Tuning</a>（2025）</li><li><a href="2602.01326.html">DreamOn: Diffusion Language Models For Code Infilling Beyond Fixed-size Canvas</a>（2026）</li><li><a href="2611.28640.html">Mitigating Backdoors in Masked Diffusion Language Models</a>（2026）</li><li><a href="2603.19360.html">Warm-Start Flow Matching for Guaranteed Fast Text/Image Generation</a>（2026）</li><li><a href="2607.21427.html">Context-weighted Discrete Flow Matching</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

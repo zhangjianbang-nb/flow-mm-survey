@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T4 评测、基准与幻觉 · Flow/Diffusion 调研</title><meta name="description" content="分数越来越高，但「真的看见了吗」仍要单独问">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="on">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>横切</h4><a href="T1.html" class=""><span class="num">T1</span>数据、训练与后训练配方</a><a href="T2.html" class=""><span class="num">T2</span>强化学习、偏好对齐与推理</a><a href="T3.html" class=""><span class="num">T3</span>蒸馏、压缩与加速</a><a href="T4.html" class="on"><span class="num">T4</span>评测、基准与幻觉</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../cross.html">横切</a> / T4</div>
+<div class="prose"><h1>评测、基准与幻觉</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Benchmarks, Evaluation and Hallucination</div>
+<p style="color:var(--muted);font-size:17px">分数越来越高，但「真的看见了吗」仍要单独问</p>
+<div class="dstats"><div class="dstat">论文 <b>24</b></div><div class="dstat">年份 <b>2023–2026</b></div><div class="dstat">2025+ <b>18</b></div><div class="dstat">冷热 <b>2026 年的评测主线是「从静态问答转向过程与证据」：StreamDR 测流式深度研究、OmniMemBench 测跨天记忆、HalluWord 做词级幻觉检测。</b></div></div><p>多模态评测的第一代是「综合能力榜」。MMMU 用大学水平的多学科题目测专家级理解与推理；MMBench 用能力维度拆解做「全能选手」评估；MMStar 质疑现有基准的「数据泄漏与文本捷径」，提出更干净的口径；MathVista 专注视觉语境下的数学推理。四者共同构成 2023–2024 年的主榜。</p>
+<p>第二代是「幻觉专项」。POPE 用「这个物体在不在图里」的探针测物体幻觉，把「是/否」问题变成可计算的 F1；HallusionBench 用「图-文配对 + 反事实对照」测语言幻觉与视觉错觉的纠缠——同一个问题问两次，模型必须两次都对才算过。2026 年的 LIVE 把幻觉评测扩展到多图上下文；HalluWord 做词级检测，要求定位「哪个词开始编」；VTK-Bench 则专门区分「语言先验」与「文本模态偏见」两种幻觉来源。</p>
+<p>第三代是「过程与证据」。StreamDR 测流式视频上的深度研究：问题到来时只能看到「到此为止」的流，模型必须自己决定回看、检索与推理；EOV-Bench 把长时程流式理解拆成细粒度感知、远距离回忆、多证据推理、当前-历史整合四类能力；OmniMemBench 测跨天/跨月的全模态 agent 记忆——不只记「说了什么」，还要记「看过、听过、玩过什么」。</p>
+<p>真实场景基准在 2026 年快速增多。Omni-Workspace 测全模态助手在真实工作区（文档、表格、邮件、聊天）里的任务完成；AVCodeEdit 测 coding agent 做音视频编辑的能力；ScamWeb 测「网络诈骗网页」的 grounded 理解——模型要指出页面上哪个元素在骗人；TUTUS 测「任意身份匿名化」，防止 MLLM 泄露个人信息；Portrait Photography 基准测「从理解到推荐」的摄影构图建议。</p>
+<p>幻觉的诊断与缓解也在细化。When Instruction-Visual Binding Weakens 用梯度方法诊断「指令与视觉绑定变弱」导致的幻觉；Seeing Only What Exists 用可见性感知的对比学习做概念级幻觉抑制；Beyond Logits 用注意力对比解码；Verify then Steer 在导航任务里做「进度幻觉感知的恢复」。这些工作共同说明：幻觉不是单一现象，而是「没看见却说看见」「看见 A 说成 B」「指令与视觉脱钩」三类问题的集合。</p>
+<p>读这一域要警惕两件事：一是榜单饱和与数据污染，MMStar 类工作证明很多高分来自泄漏；二是「准确率」掩盖「证据使用」——模型可能靠语言先验猜对，而 HallusionBench/EOV-Bench 这类「配对/证据」口径才能暴露。</p><div class="formula">$$\mathrm{PairAcc}=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\big[a_i=y_i\;\wedge\;a'_i=y'_i\big]$$<div class="cap">配对准确率：同一图/同一知识点的「正问」与「反问」都答对才算过。HallusionBench 用它剥离「靠语言先验蒙对」的分数，是幻觉评测的关键口径。</div></div><h2>综合能力基准</h2><p>专家级多学科、能力维度拆解、干净口径、视觉数学推理。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2311.16502.html">MMMU: A Massive Multi-discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2311.16502" target="_blank" rel="noopener">arXiv:2311.16502</a></div>
+<p class="note">MMMU 用大学水平的多学科题目（艺术、科学、工程、医学等）测专家级多模态理解与推理；是「难倒 GPT-4V」的标杆基准。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2307.06281.html">MMBench: Is Your Multi-modal Model an All-around Player?</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2307.06281" target="_blank" rel="noopener">arXiv:2307.06281</a></div>
+<p class="note">MMBench 用能力维度（感知、推理、关系等）拆解多模态能力，配 CircularEval 减少选项位置偏差；是「全能选手」评估的代表。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2403.20330.html">Are We on the Right Way for Evaluating Large Vision-Language Models?</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2403.20330" target="_blank" rel="noopener">arXiv:2403.20330</a></div>
+<p class="note">MMStar 质疑现有基准的数据泄漏与文本捷径，用人工筛选的「视觉必需」题目重建干净口径；提醒高分可能来自污染。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2310.02255.html">MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2310.02255" target="_blank" rel="noopener">arXiv:2310.02255</a></div>
+<p class="note">MathVista 专注视觉语境下的数学推理：图表、几何、科学图，要求模型「看懂图再算」。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>幻觉专项评测</h2><p>物体幻觉探针、图文配对反事实、多图幻觉、词级检测、语言先验 vs 文本偏见。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2305.10355.html">Evaluating Object Hallucination in Large Vision-Language Models</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2305.10355" target="_blank" rel="noopener">arXiv:2305.10355</a></div>
+<p class="note">POPE 用「这个物体在不在图里」的探针测物体幻觉，把开放式生成变成可计算的二分类 F1；是幻觉评测的起点。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2310.14566.html">HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2310.14566" target="_blank" rel="noopener">arXiv:2310.14566</a></div>
+<p class="note">HallusionBench 用图-文配对与反事实对照测语言幻觉与视觉错觉的纠缠；配对准确率口径能剥离「蒙对」。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2611.35892.html">LIVE: An LLM-assisted Multi-Image Visual Hallucination Evaluation Benchmark</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.35892" target="_blank" rel="noopener">arXiv:2611.35892</a></div>
+<p class="note">LIVE 把幻觉评测扩展到多图上下文：跨图比较、引用与冲突消解时，模型更容易「张冠李戴」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2611.40884.html">HalluWord: A Benchmark for Word-Level Detection of Self-Generated Hallucinations in Vision-Language Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.40884" target="_blank" rel="noopener">arXiv:2611.40884</a></div>
+<p class="note">HalluWord 做词级幻觉检测：不只判断「有没有幻觉」，还要定位「从哪个词开始编」；跨模型复用检测器是难点。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2611.33725.html">VTK-Bench: A Diagnostic Benchmark for Distinguishing Language Priors and Text Modal Bias in Visual Language Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.33725" target="_blank" rel="noopener">arXiv:2611.33725</a></div>
+<p class="note">VTK-Bench 区分「语言先验」与「文本模态偏见」两种幻觉来源：前者靠常识猜，后者被题干文本带偏。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>幻觉诊断与缓解</h2><p>指令-视觉绑定诊断、可见性对比学习、注意力对比解码、导航进度幻觉恢复。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2611.39304.html">When Instruction-Visual Binding Weakens: Diagnosing and Mitigating Hallucinations in Large Vision-Language Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.39304" target="_blank" rel="noopener">arXiv:2611.39304</a></div>
+<p class="note">用梯度方法诊断「指令-视觉绑定变弱」导致的幻觉，并给出缓解方案；把幻觉从「输出问题」追到「内部绑定」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2612.00656.html">Seeing Only What Exists: Visibility-Aware Contrastive Learning for Concept-Level Hallucination in Vision-Language Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.00656" target="_blank" rel="noopener">arXiv:2612.00656</a></div>
+<p class="note">用可见性感知的对比学习抑制概念级幻觉：模型对「图里没有的属性」给出高置信，需要用「只看见存在的」监督纠正。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2611.34207.html">Beyond Logits: Coherent Hallucination Mitigation via Attention Contrastive Decoding</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.34207" target="_blank" rel="noopener">arXiv:2611.34207</a></div>
+<p class="note">Beyond Logits 用注意力对比解码缓解幻觉：对比「有图」与「无图」两种注意力状态，找出真正依赖视觉的 token。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2611.32400.html">Verify then Steer: Progress Hallucination-Aware Recovery for Continuous Vision-and-Language Navigation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.32400" target="_blank" rel="noopener">arXiv:2611.32400</a></div>
+<p class="note">Verify then Steer 在连续视觉语言导航里做「进度幻觉感知的恢复」：模型误以为已到达时，用验证步骤纠正。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>流式、记忆与深度研究</h2><p>证据导向流式评测、流式深度研究、跨天全模态记忆。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2611.38004.html">EOV-Bench: An Evidence-Oriented Benchmark for Long-Horizon Streaming Video Understanding</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.38004" target="_blank" rel="noopener">arXiv:2611.38004</a></div>
+<p class="note">EOV-Bench 是证据导向的长时程流式评测：细粒度感知、远距离回忆、多证据推理、当前-历史整合四类能力分别打分。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2611.41405.html">StreamDR: Benchmarking Deep Research on Streaming Video</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.41405" target="_blank" rel="noopener">arXiv:2611.41405</a></div>
+<p class="note">StreamDR 测流式视频上的深度研究：问题到来时只能看到「到此为止」的流，模型必须自己决定回看与检索。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2611.41580.html">OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.41580" target="_blank" rel="noopener">arXiv:2611.41580</a></div>
+<p class="note">OmniMemBench 测跨天/跨月的全模态 agent 记忆：不只记「说了什么」，还要记「看过、听过、玩过什么」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>真实场景与安全</h2><p>全模态工作区、音视频编辑 agent、诈骗网页理解、身份匿名化、摄影推荐。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2611.19202.html">Omni-Workspace: Benchmarking Omni-Modal AI Assistants on Multimodal Workspace Tasks</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.19202" target="_blank" rel="noopener">arXiv:2611.19202</a></div>
+<p class="note">Omni-Workspace 测全模态助手在真实工作区（文档、表格、邮件、聊天）里的任务完成，强调跨模态信息整合。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2611.41298.html">AVCodeEdit: Benchmarking Coding Agents on Audio-Video Editing</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.41298" target="_blank" rel="noopener">arXiv:2611.41298</a></div>
+<p class="note">AVCodeEdit 测 coding agent 做音视频编辑：用代码精确控制画面与声音，跨长时间轴修改。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2612.01254.html">ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01254" target="_blank" rel="noopener">arXiv:2612.01254</a></div>
+<p class="note">ScamWeb 测「网络诈骗网页」的 grounded 理解：模型要指出页面上哪个元素在骗人，而不只是判断「这是诈骗」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2612.01883.html">Who Is in the Image? Benchmarking Any Identity Anonymization in Multimodal Large Language Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01883" target="_blank" rel="noopener">arXiv:2612.01883</a></div>
+<p class="note">TUTUS 测「任意身份匿名化」：防止 MLLM 泄露图像中任何个体的身份，覆盖人脸、服饰、场景线索。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2612.00832.html">From Understanding to Recommendation: Benchmarking and Empowering Multimodal Large Language Models for Portrait Photography</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.00832" target="_blank" rel="noopener">arXiv:2612.00832</a></div>
+<p class="note">Portrait Photography 基准测「从理解到推荐」：给定人像与场景，模型要建议站位、构图与光线。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>MMMU / MMBench / MMStar / MathVista</td><td>综合能力四大主力基准，分别侧重专家知识、能力维度、干净口径、视觉数学。</td></tr><tr><td>POPE / HallusionBench</td><td>幻觉评测的两大经典口径：物体探针与配对反事实。</td></tr><tr><td>EOV-Bench / StreamDR / OmniMemBench</td><td>2026 年的过程与记忆评测三件套。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2311.16502.html">MMMU: A Massive Multi-discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI</a>、<a href="../paper/2307.06281.html">MMBench: Is Your Multi-modal Model an All-around Player?</a>、<a href="../paper/2305.10355.html">Evaluating Object Hallucination in Large Vision-Language Models</a></li><li><strong>进阶</strong>：<a href="../paper/2403.20330.html">Are We on the Right Way for Evaluating Large Vision-Language Models?</a>、<a href="../paper/2310.14566.html">HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models</a>、<a href="../paper/2310.02255.html">MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts</a></li><li><strong>前沿</strong>：<a href="../paper/2611.38004.html">EOV-Bench: An Evidence-Oriented Benchmark for Long-Horizon Streaming Video Understanding</a>、<a href="../paper/2611.41405.html">StreamDR: Benchmarking Deep Research on Streaming Video</a>、<a href="../paper/2611.41580.html">OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory</a>、<a href="../paper/2611.40884.html">HalluWord: A Benchmark for Word-Level Detection of Self-Generated Hallucinations in Vision-Language Models</a></li></ul><h2>趋势判断</h2><p>榜单饱和与数据污染：MMStar 之后仍有大量基准未做泄漏审计。</p>
+<p>「过程评测」成本高：流式/agentic 评测需要多轮交互，难以规模化。</p>
+<p>幻觉检测器不可跨模型复用：HalluWord 指出内部表示差异使检测器绑定单一模型。</p>
+<p>安全与隐私评测刚起步：TUTUS/ScamWeb 类基准覆盖面窄，缺少对抗性变体。</p></div><div class="pager"><a href="T3.html">← T3 蒸馏、压缩与加速</a><span></span></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamDLM: Streaming Video Understanding with Diffusion Large Language Model · 调研条目</title><meta name="description" content="StreamDLM: Streaming Video Understanding with Diffusion Large Language Model">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/B4.html">B4</a> / 2611.38688</div>
+<div class="prose"><h1>StreamDLM: Streaming Video Understanding with Diffusion Large Language Model</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.38688</b></div></div>
+<p style="color:var(--muted);font-size:14px">Zifeng Wang, Jiangtao Wu, Junkun Chen, Jiacong Fang, Jingyi Liu, Haojie Zheng, Kaiqi Liu, Peixuan Zhang</p>
+<div class="note"><b>中文札记：</b>StreamDLM 用扩散语言模型做流式视频理解：并行解码降低响应延迟，适合「边看边答」的交互场景。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Streaming video understanding requires continuously perceiving ongoing events and interacting with users as frames arrive. To achieve low-latency response generation, diffusion language models (DLMs) offer a compelling parallel alternative to sequential autoregressive (AR) decoding. In this paper, we introduce StreamDLM, the first block-diffusion vision-language model for streaming video understanding. To decide response timing, pre-answer gating separates response control from answer denoising via a gating step with class-balanced supervision. To maintain context consistency, blockwise context management freezes the context within each block, refreshes it across blocks, and compresses and evicts older history. To train efficiently over long-horizon streams, shared context packing packs multiple blocks over a de-duplicated shared KV prefix, reducing computational redundancy. Across streaming benchmarks, StreamDLM achieves state-of-the-art performance in proactive response, real-time interaction, and historical question answering, with lower first-output latency and higher throughput than autoregressive streaming models.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.38688" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.38688" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A4.html">A4</a> <a class="tag" href="../dom/B4.html">B4</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.00103.html">LTX-Video: Realtime Video Latent Diffusion</a>（2024）</li><li><a href="2506.09113.html">Seedance 1.0: Exploring the Boundaries of Video Generation Models</a>（2025）</li><li><a href="2501.13826.html">Video-MMMU: Evaluating Knowledge Acquisition from Multi-Discipline Professional Videos</a>（2025）</li><li><a href="2511.18870.html">HunyuanVideo 1.5 Technical Report</a>（2025）</li><li><a href="2502.07825.html">Pre-Trained Video Generative Models as World Simulators</a>（2025）</li><li><a href="2601.17323.html">SkyReels-V3 Technique Report</a>（2026）</li><li><a href="2510.08271.html">SViM3D: Stable Video Material Diffusion for Single Image 3D Generation</a>（2025）</li><li><a href="2507.04909.html">HumanVideo-MME: Benchmarking MLLMs for Human-Centric Video Understanding</a>（2025）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

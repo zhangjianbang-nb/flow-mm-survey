@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1 多模态基础模型与统一理解生成 · Flow/Diffusion 调研</title><meta name="description" content="从视觉指令微调到「一个模型同时看懂与画出」">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="on">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷二</h4><a href="B1.html" class="on"><span class="num">B1</span>多模态基础模型与统一理解生成</a><a href="B2.html" class=""><span class="num">B2</span>OCR 与文档解析</a><a href="B3.html" class=""><span class="num">B3</span>图像编辑与可控生成</a><a href="B4.html" class=""><span class="num">B4</span>视频理解与流式记忆</a><a href="B5.html" class=""><span class="num">B5</span>全模态交互与音视频联合生成</a><a href="B6.html" class=""><span class="num">B6</span>3D 生成、重建与空间推理</a><a href="B7.html" class=""><span class="num">B7</span>视觉定位、GUI 与具身 grounding</a><a href="B8.html" class=""><span class="num">B8</span>世界模型、VLA 与具身智能</a><a href="B9.html" class=""><span class="num">B9</span>检索、嵌入与多模态 RAG</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol2.html">卷二</a> / B1</div>
+<div class="prose"><h1>多模态基础模型与统一理解生成</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Multimodal Foundation Models and Unified Understanding-Generation</div>
+<p style="color:var(--muted);font-size:17px">从视觉指令微调到「一个模型同时看懂与画出」</p>
+<div class="dstats"><div class="dstat">论文 <b>57</b></div><div class="dstat">年份 <b>2022–2026</b></div><div class="dstat">2025+ <b>47</b></div><div class="dstat">冷热 <b>2026 年的统一模型竞争点在「原生像素空间」与「长提示词约束」：WeGen2 走原生像素、Guiding Unified Models 解决长提示词拆解。</b></div></div><p>多模态基础模型的起点是「把视觉接进语言模型」。2022 年 Flamingo 用门控交叉注意力把图像/视频特征注入冻结的 LLM，展示少样本多模态能力；2023 年 BLIP-2 用 Q-Former 做轻量桥接，LLaVA 用 GPT-4 生成的指令数据做视觉指令微调，Qwen-VL 与 InternVL 则把「视觉编码器 + LLM」的配方工程化。</p>
+<p>2024 年之后，竞争转向「任意分辨率」与「开源旗舰」。Qwen2-VL 用动态分辨率与 M-RoPE 处理任意长宽比；Qwen2.5-VL 与 Qwen3-VL 继续扩展视频理解与 grounding；InternVL3.5 用更强的视觉编码器与训练配方；Molmo 则公开了 PixMo 数据与训练细节，强调「开放数据」的价值。</p>
+<p>统一理解与生成是另一条主线。Chameleon 用早期融合的混合模态 token 做统一模型；Emu3 证明「下一 token 预测就够了」；Show-o 用离散扩散 + 自回归混合；Janus/Janus-Pro 把视觉编码解耦成「理解用」与「生成用」两条路径；BAGEL 用专家混合做统一预训练；Emu3.5 则把原生多模态模型定义为「世界学习者」。</p>
+<p>2026 年的统一模型开始处理「真实创作场景」。WeGen2 走原生像素空间，避免离散视觉 token 的信息损失；Guiding Unified Multimodal Models to Generate Images from Long Prompts 研究长提示词下的约束满足，把复杂提示拆成可验证的子条件。</p>
+<p>全模态（omni-modal）是 2026 年的另一个增长点：WeMM-Video 开源 2B–35B 的中英双语全模态视频理解模型；R²-Omni 压缩全模态 LLM 的结构与精度冗余以支持长格式生成；OmniHarness-RSI 把「可执行 agent 工作流」的递归自我改进扩展到全模态。</p>
+<p>训练方法上，多教师 on-policy 蒸馏（MOPD）成为整合领域专家的主流：Strong Starts, Simple Recipes 研究学生初始化对 MOPD 的影响，指出「好的起点 + 简单配方」比复杂蒸馏流程更有效。</p>
+<p>读这一域要区分三种「统一」：统一输入（理解多模态）、统一输出（生成多模态）、统一目标（同一自回归/扩散目标）。多数模型只做到其中一两种，真正的「任意到任意」仍是前沿。</p><div class="formula">$$p_\theta(x_{1:L})=\prod_{l=1}^{L}p_\theta\big(x_l\mid x_{<l}\big),\qquad x_l\in\mathcal{V}_{\text{text}}\cup\mathcal{V}_{\text{visual}}$$<div class="cap">统一多模态模型的自回归目标：文本 token 与视觉 token 共享同一词表与同一预测目标。理解与生成不再是两个任务，而是同一序列建模的两种输出。</div></div><h2>视觉指令微调与早期 VLM</h2><p>门控交叉注意力、Q-Former 桥接、GPT-4 指令数据、视觉编码器规模化。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2204.14198.html">Flamingo: a Visual Language Model for Few-Shot Learning</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2204.14198" target="_blank" rel="noopener">arXiv:2204.14198</a></div>
+<p class="note">Flamingo 用感知器重采样器压缩图像/视频特征，再用门控交叉注意力注入冻结 LLM；在少样本多模态任务上大幅领先，确立「冻结 LLM + 视觉桥接」范式。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2301.12597.html">BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2301.12597" target="_blank" rel="noopener">arXiv:2301.12597</a></div>
+<p class="note">BLIP-2 用 Q-Former 做轻量视觉-语言桥接，两阶段训练（表征学习 + 生成学习）；用少量可训练参数把任意视觉编码器接到任意 LLM。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2304.08485.html">Visual Instruction Tuning</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2304.08485" target="_blank" rel="noopener">arXiv:2304.08485</a></div>
+<p class="note">LLaVA 用 GPT-4 生成视觉指令数据，把视觉编码器投影到 LLM 词空间做端到端微调；是开源视觉指令微调的开篇，催生大量变体。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2308.12966.html">Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2308.12966" target="_blank" rel="noopener">arXiv:2308.12966</a></div>
+<p class="note">Qwen-VL 用位置感知的视觉编码与多语言训练，支持 grounding、OCR 与多图输入；是中文场景多模态模型的重要起点。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2312.14238.html">InternVL: Scaling up Vision Foundation Models and Aligning for Generic Visual-Linguistic Tasks</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2312.14238" target="_blank" rel="noopener">arXiv:2312.14238</a></div>
+<p class="note">InternVL 把视觉编码器扩展到 6B 并与 LLM 对齐，系统研究「视觉容量」对多模态能力的影响；开启 InternVL 系列。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>任意分辨率与开源旗舰</h2><p>动态分辨率、M-RoPE、视频理解、开放数据配方。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2409.12191.html">Qwen2-VL: Enhancing Vision-Language Model&#x27;s Perception of the World at Any Resolution</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2409.12191" target="_blank" rel="noopener">arXiv:2409.12191</a></div>
+<p class="note">Qwen2-VL 用朴素动态分辨率与 M-RoPE 处理任意长宽比/长度的图像与视频，在文档、视频理解上显著提升。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2502.13923.html">Qwen2.5-VL Technical Report</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 6976</span> <a href="https://arxiv.org/abs/2502.13923" target="_blank" rel="noopener">arXiv:2502.13923</a></div>
+<p class="note">Qwen2.5-VL 技术报告：更强的视觉定位、文档解析与视频理解，支持小时级视频；是 2025 年开源多模态的主力基线。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2511.21631.html">Qwen3-VL Technical Report</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 3825</span> <a href="https://arxiv.org/abs/2511.21631" target="_blank" rel="noopener">arXiv:2511.21631</a></div>
+<p class="note">Qwen3-VL 技术报告：把视觉理解与 agent 能力结合，支持 GUI 操作、长视频与多语言 OCR；代表 2025 年底开源旗舰水平。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2508.18265.html">InternVL3.5: Advancing Open-Source Multimodal Models in Versatility, Reasoning, and Efficiency</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 1923</span> <a href="https://arxiv.org/abs/2508.18265" target="_blank" rel="noopener">arXiv:2508.18265</a></div>
+<p class="note">InternVL3.5 在 InternVL3 基础上改进训练配方与推理效率，覆盖多模态推理、文档与视频；是开源阵营的另一旗舰。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2409.17146.html">Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2409.17146" target="_blank" rel="noopener">arXiv:2409.17146</a></div>
+<p class="note">Molmo 与 PixMo：公开高质量多模态指令数据与训练细节，证明「数据质量 + 开放配方」可以逼近闭源模型。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>统一理解与生成</h2><p>混合模态 token、下一 token 预测、离散扩散混合、解耦视觉编码、专家混合、原生像素。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2405.09818.html">Chameleon: Mixed-Modal Early-Fusion Foundation Models</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2405.09818" target="_blank" rel="noopener">arXiv:2405.09818</a></div>
+<p class="note">Chameleon 用早期融合的混合模态 token（文本+图像离散 token）训练统一模型，支持任意交错输入输出；是「统一 token 空间」的代表。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2409.18869.html">Emu3: Next-Token Prediction is All You Need</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2409.18869" target="_blank" rel="noopener">arXiv:2409.18869</a></div>
+<p class="note">Emu3 证明「下一 token 预测就够了」：把图像离散化成 token，与文本一起做自回归，理解与生成共享同一目标。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2408.12528.html">Show-o: One Single Transformer to Unify Multimodal Understanding and Generation</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2408.12528" target="_blank" rel="noopener">arXiv:2408.12528</a></div>
+<p class="note">Show-o 用离散扩散 + 自回归混合：文本用自回归、图像用离散扩散，在统一模型里兼顾生成质量与理解能力。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2510.26583.html">Emu3.5: Native Multimodal Models are World Learners</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 157</span> <a href="https://arxiv.org/abs/2510.26583" target="_blank" rel="noopener">arXiv:2510.26583</a></div>
+<p class="note">Emu3.5 把原生多模态模型定义为「世界学习者」：大规模视频/图像/文本联合训练，强调从感知到预测的能力。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2410.13848.html">Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2410.13848" target="_blank" rel="noopener">arXiv:2410.13848</a></div>
+<p class="note">Janus 把视觉编码解耦成「理解用语义编码」与「生成用离散编码」两条路径，解决「一个编码器两头不讨好」的问题。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2501.17811.html">Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2501.17811" target="_blank" rel="noopener">arXiv:2501.17811</a></div>
+<p class="note">Janus-Pro 在 Janus 基础上扩大数据与模型规模，提升多模态理解与图像生成的稳定性；是解耦路线的成熟版。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2505.14683.html">Emerging Properties in Unified Multimodal Pretraining</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2505.14683" target="_blank" rel="noopener">arXiv:2505.14683</a></div>
+<p class="note">BAGEL 用专家混合（MoE）做统一多模态预训练，理解与生成各用专家、共享注意力；在统一模型中引入规模化稀疏性。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.01618.html">WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01618" target="_blank" rel="noopener">arXiv:2612.01618</a></div>
+<p class="note">WeGen2 走原生像素空间做统一多模态创作，避免离散视觉 token 的信息损失，并给出简洁的训练范式。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>2026 全模态与训练方法</h2><p>中英全模态视频、多教师蒸馏、冗余压缩、harness 自进化、System-1 决策、几何感知评分。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2611.26409.html">WeMM-Video: Pushing the Frontiers of Open-Source Omni-Modal Video Understanding</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.26409" target="_blank" rel="noopener">arXiv:2611.26409</a></div>
+<p class="note">WeMM-Video 开源 2B/4B/9B/35B-A3B 中英双语全模态视频理解模型，覆盖视觉+音频+文本；是 2026 年开源全模态的代表。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.34397.html">Strong Starts, Simple Recipes: Unified Multi-Teacher On-Policy Distillation from Multimodal Specialists</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.34397" target="_blank" rel="noopener">arXiv:2611.34397</a></div>
+<p class="note">研究多教师 on-policy 蒸馏（MOPD）的学生初始化：好的起点 + 简单配方比复杂蒸馏流程更有效，挑战「蒸馏技巧决定上限」的直觉。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.03247.html">R$^2$-Omni: Reducing Structural and Precision Redundancy in Omni-LLMs for Long-Form Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.03247" target="_blank" rel="noopener">arXiv:2611.03247</a></div>
+<p class="note">R²-Omni 压缩全模态 LLM 的结构与精度冗余，降低音视频 token 的 KV cache 开销，支持长格式生成。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.32951.html">OmniHarness-RSI: Modality-Aware Harness Evolution for Omnimodal Understanding</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.32951" target="_blank" rel="noopener">arXiv:2611.32951</a></div>
+<p class="note">OmniHarness-RSI 把「可执行 agent 工作流」的递归自我改进扩展到全模态理解，不更新模型参数、只进化 harness。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.29773.html">S1Arena-MM: Which Multimodal Decisions Can Be Left to System 1?</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.29773" target="_blank" rel="noopener">arXiv:2611.29773</a></div>
+<p class="note">S1Arena-MM 研究哪些多模态决策可以交给「System 1」快速模型：用一组离散判断任务比较快慢系统的分工。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.02022.html">GeoSCORE: Geometry-Aware Scoring for Structured Visual Prediction in Large Multimodal Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.02022" target="_blank" rel="noopener">arXiv:2612.02022</a></div>
+<p class="note">GeoSCORE 指出结构化视觉预测的 exact-token 监督不区分几何相似性，提出几何感知评分以改善 LMM 的空间输出。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>MMMU / MMBench / MathVista</td><td>多模态理解与推理的三大主力基准。</td></tr><tr><td>DocVQA / ChartQA / OCRBench</td><td>文档、图表与 OCR 能力评测。</td></tr><tr><td>GenEval / DPG-Bench</td><td>统一模型的图像生成能力评测，常与理解基准一起报告。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2204.14198.html">Flamingo: a Visual Language Model for Few-Shot Learning</a>、<a href="../paper/2304.08485.html">Visual Instruction Tuning</a>、<a href="../paper/2308.12966.html">Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond</a></li><li><strong>进阶</strong>：<a href="../paper/2409.12191.html">Qwen2-VL: Enhancing Vision-Language Model&#x27;s Perception of the World at Any Resolution</a>、<a href="../paper/2405.09818.html">Chameleon: Mixed-Modal Early-Fusion Foundation Models</a>、<a href="../paper/2409.18869.html">Emu3: Next-Token Prediction is All You Need</a>、<a href="../paper/2410.13848.html">Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation</a></li><li><strong>前沿</strong>：<a href="../paper/2511.21631.html">Qwen3-VL Technical Report</a>、<a href="../paper/2612.01618.html">WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation</a>、<a href="../paper/2611.26409.html">WeMM-Video: Pushing the Frontiers of Open-Source Omni-Modal Video Understanding</a>、<a href="../paper/2611.34397.html">Strong Starts, Simple Recipes: Unified Multi-Teacher On-Policy Distillation from Multimodal Specialists</a></li></ul><h2>趋势判断</h2><p>「统一」的代价仍不清楚：统一模型在单项任务上普遍弱于专用模型，什么任务值得统一缺乏系统研究。</p>
+<p>视觉 token 的信息损失是结构性难题：离散 token 提升生成效率但丢失细节，原生像素提升保真但训练成本高。</p>
+<p>全模态评测碎片化：视频+音频+文本的联合理解缺少统一基准。</p>
+<p>长提示词约束满足仍是弱项：多条件组合时模型常「顾此失彼」。</p></div><div class="pager"><a href="A8.html">← A8 天气、气候与物理仿真</a><a href="B2.html">B2 OCR 与文档解析 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

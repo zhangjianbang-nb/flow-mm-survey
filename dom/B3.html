@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B3 图像编辑与可控生成 · Flow/Diffusion 调研</title><meta name="description" content="改得对、留得住：指令编辑的保真-修改权衡">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="on">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷二</h4><a href="B1.html" class=""><span class="num">B1</span>多模态基础模型与统一理解生成</a><a href="B2.html" class=""><span class="num">B2</span>OCR 与文档解析</a><a href="B3.html" class="on"><span class="num">B3</span>图像编辑与可控生成</a><a href="B4.html" class=""><span class="num">B4</span>视频理解与流式记忆</a><a href="B5.html" class=""><span class="num">B5</span>全模态交互与音视频联合生成</a><a href="B6.html" class=""><span class="num">B6</span>3D 生成、重建与空间推理</a><a href="B7.html" class=""><span class="num">B7</span>视觉定位、GUI 与具身 grounding</a><a href="B8.html" class=""><span class="num">B8</span>世界模型、VLA 与具身智能</a><a href="B9.html" class=""><span class="num">B9</span>检索、嵌入与多模态 RAG</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol2.html">卷二</a> / B3</div>
+<div class="prose"><h1>图像编辑与可控生成</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Image Editing and Controllable Generation</div>
+<p style="color:var(--muted);font-size:17px">改得对、留得住：指令编辑的保真-修改权衡</p>
+<div class="dstats"><div class="dstat">论文 <b>39</b></div><div class="dstat">年份 <b>2021–2026</b></div><div class="dstat">2025+ <b>33</b></div><div class="dstat">冷热 <b>2026 年的编辑研究聚焦「保真奖励」与「结构感知」：PreserveReward 做一致性奖励、EditText 做文字保真、UltraEdit 调编辑起始时刻与源保留。</b></div></div><p>图像编辑的核心矛盾是「改得对」与「留得住」：指令要求改的部分必须改到位，没要求改的部分必须原样保留。扩散模型天然适合这件事，因为它在噪声空间里操作，可以在任意时刻注入源图信息。</p>
+<p>2021–2023 年奠定了四条基本路线。SDEdit 用「加噪到某一步再去噪」实现风格化与局部编辑；Prompt-to-Prompt 通过交叉注意力控制实现「换词不换构图」；InstructPix2Pix 用合成指令-编辑对训练端到端编辑器；ControlNet 用可训练副本注入结构条件（边缘、深度、姿态）。</p>
+<p>2024–2025 年进入「统一编辑模型 + 大规模数据」阶段。MagicBrush 提供人工标注的指令编辑数据；ImgEdit 与 UnicEdit-10M 把数据与评测规模化；OmniGen/OmniGen2 用统一模型处理多种编辑任务；Step1X-Edit 给出实用编辑框架；Qwen-Image 与 Seedream 4.0 把编辑能力做进旗舰基座。</p>
+<p>2026 年的研究集中在三个「保真」问题。第一是保真奖励：PreserveReward 用双教师 on-policy 自蒸馏训练一致性奖励模型，判断「不该改的地方是否被改」；LR 做四方面（参考一致性、指令遵循、源保留、画质）的可靠奖励学习。第二是结构感知：EditText 做细粒度文字替换并保留字体/颜色/纹理；SPECTRA 用跨尺度变换与表征适配做源保留编辑。第三是编辑预算：Every Edit Its Own Budget 按每条指令分配 token 冻结预算，加速多编辑场景。</p>
+<p>安全与取证也在补课：Text-Aware, Vision-Blind 指出多模态编辑系统的安全机制常只依赖单模态，对「文字诱导 + 图像绕过」的组合攻击脆弱；Seeing the Edit 研究指令编辑的检测与归因，因为整图重生成会抹掉传统取证痕迹；Can You Find the Edit 提供「看起来都正常」的配对基准，测定位能力。</p>
+<p>还有一条跨模态延伸：Improving and Expanding Video Editing Capabilities Without Videos 把图像编辑能力迁移到视频编辑，绕开配对视频数据稀缺的问题。</p>
+<p>读这一域要区分「训练式编辑器」与「免训练编辑器」：前者靠数据与模型能力，后者靠注意力/特征注入。2026 年的前沿多在「奖励模型 + 数据飞轮」，因为基座能力已足够，瓶颈在「怎么判断改得对不对」。</p><div class="formula">$$\mathcal{L}=\mathbb{E}_{t}\Big\|v_\theta\big(z_t,t\mid c_{\text{edit}},z_{\text{src}}\big)-\big(z_1-z_0\big)\Big\|^2$$<div class="cap">编辑模型的流匹配目标：以源图潜变量 z_src 与编辑指令 c_edit 为条件，学习从噪声到目标图的传输。保真-修改的权衡体现在「源信息在哪个时间步、以什么方式注入」。</div></div><h2>编辑的四条奠基路线</h2><p>加噪去噪、注意力控制、指令对训练、结构条件注入。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2108.01073.html">SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations</a></div>
+<div class="meta"><span class="yr">2021</span> <a href="https://arxiv.org/abs/2108.01073" target="_blank" rel="noopener">arXiv:2108.01073</a></div>
+<p class="note">SDEdit 把源图加噪到某个中间时刻再去噪，用「噪声强度」控制编辑幅度；是最简单的免训练编辑方法，也是「编辑 = 部分重生成」的直觉来源。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2208.01626.html">Prompt-to-Prompt Image Editing with Cross Attention Control</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2208.01626" target="_blank" rel="noopener">arXiv:2208.01626</a></div>
+<p class="note">Prompt-to-Prompt 通过替换/加权交叉注意力图实现「换词不换构图」；首次把注意力控制变成编辑接口。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2211.09800.html">InstructPix2Pix: Learning to Follow Image Editing Instructions</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2211.09800" target="_blank" rel="noopener">arXiv:2211.09800</a></div>
+<p class="note">InstructPix2Pix 用 GPT-3 + Prompt-to-Prompt 合成指令-编辑对，再训练端到端编辑器；确立「指令编辑」任务格式。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2302.05543.html">Adding Conditional Control to Text-to-Image Diffusion Models</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2302.05543" target="_blank" rel="noopener">arXiv:2302.05543</a></div>
+<p class="note">ControlNet 用可训练副本 + 零卷积把边缘、深度、姿态等结构条件注入冻结扩散模型；是可控生成最广泛使用的插件。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>数据规模化与统一编辑模型</h2><p>人工指令数据、统一编辑数据集、多任务统一模型、实用编辑框架。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2306.10012.html">MagicBrush: A Manually Annotated Dataset for Instruction-Guided Image Editing</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2306.10012" target="_blank" rel="noopener">arXiv:2306.10012</a></div>
+<p class="note">MagicBrush 提供人工标注的多轮指令编辑数据，并给出人工评估协议；是编辑数据规模化的起点。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2505.20275.html">ImgEdit: A Unified Image Editing Dataset and Benchmark</a></div>
+<div class="meta"><span class="yr">2025</span> <span>Neural Information Processing Systems</span> <span>引用 283</span> <a href="https://arxiv.org/abs/2505.20275" target="_blank" rel="noopener">arXiv:2505.20275</a></div>
+<p class="note">ImgEdit 把编辑数据与评测统一到一个基准，覆盖多种编辑类型与难度；用于比较不同编辑模型的真实能力。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2409.11340.html">OmniGen: Unified Image Generation</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2409.11340" target="_blank" rel="noopener">arXiv:2409.11340</a></div>
+<p class="note">OmniGen 用统一模型处理文生图、编辑与视觉条件生成，不需要额外插件；是「一个模型多种任务」的代表。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2506.18871.html">OmniGen2: Towards Instruction-Aligned Multimodal Generation</a></div>
+<div class="meta"><span class="yr">2025</span> <span>Computer Vision and Pattern Recognition</span> <span>引用 247</span> <a href="https://arxiv.org/abs/2506.18871" target="_blank" rel="noopener">arXiv:2506.18871</a></div>
+<p class="note">OmniGen2 改进指令对齐与多模态输入处理，提升统一生成模型的编辑稳定性。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2504.17761.html">Step1X-Edit: A Practical Framework for General Image Editing</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 518</span> <a href="https://arxiv.org/abs/2504.17761" target="_blank" rel="noopener">arXiv:2504.17761</a></div>
+<p class="note">Step1X-Edit 给出实用的通用图像编辑框架：数据、模型、评测三段式，强调「可用性」而非单点指标。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2512.02790.html">UnicEdit-10M: A Dataset and Benchmark Breaking the Scale-Quality Barrier via Unified Verification for Reasoning-Enriched Edits</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 16</span> <a href="https://arxiv.org/abs/2512.02790" target="_blank" rel="noopener">arXiv:2512.02790</a></div>
+<p class="note">UnicEdit-10M 用统一验证流程构建千万级编辑数据，试图打破「规模 vs 质量」的取舍。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>旗舰基座与能力实证</h2><p>旗舰模型的编辑能力，以及 GPT-4o 图像生成能力的系统实证。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2508.02324.html">Qwen-Image Technical Report</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 1329</span> <a href="https://arxiv.org/abs/2508.02324" target="_blank" rel="noopener">arXiv:2508.02324</a></div>
+<p class="note">Qwen-Image 技术报告：强中文渲染与编辑能力，把生成与编辑统一进一个基座；是中文场景编辑的重要选项。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2509.20427.html">Seedream 4.0: Toward Next-generation Multimodal Image Generation</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 284</span> <a href="https://arxiv.org/abs/2509.20427" target="_blank" rel="noopener">arXiv:2509.20427</a></div>
+<p class="note">Seedream 4.0 把多模态图像生成与编辑做成统一系统，强调指令理解与多图参考。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2504.05979.html">An Empirical Study of GPT-4o Image Generation Capabilities</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 31</span> <a href="https://arxiv.org/abs/2504.05979" target="_blank" rel="noopener">arXiv:2504.05979</a></div>
+<p class="note">系统实证 GPT-4o 的图像生成能力：在指令遵循、文字渲染、多轮编辑上做定量与定性分析，给出与开源模型的差距画像。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>2026 保真、奖励、安全与取证</h2><p>编辑起始时刻、一致性奖励、跨尺度源保留、四方面奖励、创意模式、文字编辑、安全盲区、编辑检测。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2611.35262.html">UltraEdit: Text-Guided Editing with Adaptive Coupling</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.35262" target="_blank" rel="noopener">arXiv:2611.35262</a></div>
+<p class="note">UltraEdit 从「编辑起始时刻」与「源保留」两个维度分析流式编辑的权衡，提出自适应耦合，让大幅结构修改与主体保真兼得。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.34446.html">PreserveReward: Reliable Consistency Reward Modeling for Image Editing via Dual-Teacher On-Policy Self-Distillation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.34446" target="_blank" rel="noopener">arXiv:2611.34446</a></div>
+<p class="note">PreserveReward 用双教师 on-policy 自蒸馏训练一致性奖励模型，专门判断「不该改的内容是否被改」；为编辑模型提供可靠的过程奖励。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.38712.html">SPECTRA: Source-Preserving Editing with Cross-Scale Transform and Representation Adaptation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.38712" target="_blank" rel="noopener">arXiv:2611.38712</a></div>
+<p class="note">SPECTRA 用跨尺度变换与表征适配做源保留编辑：在不同尺度上分别处理「该变的」与「该留的」，减少训练-free 方法常见的过度保留或过度修改。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.35658.html">LR: Reliable Reward Learning for High-Fidelity Reference-Based Image Editing</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.35658" target="_blank" rel="noopener">arXiv:2611.35658</a></div>
+<p class="note">LR 做参考编辑的四方面奖励学习（参考一致性、指令遵循、源保留、画质），解决多维监督难以规模化获取的问题。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.40655.html">PlaySyn: Mining Creative Patterns for Image Editing Data and Evaluation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.40655" target="_blank" rel="noopener">arXiv:2611.40655</a></div>
+<p class="note">PlaySyn 挖掘创意编辑的模式：现有数据多为原子操作，缺少「既有创意又保身份」的样本；作者用模式挖掘构建数据与评测。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.32134.html">EditText: Structure-Aware Generation and Selective Visual Transport for Fine-Grained Text Editing</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.32134" target="_blank" rel="noopener">arXiv:2611.32134</a></div>
+<p class="note">EditText 做细粒度文字编辑：精确替换指定区域文字，同时保留原字体的颜色、纹理与未编辑区域的视觉一致性。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.32407.html">Every Edit Its Own Budget: Per-Instruction Token Freezing for Training-Free Acceleration of Multi-Edit Image Editing</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.32407" target="_blank" rel="noopener">arXiv:2611.32407</a></div>
+<p class="note">按每条指令分配 token 冻结预算：多编辑场景下不同指令的收敛速度不同，统一预算会浪费算力或牺牲质量。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.26569.html">Text-Aware, Vision-Blind: How Multimodal Image Editing Systems Handle Unsafe Inputs</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.26569" target="_blank" rel="noopener">arXiv:2611.26569</a></div>
+<p class="note">指出多模态编辑系统的安全机制常「只读文本」或「只看图像」，对组合式不安全输入（文字诱导 + 视觉绕过）脆弱。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.41334.html">Seeing the Edit: Grounded Reasoning and Intent for Instruction-Based Image Edit Detection</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.41334" target="_blank" rel="noopener">arXiv:2611.41334</a></div>
+<p class="note">研究指令编辑的检测与归因：整图重生成会抹掉局部取证痕迹，作者用 grounded reasoning 判断「哪里被改了、意图是什么」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.34941.html">Improving and Expanding Video Editing Capabilities Without Videos</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.34941" target="_blank" rel="noopener">arXiv:2611.34941</a></div>
+<p class="note">把图像编辑能力迁移到视频编辑而不需要配对视频：用图像编辑模型生成训练信号，再适配到视频时序。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>ImgEdit / UnicEdit</td><td>指令编辑的综合评测：指令遵循、源保留、感知质量。</td></tr><tr><td>MagicBrush（人工评估）</td><td>多轮编辑的人工偏好评测，强调「看起来自然」。</td></tr><tr><td>EditText / 文字编辑专项</td><td>文字替换的准确率与字体/颜色保真度。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2108.01073.html">SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations</a>、<a href="../paper/2208.01626.html">Prompt-to-Prompt Image Editing with Cross Attention Control</a>、<a href="../paper/2211.09800.html">InstructPix2Pix: Learning to Follow Image Editing Instructions</a>、<a href="../paper/2302.05543.html">Adding Conditional Control to Text-to-Image Diffusion Models</a></li><li><strong>进阶</strong>：<a href="../paper/2306.10012.html">MagicBrush: A Manually Annotated Dataset for Instruction-Guided Image Editing</a>、<a href="../paper/2409.11340.html">OmniGen: Unified Image Generation</a>、<a href="../paper/2505.20275.html">ImgEdit: A Unified Image Editing Dataset and Benchmark</a></li><li><strong>前沿</strong>：<a href="../paper/2611.35262.html">UltraEdit: Text-Guided Editing with Adaptive Coupling</a>、<a href="../paper/2611.34446.html">PreserveReward: Reliable Consistency Reward Modeling for Image Editing via Dual-Teacher On-Policy Self-Distillation</a>、<a href="../paper/2611.38712.html">SPECTRA: Source-Preserving Editing with Cross-Scale Transform and Representation Adaptation</a>、<a href="../paper/2611.32134.html">EditText: Structure-Aware Generation and Selective Visual Transport for Fine-Grained Text Editing</a></li></ul><h2>趋势判断</h2><p>「保真」缺乏统一定义：像素级、语义级、身份级三种保真口径常被混用，导致模型排序不稳定。</p>
+<p>奖励模型可能被「看起来没改」欺骗：PreserveReward 类方法需要更多对抗性测试。</p>
+<p>多轮编辑的误差累积没有系统研究：每轮都「基本正确」，十轮后可能面目全非。</p>
+<p>安全与取证刚起步：组合式攻击与整图重生成的检测都还没有可靠方案。</p></div><div class="pager"><a href="B2.html">← B2 OCR 与文档解析</a><a href="B4.html">B4 视频理解与流式记忆 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

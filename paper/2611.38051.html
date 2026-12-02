@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LarkupVideo: Towards Efficient and Grounded Agentic Long-Form Video Question Answering · 调研条目</title><meta name="description" content="LarkupVideo: Towards Efficient and Grounded Agentic Long-Form Video Question Answering">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/B4.html">B4</a> / 2611.38051</div>
+<div class="prose"><h1>LarkupVideo: Towards Efficient and Grounded Agentic Long-Form Video Question Answering</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.38051</b></div></div>
+<p style="color:var(--muted);font-size:14px">Abdelrahman Abounida, Sergey Yurchenko</p>
+<div class="note"><b>中文札记：</b>LarkupVideo 做 grounded 的 agentic 长视频问答：强调证据定位与效率，避免穷举式看完全片。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Long-form video question answering remains challenging because relevant information can be scattered across hours of footage, making exhaustive video processing expensive and important details easy to miss. We introduce LarkupVideo, an agentic multimodal retrieval-augmented system that extends existing vision-language models with persistent video memory and query-aware reasoning. Rather than repeatedly processing an entire video, LarkupVideo builds a reusable, timestamped index of speech and visual observations, retrieves evidence relevant to each question, and selectively re-inspects source segments when additional evidence is needed. We evaluate LarkupVideo in a curated pilot study of 19 predominantly long videos selected from Video-MME, LongVideoBench, and additional recordings. Four vision-language models, Qwen 3.8 Max, Gemini 3.8 Flash, Muse Spark 1.3, and MiniMax M3, are evaluated both as LarkupVideo vision readers and as native full-video baselines, with TwelveLabs Pegasus 1.5 as an external baseline. Answers are evaluated using reference matching and an LLM judge, with difficulty-weighted scores aggregated into a video-level pass rate. LarkupVideo achieves a higher video-level pass rate with all four readers. Gemini improves from 31.6% to 78.9% while reducing total computational cost by 89.3%, and Muse improves from 78.9% to 84.2% with a 35.8% cost reduction, whereas Qwen and MiniMax incur higher total costs. These preliminary results suggest that persistent indexing and agentic retrieval can make long-form video understanding more accurate and, for some models, more computationally efficient.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.38051" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.38051" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/B4.html">B4</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.13826.html">Video-MMMU: Evaluating Knowledge Acquisition from Multi-Discipline Professional Videos</a>（2025）</li><li><a href="2507.04909.html">HumanVideo-MME: Benchmarking MLLMs for Human-Centric Video Understanding</a>（2025）</li><li><a href="2611.38688.html">StreamDLM: Streaming Video Understanding with Diffusion Large Language Model</a>（2026）</li><li><a href="2612.01812.html">SERA: Coupling Representative Selection and Budget Allocation for Video Token Compression</a>（2026）</li><li><a href="2612.01732.html">VideoCoEvo: Co-Evolving Diagnostic Policies and Solver Harnesses for Long-Video Understanding</a>（2026）</li><li><a href="2612.00990.html">Adaptive Token Allocation for Long Video Understanding</a>（2026）</li><li><a href="2611.41446.html">ReSQue: Representative Surrogate Query for Streaming Video KV Cache Compression</a>（2026）</li><li><a href="2611.41374.html">Beyond Pairwise Similarity: Efficient Token Compression via Spatiotemporal Basis Construction in Video Large Language Models</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

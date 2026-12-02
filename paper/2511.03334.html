@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UniAVGen: Unified Audio and Video Generation with Asymmetric Cross-Modal Interactions · 调研条目</title><meta name="description" content="UniAVGen: Unified Audio and Video Generation with Asymmetric Cross-Modal Interactions">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A5.html">A5</a> / 2511.03334</div>
+<div class="prose"><h1>UniAVGen: Unified Audio and Video Generation with Asymmetric Cross-Modal Interactions</h1>
+<div class="dstats"><div class="dstat">年份 <b>2025</b></div><div class="dstat">引用 <b>48</b></div><div class="dstat">arXiv <b>2511.03334</b></div></div>
+<p style="color:var(--muted);font-size:14px">Guo-Zhen Zhang, Zi-Xiang Zhou, Teng Hu, Zi-Qiao Peng, You-Liang Zhang, Yi Chen, Yuan Zhou, Qing-Lin Lu</p>
+<div class="note"><b>中文札记：</b>UniAVGen 用非对称跨模态交互处理音视频 token 数量差异（视频 token 多、音频 token 少），在同一扩散框架内联合生成。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Due to the lack of effective cross-modal modeling, existing open-source audio-video generation methods often exhibit compromised lip synchronization and insufficient semantic consistency. To mitigate these drawbacks, we propose UniAVGen, a unified framework for joint audio and video generation. UniAVGen is anchored in a dual-branch joint synthesis architecture, incorporating two parallel Diffusion Transformers (DiTs) to build a cohesive cross-modal latent space. At its heart lies an Asymmetric Cross-Modal Interaction mechanism, which enables bidirectional, temporally aligned cross-attention, thus ensuring precise spatiotemporal synchronization and semantic consistency. Furthermore, this cross-modal interaction is augmented by a Face-Aware Modulation module, which dynamically prioritizes salient regions in the interaction process. To enhance generative fidelity during inference, we additionally introduce Modality-Aware Classifier-Free Guidance, a novel strategy that explicitly amplifies cross-modal correlation signals. Notably, UniAVGen&#x27;s robust joint synthesis design enables seamless unification of pivotal audio-video tasks within a single model, such as joint audio-video generation and continuation, video-to-audio dubbing, and audio-driven video synthesis. Comprehensive experiments validate that, with far fewer training samples (1.3M vs. 30.1M), UniAVGen delivers overall advantages in audio-video synchronization, timbre consistency, and emotion consistency.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2511.03334" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2511.03334" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A5.html">A5</a> <a class="tag" href="../dom/B5.html">B5</a></p>
+<h2>同域论文</h2><ul><li><a href="2503.20215.html">Qwen2.5-Omni Technical Report</a>（2025）</li><li><a href="2511.18870.html">HunyuanVideo 1.5 Technical Report</a>（2025）</li><li><a href="2604.27393.html">MiniCPM-o 4.5: Towards Real-Time Full-Duplex Omni-Modal Interaction</a>（2026）</li><li><a href="2512.16776.html">Kling-Omni Technical Report</a>（2025）</li><li><a href="2604.08540.html">AVGen-Bench: A Task-Driven Benchmark for Multi-Granular Evaluation of Text-to-Audio-Video Generation</a>（2026）</li><li><a href="2605.17991.html">Stable Audio 3</a>（2026）</li><li><a href="2605.25195.html">Baton: Explicit Semantic Blueprints for Joint Video-Audio Generation</a>（2026）</li><li><a href="2606.31326.html">Bridging Video Understanding and Generation in a Unified Framework</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

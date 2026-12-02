@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A7 分子、蛋白与材料生成 · Flow/Diffusion 调研</title><meta name="description" content="在物理约束下生成 3D 结构：构象、对接、晶体、蛋白与糖链">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="on">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷一</h4><a href="A1.html" class=""><span class="num">A1</span>数学与理论基础</a><a href="A2.html" class=""><span class="num">A2</span>流/扩散方法与蒸馏</a><a href="A3.html" class=""><span class="num">A3</span>图像生成与扩散 Transformer</a><a href="A4.html" class=""><span class="num">A4</span>视频生成与世界模型</a><a href="A5.html" class=""><span class="num">A5</span>语音、音频与音视频联合生成</a><a href="A6.html" class=""><span class="num">A6</span>文本流匹配与扩散语言模型</a><a href="A7.html" class="on"><span class="num">A7</span>分子、蛋白与材料生成</a><a href="A8.html" class=""><span class="num">A8</span>天气、气候与物理仿真</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol1.html">卷一</a> / A7</div>
+<div class="prose"><h1>分子、蛋白与材料生成</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Molecular, Protein and Materials Generation</div>
+<p style="color:var(--muted);font-size:17px">在物理约束下生成 3D 结构：构象、对接、晶体、蛋白与糖链</p>
+<div class="dstats"><div class="dstat">论文 <b>48</b></div><div class="dstat">年份 <b>2022–2026</b></div><div class="dstat">2025+ <b>37</b></div><div class="dstat">冷热 <b>2026 年的材料发现主线是「更长的训练 + 更稳的采样」：身份锁定、数据结构感知、全周期表流模型都在解决「新颖性 vs 稳定性」的权衡。</b></div></div><p>分子生成与图像生成的根本差别在于「物理正确性」：原子不能重叠、键价要合理、构象要满足能量最低、晶体要满足周期性。扩散与流模型之所以在这里成功，是因为它们可以自然地定义在 SE(3) 等变空间上，把旋转/平移对称性写进网络结构。</p>
+<p>2022 年是分子扩散的奠基年：Torsional Diffusion 只在可旋转二面角（环面）上做扩散，大幅降低维度；EDM 分子版在 3D 坐标上做等变扩散；GeoDiff 用几何扩散做构象生成；DiffDock 把对接写成「平移 + 旋转 + 扭转」的联合扩散，把药物发现的核心任务变成生成问题。</p>
+<p>2023–2024 年，生成对象从「构象」扩展到「分子本身」与「晶体」。MolDiff 解决原子-键不一致的问题；SemlaFlow 用潜注意力 + 等变流匹配提升 3D 分子生成效率；Crystal Structure Prediction by Joint Equivariant Diffusion 与 MatterGen 把扩散用于无机晶体与材料设计；RiboDiffusion 把 RNA 逆折叠写成扩散。</p>
+<p>2026 年的材料侧研究集中在「稳定性与新颖性的权衡」。Retaining Intermediate Element Identities 发现训练越久越稳定但新颖性下降，提出身份锁定采样；DSADiff 处理数据复杂度与类别不平衡带来的生成偏差；CrysLDM 在潜空间做晶体扩散以降低架构复杂度；Classifier-Guided Latent Diffusion 用小分子潜扩散做性质引导生成。</p>
+<p>蛋白侧则从「结构预测」转向「结构机理」与「界面设计」。A Shortcut to Structure in AlphaFold 3 用因果干预追踪 Pairformer 内部表征如何形成全局结构；Joint Discrete and SE(3) Diffusion 同时扩散序列与界面几何；MLIPDiff 用机器学习原子间势做推理时引导，修正扩散对接中的物理不合理位姿。</p>
+<p>还有两类「小众但重要」的对象：糖链（GlycoGen 用结晶流从串联质谱推断结构）与分子系综（Scalable and Accurate Generative Sampling 用生成模型加速平衡系综采样）。它们共同说明：分子生成的下一个瓶颈不是「生成得像」，而是「生成得对」。</p>
+<p>读这一域要先建立「表示」的概念：坐标、二面角、图结构、晶格、序列——不同表示对应不同的扩散空间与等变约束。选错表示，后面的采样与评估都会事倍功半。</p><div class="formula">$$\mathcal{L}_{\mathrm{SE(3)}}=\mathbb{E}_{t,\,(x_0,x_1)}\Big\|v_\theta(x_t,t)-\big(\dot\alpha_t x_1+\dot\beta_t x_0\big)\Big\|^2,\qquad x_t\in\mathbb{R}^{3N}\times \mathrm{SO}(3)^N$$<div class="cap">分子流匹配的典型目标：坐标在欧氏空间、朝向在 SO(3) 上，网络需对旋转/平移等变。离散的原子类型与键则用离散扩散或 CTMC 并行建模。</div></div><h2>构象生成与分子对接</h2><p>环面扩散、等变坐标扩散、几何扩散、联合平移-旋转-扭转对接。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2206.01729.html">Torsional Diffusion for Molecular Conformer Generation</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2206.01729" target="_blank" rel="noopener">arXiv:2206.01729</a></div>
+<p class="note">Torsional Diffusion 只在可旋转二面角构成的环面上做扩散，把构象生成的维度从 3N 降到可旋转键数；配合局部化学环境编码，采样效率大幅提升。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2203.17003.html">Equivariant Diffusion for Molecule Generation in 3D</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2203.17003" target="_blank" rel="noopener">arXiv:2203.17003</a></div>
+<p class="note">EDM（E(3) Equivariant Diffusion Model）在 3D 坐标上做等变扩散，同时生成原子类型与坐标；是「3D 分子扩散」的标准基线。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2203.02923.html">GeoDiff: a Geometric Diffusion Model for Molecular Conformation Generation</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2203.02923" target="_blank" rel="noopener">arXiv:2203.02923</a></div>
+<p class="note">GeoDiff 用几何扩散模型生成分子构象，把每个原子的位置作为扩散变量并保证等变性；在小分子构象基准上优于此前的自回归方法。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2210.01776.html">DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2210.01776" target="_blank" rel="noopener">arXiv:2210.01776</a></div>
+<p class="note">DiffDock 把分子对接写成平移、旋转与扭转的联合扩散过程，用置信度模型排序；把「对接」从搜索问题变成生成问题。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>3D 分子生成</h2><p>原子-键一致性、潜注意力等变流、全周期表流模型、性质引导潜扩散。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2305.07508.html">MolDiff: Addressing the Atom-Bond Inconsistency Problem in 3D Molecule Diffusion Generation</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2305.07508" target="_blank" rel="noopener">arXiv:2305.07508</a></div>
+<p class="note">MolDiff 指出 3D 分子扩散中原子与键的生成不一致（价键不合理），提出原子-键联合扩散与后处理；显著提升生成分子的化学有效性。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2406.07266.html">SemlaFlow -- Efficient 3D Molecular Generation with Latent Attention and Equivariant Flow Matching</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2406.07266" target="_blank" rel="noopener">arXiv:2406.07266</a></div>
+<p class="note">SemlaFlow 用潜注意力与等变流匹配做高效 3D 分子生成，在保持等变性的同时降低计算量；是流匹配在分子域的早期代表。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2612.00782.html">MolGPF: A Periodic-Table-Wide Generative Pre-trained Flow Model for 3D Molecules</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.00782" target="_blank" rel="noopener">arXiv:2612.00782</a></div>
+<p class="note">MolGPF 把等变流匹配扩展到全周期表：支持过渡金属配位、形式电荷与更广的原子词汇，突破此前只覆盖主族元素的限制。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.17650.html">Classifier-Guided Latent Diffusion for Small-Molecule Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.17650" target="_blank" rel="noopener">arXiv:2611.17650</a></div>
+<p class="note">研究小分子潜扩散的性质引导生成：在潜空间做分类器引导，兼顾生成质量与目标性质；给出潜扩散在分子设计中的适用边界。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>晶体与材料设计</h2><p>联合等变扩散、材料生成、三十年综述、潜空间晶体扩散、偏差缓解、身份锁定。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2309.04475.html">Crystal Structure Prediction by Joint Equivariant Diffusion</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2309.04475" target="_blank" rel="noopener">arXiv:2309.04475</a></div>
+<p class="note">把晶体结构预测写成联合等变扩散：同时生成原子类型、坐标与晶格参数，并保证周期性；是 CSP 扩散化的代表工作。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2312.03687.html">MatterGen: a generative model for inorganic materials design</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2312.03687" target="_blank" rel="noopener">arXiv:2312.03687</a></div>
+<p class="note">MatterGen 用扩散生成无机材料，以化学组成、对称性等条件引导；生成候选经 DFT 筛选后有多例被实验合成。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.17670.html">Crystal Structure Prediction from Search to Learning: A 30-Year Expedition</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.17670" target="_blank" rel="noopener">arXiv:2611.17670</a></div>
+<p class="note">晶体结构预测三十年综述：从化学构造、全局能量优化到「对称性 + 学习势 + 扩散」的混合路线，梳理了 CSP 的完整演化。</p>
+<div class="tags"><span class="tag survey">综述</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.29675.html">CrysLDM: Latent Diffusion Model for Crystal Material Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.29675" target="_blank" rel="noopener">arXiv:2611.29675</a></div>
+<p class="note">CrysLDM 在潜空间做晶体扩散，避免在特征空间直接建模原子类型/坐标/晶格的联合分布，降低架构复杂度。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.22050.html">DSADiff: Data Structure-Aware Diffusion for Crystal Structure Prediction via Mitigating Complexity- and Imbalance-Induced Biases</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.22050" target="_blank" rel="noopener">arXiv:2611.22050</a></div>
+<p class="note">DSADiff 指出晶体扩散在多样材料空间上存在「复杂度与类别不平衡」导致的生成偏差，提出数据结构感知的去偏方案。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.39316.html">Retaining intermediate element identities enables longer training to improve crystal discovery</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.39316" target="_blank" rel="noopener">arXiv:2611.39316</a></div>
+<p class="note">发现晶体扩散训练越久越稳定但新颖性下降；提出中间身份锁定采样（IILS），在更长训练下保住 MSUN（亚稳、唯一、新颖）比例。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>蛋白、RNA、糖链与系综</h2><p>RNA 逆折叠、AlphaFold 3 机理、平衡系综、物理引导对接、界面设计、糖链结构。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2404.11199.html">RiboDiffusion: Tertiary Structure-based RNA Inverse Folding with Generative Diffusion Models</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2404.11199" target="_blank" rel="noopener">arXiv:2404.11199</a></div>
+<p class="note">RiboDiffusion 把 RNA 逆折叠写成扩散：给定三级结构生成序列，用等变编码与离散序列扩散；扩展了蛋白之外的生物大分子生成。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.08937.html">A Shortcut to Structure in AlphaFold 3</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.08937" target="_blank" rel="noopener">arXiv:2610.08937</a></div>
+<p class="note">用因果干预与逐块探针追踪 AlphaFold 3 的 Pairformer 如何形成全局结构；回答「结构信息在模型内部何时、如何出现」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.35022.html">Scalable and Accurate Generative Sampling of Molecular Equilibrium Ensembles</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.35022" target="_blank" rel="noopener">arXiv:2611.35022</a></div>
+<p class="note">研究分子平衡系综的可扩展生成采样：在保持统计精度（能量、自由能）的同时把生成模型推到更大体系。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.33315.html">MLIPDiff: Guiding Denoising Diffusion Models for Structure-Based Drug Design via Machine-Learned Interatomic Potentials</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.33315" target="_blank" rel="noopener">arXiv:2610.33315</a></div>
+<p class="note">MLIPDiff 用机器学习原子间势在推理时引导扩散对接，修正与蛋白碰撞的非物理位姿；把物理先验注入生成过程而非只做事后筛选。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.14699.html">Joint Discrete and SE(3) Diffusion for Protein Interface Design</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.14699" target="_blank" rel="noopener">arXiv:2610.14699</a></div>
+<p class="note">联合离散序列扩散与 SE(3) 几何扩散做蛋白界面设计，同时优化几何互补与物理化学互补。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.40991.html">GlycoGen: Glycan Structure Prediction with Crystallizing Flows</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.40991" target="_blank" rel="noopener">arXiv:2611.40991</a></div>
+<p class="note">GlycoGen 用「结晶流」从串联质谱推断糖链结构；糖链无基因模板可循，必须直接从谱图反推，是生成模型少见的「逆问题」应用。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.23725.html">XANES-Guided Molecular Structure Generation via Conditional Diffusion and Forward Spectral Prediction</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.23725" target="_blank" rel="noopener">arXiv:2611.23725</a></div>
+<p class="note">用条件扩散 + 前向谱预测做 XANES 引导的分子结构生成：谱图只编码局域环境且多吸收位点重叠，作者用「逆-前向」框架约束生成。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>GEOM-QM9 / GEOM-Drugs</td><td>构象生成的分布距离（COV/MAT）与能量误差，Torsional Diffusion、GeoDiff 的主基准。</td></tr><tr><td>PDBbind / DUD-E（对接）</td><td>DiffDock 一脉用 RMSD &lt; 2Å 的成功率与 Top-1 置信度评估。</td></tr><tr><td>CSP / Materials Project</td><td>晶体结构预测的匹配率、DFT 能量误差与 MSUN 比例。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2206.01729.html">Torsional Diffusion for Molecular Conformer Generation</a>、<a href="../paper/2203.17003.html">Equivariant Diffusion for Molecule Generation in 3D</a>、<a href="../paper/2210.01776.html">DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking</a></li><li><strong>进阶</strong>：<a href="../paper/2305.07508.html">MolDiff: Addressing the Atom-Bond Inconsistency Problem in 3D Molecule Diffusion Generation</a>、<a href="../paper/2312.03687.html">MatterGen: a generative model for inorganic materials design</a>、<a href="../paper/2611.17670.html">Crystal Structure Prediction from Search to Learning: A 30-Year Expedition</a></li><li><strong>前沿</strong>：<a href="../paper/2612.00782.html">MolGPF: A Periodic-Table-Wide Generative Pre-trained Flow Model for 3D Molecules</a>、<a href="../paper/2611.39316.html">Retaining intermediate element identities enables longer training to improve crystal discovery</a>、<a href="../paper/2610.33315.html">MLIPDiff: Guiding Denoising Diffusion Models for Structure-Based Drug Design via Machine-Learned Interatomic Potentials</a>、<a href="../paper/2611.40991.html">GlycoGen: Glycan Structure Prediction with Crystallizing Flows</a></li></ul><h2>趋势判断</h2><p>评估仍是短板：生成分子的「可合成性」与「实际效用」很难自动度量，多数论文只报有效性/唯一性/新颖性。</p>
+<p>晶体生成的新颖性-稳定性权衡没有理论解释：IILS 是工程解，为什么长训练会降低新颖性仍不清楚。</p>
+<p>蛋白界面设计的实验验证成本高：多数工作只做计算评估，湿实验闭环很少。</p>
+<p>跨尺度生成（电子结构 → 构象 → 系综）尚未打通：现有模型各管一段。</p></div><div class="pager"><a href="A6.html">← A6 文本流匹配与扩散语言模型</a><a href="A8.html">A8 天气、气候与物理仿真 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive Residual Modeling for Scenario Learning in Probabilistic Load Forecasting · 调研条目</title><meta name="description" content="Adaptive Residual Modeling for Scenario Learning in Probabilistic Load Forecasting">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / 2611.03049</div>
+<div class="prose"><h1>Adaptive Residual Modeling for Scenario Learning in Probabilistic Load Forecasting</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.03049</b></div></div>
+<p style="color:var(--muted);font-size:14px">Jinbao Wang, Jun Liu, Shiliang Zhang, Xuehui Ma, Yushuai Li, Lin Yan</p>
+<div class="note"><b>中文札记：</b>该条目暂无中文札记，见下方摘要。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Uncertainties in weather, user behavior, and distributed energy production introduce significant variability into feeder power. Effective power system operations require both multi-horizon load forecasts and well-calibrated extreme quantiles for the forecast. Nevertheless, standard objectives that fit the full forecast distribution often underemphasize rare observations and extremes. Conversely, applying heavy tail-weighting in the distribution to capture these extremes can distort the underlying probability distribution. To address this issue, this paper proposes adaptive residual modeling for scenario learning (ARMSL), a two-stage framework. Particularly, Stage I in our framework sequentially models environmental response, history-dependent load patterns, persistent residual deviations, and the remaining innovations. Upon the modeling, we then generate joint active- and reactive-power scenarios with state-dependent dispersion. Stage II keeps the scenario model fixed and calibrates extreme marginal quantiles using a simple, channel-specific reference forecast (an anchor). Only outward deviations from this anchor are admitted, with their contribution determined by local calibration history and the current operating state. From our numerical simulations on FeederBW dataset, Stage I outperforms diffusion baselines in energy and variogram scores. Our complete framework achieves an active-power 0.99-quantile pinball loss of 0.1932 (a 30.08% to 85.33% reduction relative to three baselines) with 1.054% exceedance rate against a nominal 1%. From simulations on the Rolle dataset, we observe decreased losses by 5.39%--14.40% compared to the active-power-only anchor. Furthermore, the unchanged Stage I scenarios in the simulation yield a correlation of 0.953 between predicted and observed feeder event rates, with 90.0% of feeder errors falling within two percentage points.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.03049" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.03049" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A8.html">A8</a></p>
+<h2>同域论文</h2><ul><li><a href="2606.29172.html">CORDEX-ML-Bench: A Benchmark for Data-Driven Regional Climate Downscaling -Experiment Design and Overview</a>（2026）</li><li><a href="2602.03924.html">WIND: Weather Inverse Diffusion for Zero-Shot Atmospheric Modeling</a>（2026）</li><li><a href="2606.14570.html">Regional Climate Model Emulation with Diffusion Approaches: What is the Added Value of Generative Machine Learning?</a>（2026）</li><li><a href="2602.13416.html">High-Resolution Climate Projections Using Diffusion-Based Downscaling of a Lightweight Climate Emulator</a>（2026）</li><li><a href="2609.37487.html">Physics-Guided Flow-Map Matching for Precipitation Nowcasting</a>（2026）</li><li><a href="2611.34967.html">Assessing Diffusion and Rectified Flow Models for Multivariate Statistical Climate Downscaling in the Canary Islands</a>（2026）</li><li><a href="2611.22283.html">Towards Physics-Constrained Rectified Flow for Climate Downscaling: What Projections Can Certify?</a>（2026）</li><li><a href="2612.01749.html">A Discrete-Continuous Mixture Formulation for Diffusion-Based Probabilistic Forecasting of Photovoltaic Power</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

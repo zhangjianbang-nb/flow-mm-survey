@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics-Guided Flow-Map Matching for Precipitation Nowcasting · 调研条目</title><meta name="description" content="Physics-Guided Flow-Map Matching for Precipitation Nowcasting">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A8.html">A8</a> / 2609.37487</div>
+<div class="prose"><h1>Physics-Guided Flow-Map Matching for Precipitation Nowcasting</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2609.37487</b></div></div>
+<p style="color:var(--muted);font-size:14px">Shunya Nagashima, Takumi Bannai, Makoto Misaizu, Keisuke Maeda, Takahiro Ogawa, Miki Haseyama</p>
+<div class="note"><b>中文札记：</b>Physics-Guided Flow-Map Matching 把流映射匹配用于降水临近预报，针对混沌动力学、重尾强度与稀有极端事件设计物理引导。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Precipitation nowcasting, generating future radar fields from past observations, is critical for flood warning and disaster response. It is also a demanding benchmark for spatiotemporal generative modeling, with chaotic dynamics, heavy-tailed intensities, and rare high-intensity structures that matter most. Deterministic models minimize a pixel loss and are driven toward the conditional mean, which blurs exactly those structures, while generative models that add a stochastic residual on top of a deterministic backbone inherit the same blur. We propose Physics-Guided Flow-Map Matching (PG-FMM), a conditional flow-map model that decouples predictable advection from uncertain small-scale detail. A frozen Lagrangian advection prior transports the radar field and supplies an explicit motion forecast, and a flow-map generative head, conditioned on the past frames and the prior rollout rather than summed onto it, produces sharp stochastic detail in four sampling steps. The prior serves only as guidance, so the head replaces blurred structure instead of inheriting it. Extensive experiments on four radar benchmarks show that PG-FMM outperforms state-of-the-art methods on 18 of 24 metrics, with the largest gains at heavy-rain thresholds, where the critical success index improves by up to 58.9%. The project page can be found at this https URL.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2609.37487" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2609.37487" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A8.html">A8</a></p>
+<h2>同域论文</h2><ul><li><a href="2606.29172.html">CORDEX-ML-Bench: A Benchmark for Data-Driven Regional Climate Downscaling -Experiment Design and Overview</a>（2026）</li><li><a href="2602.03924.html">WIND: Weather Inverse Diffusion for Zero-Shot Atmospheric Modeling</a>（2026）</li><li><a href="2606.14570.html">Regional Climate Model Emulation with Diffusion Approaches: What is the Added Value of Generative Machine Learning?</a>（2026）</li><li><a href="2602.13416.html">High-Resolution Climate Projections Using Diffusion-Based Downscaling of a Lightweight Climate Emulator</a>（2026）</li><li><a href="2611.34967.html">Assessing Diffusion and Rectified Flow Models for Multivariate Statistical Climate Downscaling in the Canary Islands</a>（2026）</li><li><a href="2611.22283.html">Towards Physics-Constrained Rectified Flow for Climate Downscaling: What Projections Can Certify?</a>（2026）</li><li><a href="2612.01749.html">A Discrete-Continuous Mixture Formulation for Diffusion-Based Probabilistic Forecasting of Photovoltaic Power</a>（2026）</li><li><a href="2611.06166.html">FaCoDiff: Factor-Correlated Diffusion for Multivariate Probabilistic Forecasting</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

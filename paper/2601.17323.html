@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyReels-V3 Technique Report · 调研条目</title><meta name="description" content="SkyReels-V3 Technique Report">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A4.html">A4</a> / 2601.17323</div>
+<div class="prose"><h1>SkyReels-V3 Technique Report</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">引用 <b>21</b></div><div class="dstat">arXiv <b>2601.17323</b></div></div>
+<p style="color:var(--muted);font-size:14px">De-Bang Li, Zheng-Cong Fei, Tuan-Hui Li, Yi-Kun Dou, Zheng-Hao Chen, Jiang-Ping Yang, Ming-Yuan Fan, Jing-Tao Xu</p>
+<div class="note"><b>中文札记：</b>SkyReels-V3 用统一多模态 in-context 学习框架做条件视频生成，覆盖参考图、音频、镜头控制等多种条件。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Video generation serves as a cornerstone for building world models, where multimodal contextual inference stands as the defining test of capability. In this end, we present SkyReels-V3, a conditional video generation model, built upon a unified multimodal in-context learning framework with diffusion Transformers. SkyReels-V3 model supports three core generative paradigms within a single architecture: reference images-to-video synthesis, video-to-video extension and audio-guided video generation. (i) reference images-to-video model is designed to produce high-fidelity videos with strong subject identity preservation, temporal coherence, and narrative consistency. To enhance reference adherence and compositional stability, we design a comprehensive data processing pipeline that leverages cross frame pairing, image editing, and semantic rewriting, effectively mitigating copy paste artifacts. During training, an image video hybrid strategy combined with multi-resolution joint optimization is employed to improve generalization and robustness across diverse scenarios. (ii) video extension model integrates spatio-temporal consistency modeling with large-scale video understanding, enabling both seamless single-shot continuation and intelligent multi-shot switching with professional cinematographic patterns. (iii) Talking avatar model supports minute-level audio-conditioned video generation by training first-and-last frame insertion patterns and reconstructing key-frame inference paradigms. On the basis of ensuring visual quality, synchronization of audio and videos has been optimized. Extensive evaluations demonstrate that SkyReels-V3 achieves state-of-the-art or near state-of-the-art performance on key metrics including visual quality, instruction following, and specific aspect metrics, approaching leading closed-source systems. Github: https://github.com/SkyworkAI/SkyReels-V3.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2601.17323" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2601.17323" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A4.html">A4</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.00103.html">LTX-Video: Realtime Video Latent Diffusion</a>（2024）</li><li><a href="2506.09113.html">Seedance 1.0: Exploring the Boundaries of Video Generation Models</a>（2025）</li><li><a href="2511.18870.html">HunyuanVideo 1.5 Technical Report</a>（2025）</li><li><a href="2502.07825.html">Pre-Trained Video Generative Models as World Simulators</a>（2025）</li><li><a href="2510.08271.html">SViM3D: Stable Video Material Diffusion for Single Image 3D Generation</a>（2025）</li><li><a href="2611.39940.html">TSD: Few-Step Video Diffusion with Temporal Subspace Distillation</a>（2026）</li><li><a href="2611.38678.html">Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation</a>（2026）</li><li><a href="2612.01792.html">TransLayers: Video Layered Depth Recovery in Transparent Scenes</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

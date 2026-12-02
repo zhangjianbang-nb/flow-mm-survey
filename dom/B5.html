@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B5 全模态交互与音视频联合生成 · Flow/Diffusion 调研</title><meta name="description" content="从「看和听」到「边说边生成」：全模态模型的交互与联合创作">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="on">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷二</h4><a href="B1.html" class=""><span class="num">B1</span>多模态基础模型与统一理解生成</a><a href="B2.html" class=""><span class="num">B2</span>OCR 与文档解析</a><a href="B3.html" class=""><span class="num">B3</span>图像编辑与可控生成</a><a href="B4.html" class=""><span class="num">B4</span>视频理解与流式记忆</a><a href="B5.html" class="on"><span class="num">B5</span>全模态交互与音视频联合生成</a><a href="B6.html" class=""><span class="num">B6</span>3D 生成、重建与空间推理</a><a href="B7.html" class=""><span class="num">B7</span>视觉定位、GUI 与具身 grounding</a><a href="B8.html" class=""><span class="num">B8</span>世界模型、VLA 与具身智能</a><a href="B9.html" class=""><span class="num">B9</span>检索、嵌入与多模态 RAG</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol2.html">卷二</a> / B5</div>
+<div class="prose"><h1>全模态交互与音视频联合生成</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Omni-Modal Interaction and Joint Audio-Video Generation</div>
+<p style="color:var(--muted);font-size:17px">从「看和听」到「边说边生成」：全模态模型的交互与联合创作</p>
+<div class="dstats"><div class="dstat">论文 <b>41</b></div><div class="dstat">年份 <b>2024–2026</b></div><div class="dstat">2025+ <b>40</b></div><div class="dstat">冷热 <b>2026 年的核心追问是「联合到底意味着什么」：Beyond Co-Generation 重新定义 jointness，CAST-Bench 追踪声源，CAVC 用收敛自适应缓存省算力。</b></div></div><p>全模态（omni-modal）与音视频联合生成是两个相邻但不同的方向：前者强调「实时理解 + 语音交互」，后者强调「画面与声音一起生成」。2025–2026 年，两者开始融合——模型既要能听懂、看懂、说话，又要能生成带同步声音的视频。</p>
+<p>交互一侧的里程碑是 Qwen2.5-Omni 与 MiniCPM-o 4.5。Qwen2.5-Omni 用 Thinker-Talker 架构做文本/图像/音频/视频的统一理解与流式语音生成；MiniCPM-o 4.5 把「实时全双工交互」作为目标，支持边听边说、打断与视觉输入。这条线的核心指标是延迟与轮次自然度，而非生成质量。</p>
+<p>生成一侧的旗舰是 Movie Gen 与 Kling-Omni。Movie Gen 生成 1080p 视频 + 同步音频，并支持指令编辑；Kling-Omni 用多模态视觉语言输入做端到端视频合成，把「功能分离」的流水线合并。它们代表「闭源旗舰」的工程上限。</p>
+<p>2026 年的研究开始拆解「联合」这个词。Beyond Co-Generation 指出很多「联合生成」只是「分别生成 + 拼接」，缺少真正的语义协调；作者提出以语义一致性为核心的评估框架。CAST-Bench 则追踪多镜头中「每个声音的来源」，检验模型是否理解声源与画面的对应。</p>
+<p>效率与控制是另外两条线。CAVC 观察到音视频两个模态的收敛速度不同，用「收敛自适应缓存」在后期跳过已收敛模态的计算；Découpage 做「导演式」音视频控制，允许声音与画面转场不严格同步（J-cut/L-cut），更接近电影语言；AV-FlowEdit 做免训练的音视频编辑，保留非目标结构与跨模态对应。</p>
+<p>长片生成需要「生成-验证-提交」的闭环：GenViC 让 agent 对每个镜头做身份/动作/对白/音频校验，错误不进入持久记忆；OmniOPD 用 on-policy 蒸馏稳定音频/视频多教师的能力整合。</p>
+<p>评测方面，AVGen-Bench 做多粒度文本到音视频评测，AVC-Reward 做事件级一致性奖励，V2SA-Bench 做视频到空间音频的声源感知评测。三者共同把「音画同步」从主观感受变成可计算指标。</p><div class="formula">$$\mathcal{L}=\mathcal{L}_{\text{video}}+\lambda\,\mathcal{L}_{\text{audio}}+\mu\,\mathcal{L}_{\text{sync}}$$<div class="cap">联合生成的三项损失：视频、音频、同步。真正的难点不是单项质量，而是 λ/μ 的平衡与「同步」的定义——是时间对齐、事件对齐，还是语义因果对齐？</div></div><h2>全模态交互模型</h2><p>Thinker-Talker 流式语音、实时全双工、边听边说。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2503.20215.html">Qwen2.5-Omni Technical Report</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 1024</span> <a href="https://arxiv.org/abs/2503.20215" target="_blank" rel="noopener">arXiv:2503.20215</a></div>
+<p class="note">Qwen2.5-Omni 用 Thinker-Talker 双塔架构统一文本/图像/音频/视频理解与流式语音生成；Thinker 出语义、Talker 出语音 token，兼顾质量与延迟。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2604.27393.html">MiniCPM-o 4.5: Towards Real-Time Full-Duplex Omni-Modal Interaction</a></div>
+<div class="meta"><span class="yr">2026</span> <span>arXiv.org</span> <span>引用 138</span> <a href="https://arxiv.org/abs/2604.27393" target="_blank" rel="noopener">arXiv:2604.27393</a></div>
+<p class="note">MiniCPM-o 4.5 追求实时全双工交互：边听边说、可打断、视觉输入并行；把「轮次自然度」作为核心指标而非离线准确率。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>生成旗舰与统一架构</h2><p>1080p + 同步音频、端到端多模态输入、非对称跨模态交互、跨模态 VAE。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2410.13720.html">Movie Gen: A Cast of Media Foundation Models</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2410.13720" target="_blank" rel="noopener">arXiv:2410.13720</a></div>
+<p class="note">Movie Gen 生成 1080p 视频 + 同步音频，支持指令编辑与个性化；是闭源旗舰中最早系统披露「视频+音频」联合能力的模型。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2512.16776.html">Kling-Omni Technical Report</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 74</span> <a href="https://arxiv.org/abs/2512.16776" target="_blank" rel="noopener">arXiv:2512.16776</a></div>
+<p class="note">Kling-Omni 用多模态视觉语言输入做端到端视频合成，把传统「理解-规划-生成」的功能分离合并进一个框架。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2511.03334.html">UniAVGen: Unified Audio and Video Generation with Asymmetric Cross-Modal Interactions</a></div>
+<div class="meta"><span class="yr">2025</span> <span>Computer Vision and Pattern Recognition</span> <span>引用 48</span> <a href="https://arxiv.org/abs/2511.03334" target="_blank" rel="noopener">arXiv:2511.03334</a></div>
+<p class="note">UniAVGen 用非对称跨模态交互处理音视频 token 数量差异，在同一扩散框架内联合生成。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2607.23855.html">OmniVAE: An Audio-Video VAE with Cross-Modal Alignment for Joint Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2607.23855" target="_blank" rel="noopener">arXiv:2607.23855</a></div>
+<p class="note">OmniVAE 在压缩层做跨模态对齐，让音频与视频共享潜空间；解决「分开编码导致细粒度对应丢失」的问题。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>「联合」的实质与效率</h2><p>语义协调 vs 拼接、收敛自适应缓存、多轨分离生成、统一创作调度。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2611.22857.html">Beyond Co-Generation: Rethinking Jointness in Joint Audio-Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.22857" target="_blank" rel="noopener">arXiv:2611.22857</a></div>
+<p class="note">Beyond Co-Generation 追问「联合生成」是否真的联合：很多方法只是分别生成再拼接，缺少语义协调；作者提出以语义一致性为核心的评估。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.30854.html">CAVC: Convergence-Adaptive Audio-Visual Cache for Modality-Asymmetric Diffusion Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.30854" target="_blank" rel="noopener">arXiv:2610.30854</a></div>
+<p class="note">CAVC 观察到音频与视频的收敛速度不同，用收敛自适应缓存跳过已收敛模态的计算，降低联合采样的重复开销。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.11361.html">SepGen: Multi-Stem Audio-Video Separation and Generation in a Single Model</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.11361" target="_blank" rel="noopener">arXiv:2610.11361</a></div>
+<p class="note">SepGen 在一个模型里做多轨音视频分离与生成：把场景拆成视频、几何与各声源波形，支持新视角渲染。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.24791.html">UniAVC: Unified Audio-Video Creation via Progressive Training and Asymmetric Scheduling</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.24791" target="_blank" rel="noopener">arXiv:2610.24791</a></div>
+<p class="note">UniAVC 用渐进训练与非对称调度做统一音视频创作：联合合成、双向跨模态生成与指令编辑，减少对配对语料的依赖。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>导演式控制、编辑与长片</h2><p>J-cut/L-cut 音画不同步、免训练编辑、生成-验证-提交、on-policy 蒸馏。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2611.18866.html">Découpage: Directorial Audio-Visual Control for Long Multi-Shot Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.18866" target="_blank" rel="noopener">arXiv:2611.18866</a></div>
+<p class="note">Découpage 做「导演式」长多镜头音视频控制：允许声音先于/晚于画面转场（J-cut/L-cut），更接近电影剪辑语言。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.13072.html">AV-FlowEdit: Training-Free Prompt-Driven Audio-Visual Editing with Event-Aware Spectral Trajectory Preservation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.13072" target="_blank" rel="noopener">arXiv:2610.13072</a></div>
+<p class="note">AV-FlowEdit 做免训练的音视频编辑：用事件感知的频谱轨迹保留非目标结构，避免编辑破坏跨模态对应。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.01798.html">GenViC: Learning to Generate, Verify, and Commit for Agentic Long Audio-Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01798" target="_blank" rel="noopener">arXiv:2612.01798</a></div>
+<p class="note">GenViC 用「生成-验证-提交」的 agent 闭环做长音视频：每个镜头先校验身份/动作/对白/音频，错误不写入持久记忆。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.02803.html">OmniOPD: Stable On-Policy Distillation for Joint Audio-Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.02803" target="_blank" rel="noopener">arXiv:2611.02803</a></div>
+<p class="note">OmniOPD 用 on-policy 蒸馏稳定联合音视频生成：把音频/视频各自 RL 教师的能力迁移到一个学生，缓解异构奖励的跨模态干扰。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>评测：同步、声源与空间音频</h2><p>多粒度评测、声源追踪、事件级奖励、空间音频基准。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2604.08540.html">AVGen-Bench: A Task-Driven Benchmark for Multi-Granular Evaluation of Text-to-Audio-Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <span>arXiv.org</span> <span>引用 25</span> <a href="https://arxiv.org/abs/2604.08540" target="_blank" rel="noopener">arXiv:2604.08540</a></div>
+<p class="note">AVGen-Bench 做任务驱动的多粒度文本到音视频评测，覆盖语义对齐、时间同步与感知质量。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.05422.html">CAST-Bench: Tracing Every Sound to Its Source in Multi-Shot Audio-Video Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.05422" target="_blank" rel="noopener">arXiv:2611.05422</a></div>
+<p class="note">CAST-Bench 追踪多镜头音视频生成中「每个声音的来源」，检验模型是否理解声源与画面的对应关系。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.22321.html">AVC-Reward: Event-Centric Audio-Video Consistency Evaluation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.22321" target="_blank" rel="noopener">arXiv:2610.22321</a></div>
+<p class="note">AVC-Reward 用事件级音画一致性做奖励建模：判断声音是否来自该事件、是否在该时刻发生。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.40630.html">V2SA-Bench: A Source-Aware Benchmark for Video-to-Spatial Audio Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.40630" target="_blank" rel="noopener">arXiv:2611.40630</a></div>
+<p class="note">V2SA-Bench 是视频到空间音频的声源感知基准：评估生成音频中「哪个物体在哪个方位发声」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>AVGen-Bench</td><td>文本到音视频的多粒度评测：语义、同步、质量。</td></tr><tr><td>CAST-Bench</td><td>多镜头声源一致性评测。</td></tr><tr><td>V2SA-Bench</td><td>视频到空间音频的声源方位评测。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2503.20215.html">Qwen2.5-Omni Technical Report</a>、<a href="../paper/2410.13720.html">Movie Gen: A Cast of Media Foundation Models</a>、<a href="../paper/2511.03334.html">UniAVGen: Unified Audio and Video Generation with Asymmetric Cross-Modal Interactions</a></li><li><strong>进阶</strong>：<a href="../paper/2607.23855.html">OmniVAE: An Audio-Video VAE with Cross-Modal Alignment for Joint Generation</a>、<a href="../paper/2611.22857.html">Beyond Co-Generation: Rethinking Jointness in Joint Audio-Video Generation</a>、<a href="../paper/2610.30854.html">CAVC: Convergence-Adaptive Audio-Visual Cache for Modality-Asymmetric Diffusion Generation</a></li><li><strong>前沿</strong>：<a href="../paper/2611.18866.html">Découpage: Directorial Audio-Visual Control for Long Multi-Shot Video Generation</a>、<a href="../paper/2612.01798.html">GenViC: Learning to Generate, Verify, and Commit for Agentic Long Audio-Video Generation</a>、<a href="../paper/2611.05422.html">CAST-Bench: Tracing Every Sound to Its Source in Multi-Shot Audio-Video Generation</a></li></ul><h2>趋势判断</h2><p>「联合」的定义仍混乱：时间对齐、事件对齐、语义因果三种口径混用，评测结果不可比。</p>
+<p>全双工交互的延迟-质量权衡没有系统研究：打断、插话、背景噪声下的鲁棒性缺乏基准。</p>
+<p>长片一致性仍靠 agent 外部记忆：模型本身没有持久身份/场景表征。</p>
+<p>空间音频生成刚起步：声源方位与房间声学的物理正确性难以自动评估。</p></div><div class="pager"><a href="B4.html">← B4 视频理解与流式记忆</a><a href="B6.html">B6 3D 生成、重建与空间推理 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

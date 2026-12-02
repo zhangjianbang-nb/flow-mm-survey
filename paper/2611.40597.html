@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoRecall: Streaming Spatial Reasoning through Cross-Level Geometry and Historical Evidence Re-reading · 调研条目</title><meta name="description" content="GeoRecall: Streaming Spatial Reasoning through Cross-Level Geometry and Historical Evidence Re-reading">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / 2611.40597</div>
+<div class="prose"><h1>GeoRecall: Streaming Spatial Reasoning through Cross-Level Geometry and Historical Evidence Re-reading</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.40597</b></div></div>
+<p style="color:var(--muted);font-size:14px">Tianyu Geng, Yuhan Liu, Jianning Chi, Hansen Zhang, Yifan zhao, Pei Fu</p>
+<div class="note"><b>中文札记：</b>该条目暂无中文札记，见下方摘要。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Streaming spatial question answering requires vision-language models (VLMs) to reason over causally observed RGB streams, where relevant spatial evidence may precede a query. Despite progress in geometry-enhanced VLMs, integrating multilevel geometry during streaming observation and accessing corresponding historical geometry at answer time remain challenging. We propose GeoRecall, a streaming spatial reasoning framework that couples observation-time visual--geometric interaction with answer-time historical evidence re-reading. It comprises two complementary mechanisms: Cross-Level Visual--Geometric Interaction (CVGI) and Question-Conditioned Historical Evidence Re-reading (QHER). CVGI injects multilevel causal geometric features into evolving visual representations at multiple language-model layers. QHER separates question-agnostic evidence preservation during streaming observation from question-conditioned retrieval at answer time. When answer generation is triggered, the current question guides the construction of source-bound Evidence Tokens from retained observations. Geometry Readers use these tokens to progressively access the corresponding multilevel geometric features retained in memory, refining historical spatial evidence without re-encoding past frames. As an auxiliary training-free inference extension, Bounded Dual-KV Management (BDKM) independently manages the Geometry KV and Qwen KV caches under separate capacity budgets for long-stream inference. Experiments across four benchmarks show that GeoRecall achieves state-of-the-art overall performance on Stream3D-Bench and competitive results on three additional spatial benchmarks.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.40597" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.40597" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/B6.html">B6</a></p>
+<h2>同域论文</h2><ul><li><a href="2503.11651.html">VGGT: Visual Geometry Grounded Transformer</a>（2025）</li><li><a href="2505.10565.html">Depth Anything with Any Prior</a>（2025）</li><li><a href="2611.35307.html">MeRM: Large Mesh Reconstruction Model via Neural Geometry Tokens</a>（2026）</li><li><a href="2612.01792.html">TransLayers: Video Layered Depth Recovery in Transparent Scenes</a>（2026）</li><li><a href="2612.02447.html">SpatialPaw: Delegating Spatial Reasoning for Fast, Lightweight Training-Free Agents</a>（2026）</li><li><a href="2612.01507.html">SPIRE: Spatially-grounded Progressive Injection with Reciprocal Exchange for Medical Reasoning Segmentation</a>（2026）</li><li><a href="2612.00948.html">Humans in Space: Benchmarking Dynamic Human-Grounded Spatial Reasoning</a>（2026）</li><li><a href="2612.00896.html">Recognition Gains, Compositional Gaps: Rethinking Spatial Reasoning in Vision-Language Models</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

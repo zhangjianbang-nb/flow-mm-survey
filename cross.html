@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>横切专题 · 数据、对齐、压缩、评测</title><meta name="description" content="四个问题贯穿两卷：数据从哪来、模型往哪对齐、怎么压到可部署、怎么证明它真的行。它们不属于任何单一模态，却决定每个模态能不能落地。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="vol1.html" class="">卷一</a>
+<a href="vol2.html" class="">卷二</a>
+<a href="cross.html" class="on">横切</a>
+<a href="search.html" class="">检索</a>
+<a href="about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<header class="hero"><div class="wrap">
+<div class="kicker" style="font-family:var(--mono);color:var(--dim);letter-spacing:2px">训练 · 强化学习 · 蒸馏 · 评测</div>
+<h1>横切专题 · 数据、对齐、压缩、评测</h1><p class="lead">四个问题贯穿两卷：数据从哪来、模型往哪对齐、怎么压到可部署、怎么证明它真的行。它们不属于任何单一模态，却决定每个模态能不能落地。</p>
+</div></header>
+<main class="wrap">
+<div class="prose"><p><strong>为什么单列四个横切专题？</strong> 卷一按「生成什么」组织（图像、视频、音频、文本、分子、科学），卷二按「理解什么」组织（统一模型、OCR、编辑、视频、全模态、3D、GUI、具身、检索）。但有些问题不按模态分：数据工程、偏好对齐、蒸馏压缩、评测幻觉。同一套方法在图像、视频、文档、机器人上反复出现，单看某个领域会误以为它是「局部技巧」。</p>
+<p><strong>T1 数据与训练配方。</strong> 多模态的能力上限由数据决定，但「数据」不只是图文对：还有交错文档、视频-音频、动作轨迹、GUI 截图、3D 扫描。2026 年的新趋势是「数据自举」：用模型生成数据、用数据训更强的模型（Piccolo 的递归自改进、MSP 的模态自博弈）。这条线效率高，但会放大模型自身的偏差，是当前最值得警惕的方法论风险之一。</p>
+<p><strong>T2 强化学习与偏好对齐。</strong> 对齐的奖励信号经历了三代：人类偏好（RLHF/DPO）、可验证奖励（RLVR，数学/代码答案对错）、rubric 奖励（多维评分标准）。2024–2025 年 GRPO + 纯 RL 让推理能力涌现；2026 年的焦点转向「奖励被钻空子」（Reward Hacking）与「答案对但证据错」（Visual Dependence Rewards）。多模态对齐比语言更难：偏好标注贵、维度多、评分不透明。</p>
+<p><strong>T3 蒸馏、压缩与加速。</strong> 「蒸馏」在这个调研里覆盖四种完全不同的对象：采样轨迹（少步生成）、分布（DMD 系）、token（视觉压缩）、策略（VLA/语音）。四者的教师信号与学生结构不同，不能互相套用。2026 年的技术焦点是「分布匹配的精细化」：sDMD 用 Sinkhorn 修正局部密度偏差，Posterior Matching 匹配后验，TSD 把时间子空间约束引入视频。另一条线是 token 压缩的「可恢复性」：压掉的信息还能不能找回来，是证据型任务的关键。</p>
+<p><strong>T4 评测、基准与幻觉。</strong> 多模态评测经历了三代：综合能力榜（MMMU/MMBench）、幻觉专项（POPE/HallusionBench）、过程与证据（StreamDR/EOV-Bench/OmniMemBench）。三代的口径不同：第一代看「答对多少」，第二代看「是不是蒙对」，第三代看「有没有用证据」。榜单饱和与数据污染是长期问题，MMStar 类工作提醒我们：高分可能来自泄漏，而不是能力。</p>
+<p><strong>四个专题的读法。</strong> 如果你关心「怎么训出好模型」，先读 T1 再读 T2；如果你关心「怎么部署」，先读 T3；如果你关心「怎么证明它行」，先读 T4。四者不是并列关系：数据决定上限，对齐决定行为，压缩决定成本，评测决定你能不能发现前三个环节的错。</p></div>
+<div class="sec t"><div class="kicker">DOMAINS</div><h2>4 个领域</h2></div>
+<div class="domlist"><a href="dom/T1.html"><b>T1</b><span>数据、训练与后训练配方</span></a><a href="dom/T2.html"><b>T2</b><span>强化学习、偏好对齐与推理</span></a><a href="dom/T3.html"><b>T3</b><span>蒸馏、压缩与加速</span></a><a href="dom/T4.html"><b>T4</b><span>评测、基准与幻觉</span></a></div>
+<div class="prose"><h2>领域总表</h2><table><thead><tr><th>编号</th><th>领域</th><th>论文</th><th>年份</th><th>2025+</th><th>冷热</th></tr></thead><tbody><tr><td><a href="dom/T1.html"><b>T1</b></a></td><td>数据、训练与后训练配方</td><td>22</td><td>2022–2026</td><td>19</td><td>2026 年的主线是「数据自举」：Piccolo 用 agentic 数据工程与递归自改进让模型与数据共同进化，MSP 用模态自博弈绕开配对数据瓶颈。</td></tr><tr><td><a href="dom/T2.html"><b>T2</b></a></td><td>强化学习、偏好对齐与推理</td><td>41</td><td>2017–2026</td><td>37</td><td>2026 年的对齐主线是「rubric 化奖励 + 防作弊」：Omni-RRM 与 Auto-Rubric 把偏好拆成可解释的评分标准，Reward Hacking 综述系统梳理奖励被钻空子的机制。</td></tr><tr><td><a href="dom/T3.html"><b>T3</b></a></td><td>蒸馏、压缩与加速</td><td>49</td><td>2022–2026</td><td>36</td><td>2026 年的蒸馏主线是「分布匹配的精细化」：sDMD 用 Sinkhorn 修正局部密度偏差、Posterior Matching 匹配后验、TSD 把时间子空间约束引入视频蒸馏。</td></tr><tr><td><a href="dom/T4.html"><b>T4</b></a></td><td>评测、基准与幻觉</td><td>24</td><td>2023–2026</td><td>18</td><td>2026 年的评测主线是「从静态问答转向过程与证据」：StreamDR 测流式深度研究、OmniMemBench 测跨天记忆、HalluWord 做词级幻觉检测。</td></tr></tbody></table></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

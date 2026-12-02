@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLA-MOPD: On-Policy Distillation for Multi-Task VLA Policy Consolidation · 调研条目</title><meta name="description" content="VLA-MOPD: On-Policy Distillation for Multi-Task VLA Policy Consolidation">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/T3.html">T3</a> / 2611.12286</div>
+<div class="prose"><h1>VLA-MOPD: On-Policy Distillation for Multi-Task VLA Policy Consolidation</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.12286</b></div></div>
+<p style="color:var(--muted);font-size:14px">Yongxuan Lv, Zhen Fang, Lichen Man, Hao Li, Pu Li, Hengyi Wang, Langfeng Cao, Lin Chen</p>
+<div class="note"><b>中文札记：</b>VLA-MOPD 用 on-policy 蒸馏合并多任务 VLA 策略：把多个任务专用策略的能力整合进一个通用策略，减少遗忘。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Physical intelligence requires embodied agents to ground language in observations and execute actions while retaining useful skills. Vision-language-action (VLA) policies offer a shared interface, but task-specific post-training often produces separate specialists. Consolidation is difficult: mixed-task reinforcement learning provides sparse trajectory-level credit, while offline distillation may miss student-visited observations and endpoint distillation does not supervise intermediate action-generation states. We introduce VLA Multi-teacher On-Policy Distillation (VLA-MOPD), a protocol for consolidating flow-matching VLA specialists. After acquiring task or suite experts, a shared student collects robot rollouts and queries the instruction-routed frozen teacher at each visited observation and intermediate ordinary differential equation (ODE) state. Detached per-flow-step transition targets supervise valid action chunks through a masked local matching loss; an optional reference-policy term supports retention on other tasks. Starting from one trajectory per LIBERO task, VLA-MOPD raises mean success-once from 75.4% to 98.9%, compared with 98.15% for endpoint action distillation. It improves mean RoboTwin 2.0 success from 73.0% to 89.3%; on a Piper robot, two consolidation rounds improve average success from 70.0% to 90.0%. In a near-matched Spatial-adaptation study, reference matching limits the Object suite decrease to 3.0 points, versus 13.2 without the reference term.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.12286" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.12286" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/T3.html">T3</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.03895.html">LLaVA-Mini: Efficient Image and Video Large Multimodal Models with One Vision Token</a>（2025）</li><li><a href="2606.11155.html">Mean Flow Distillation: Robust and Stable Distillation for Flow Matching Models</a>（2026）</li><li><a href="2509.15704.html">Pyramid Token Pruning for High-Resolution Large Vision-Language Models via Region, Token, and Instruction-Guided Importance</a>（2025）</li><li><a href="2511.13019.html">MeanFlow Transformers with Representation Autoencoders</a>（2025）</li><li><a href="2601.01513.html">FastV-RAG: Towards Fast and Fine-Grained Video QA with Retrieval-Augmented Generation</a>（2026）</li><li><a href="2610.39889.html">sDMD: Sinkhorn Distribution Matching Distillation</a>（2026）</li><li><a href="2412.04467.html">VisionZip: Longer is Better but Not Necessary in Vision Language Models</a>（2026）</li><li><a href="2610.37503.html">ALADDIN: Adversarial Latent Diffusion Distillation for One-Step Identity Swapping</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

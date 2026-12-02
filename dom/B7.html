@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B7 视觉定位、GUI 与具身 grounding · Flow/Diffusion 调研</title><meta name="description" content="从「指得准」到「点得快」：坐标预测正在变成 agent 的核心能力">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="on">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷二</h4><a href="B1.html" class=""><span class="num">B1</span>多模态基础模型与统一理解生成</a><a href="B2.html" class=""><span class="num">B2</span>OCR 与文档解析</a><a href="B3.html" class=""><span class="num">B3</span>图像编辑与可控生成</a><a href="B4.html" class=""><span class="num">B4</span>视频理解与流式记忆</a><a href="B5.html" class=""><span class="num">B5</span>全模态交互与音视频联合生成</a><a href="B6.html" class=""><span class="num">B6</span>3D 生成、重建与空间推理</a><a href="B7.html" class="on"><span class="num">B7</span>视觉定位、GUI 与具身 grounding</a><a href="B8.html" class=""><span class="num">B8</span>世界模型、VLA 与具身智能</a><a href="B9.html" class=""><span class="num">B9</span>检索、嵌入与多模态 RAG</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol2.html">卷二</a> / B7</div>
+<div class="prose"><h1>视觉定位、GUI 与具身 grounding</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Visual Grounding, GUI Agents and Embodied Pointing</div>
+<p style="color:var(--muted);font-size:17px">从「指得准」到「点得快」：坐标预测正在变成 agent 的核心能力</p>
+<div class="dstats"><div class="dstat">论文 <b>47</b></div><div class="dstat">年份 <b>2024–2026</b></div><div class="dstat">2025+ <b>46</b></div><div class="dstat">冷热 <b>2026 年的 GUI grounding 主线是「效率与证据」：Time to Ground 用人类效率做标尺、EVIDENT 检验答案是否有证据支撑、PéPITE 用位置保持的 token 排除省成本。</b></div></div><p>视觉定位（grounding）是把语言指称映射到图像区域或屏幕坐标的任务。它是 GUI agent、机器人操作、具身问答的共同底座：点不准，后面全错。</p>
+<p>GUI 一侧的起点是 OS-ATLAS：用跨平台截图与元素标注训练通用动作模型，把「点哪里」变成可学习任务。ScreenSpot-Pro 用专业高分辨率软件界面做评测，暴露「通用模型在密集小控件上很弱」；UGround 用展开式 Transformer 做统一视觉定位，把「搜索」与「指认」放在一个模型里。</p>
+<p>2025 年的研究开始强调「空间推理」而非「坐标回归」：Learning GUI Grounding with Spatial Reasoning from Visual Feedback 用视觉反馈做迭代修正；Point-It-Out 把多阶段视觉定位做成具身推理基准，测「先找房间、再找物体、再指位置」的能力。</p>
+<p>2026 年的效率线很突出。PéPITE 发现图像 token 占 GUI grounding 服务成本的大头，提出「位置保持的图像 token 排除」；Manina-4B-HD 在 1280 token 预算下做单次移动端 grounding；Time to Ground 用「人类完成同等任务的时间」做效率标尺，指出高分模型可能慢到没有实用价值。</p>
+<p>评测线也在细化。PointerBench 做细粒度诊断，区分「大致对」与「精确对」；ScaleDiag 系统检验测试时缩放（视觉缩放、指令缩放、采样缩放）的极限，指出「堆算力」不是万能；EVIDENT 检验 agent 的最终答案是否有导航过程中观察到的证据支撑——表面成功可能掩盖「瞎猜对了」。</p>
+<p>训练方法上，GroundGUI 用高质量数据 + 「蒸馏到强化学习」的两阶段配方；RISE 用隐状态嵌入做推理，避免显式思维链拖慢动作选择；Semantic Probe-Guided Adaptive Focusing 让 VLM 自己决定「该放大看哪里」。</p>
+<p>读这一域要区分三种 grounding：指称 grounding（图像区域）、GUI grounding（屏幕坐标）、具身 pointing（3D 场景中的位置）。三者的输入输出相似，但难度与评测完全不同。</p><div class="formula">$$(x,y)=\arg\max_{p\in\mathcal{P}}\;s_\theta\big(p\mid I,q\big)$$<div class="cap">grounding 的坐标预测形式：在候选点集 P（网格、元素框或像素）上打分，取最高分。分辨率越高坐标越准，但图像 token 成本越大——这就是 2026 年效率研究的起点。</div></div><h2>GUI grounding 的基础</h2><p>跨平台动作模型、专业软件高分辨率评测、统一视觉定位。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2410.23218.html">OS-ATLAS: A Foundation Action Model for Generalist GUI Agents</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2410.23218" target="_blank" rel="noopener">arXiv:2410.23218</a></div>
+<p class="note">OS-ATLAS 用跨平台（Windows/Linux/macOS/Android/Web）截图与元素标注训练通用 GUI 动作模型；把「点哪里」变成可迁移的视觉定位任务。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2504.07981.html">ScreenSpot-Pro: GUI Grounding for Professional High-Resolution Computer Use</a></div>
+<div class="meta"><span class="yr">2025</span> <span>ACM Multimedia</span> <span>引用 352</span> <a href="https://arxiv.org/abs/2504.07981" target="_blank" rel="noopener">arXiv:2504.07981</a></div>
+<p class="note">ScreenSpot-Pro 用专业高分辨率软件界面（CAD、IDE、设计工具）做 GUI grounding 评测，暴露通用模型在密集小控件上的严重短板。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2510.03853.html">UGround: Towards Unified Visual Grounding with Unrolled Transformers</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 16</span> <a href="https://arxiv.org/abs/2510.03853" target="_blank" rel="noopener">arXiv:2510.03853</a></div>
+<p class="note">UGround 用展开式 Transformer 做统一视觉定位：把「搜索候选区域」与「指认目标」放在一个模型里，减少对外部检测器的依赖。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div></div><h2>空间推理与具身 pointing</h2><p>视觉反馈迭代修正、多阶段具身定位基准。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2509.21552.html">Learning GUI Grounding with Spatial Reasoning from Visual Feedback</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 11</span> <a href="https://arxiv.org/abs/2509.21552" target="_blank" rel="noopener">arXiv:2509.21552</a></div>
+<p class="note">用视觉反馈做 GUI grounding 的空间推理：模型先预测、再看渲染结果、再修正，把「坐标回归」变成「迭代定位」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2509.25794.html">Point-It-Out: Benchmarking Embodied Reasoning for Vision Language Models in Multi-Stage Visual Grounding</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 12</span> <a href="https://arxiv.org/abs/2509.25794" target="_blank" rel="noopener">arXiv:2509.25794</a></div>
+<p class="note">Point-It-Out 把多阶段视觉定位做成具身推理基准：先找房间、再找物体、再指位置，测组合式空间推理。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>数据、训练与 token 效率</h2><p>高质量数据 + 蒸馏到 RL、隐状态推理、语义探针聚焦、1280 token 预算、位置保持 token 排除。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2610.19100.html">GroundGUI: GUI Grounding by High-Quality Data and Distillation-to-Reinforcement Learning</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.19100" target="_blank" rel="noopener">arXiv:2610.19100</a></div>
+<p class="note">GroundGUI 用高质量数据 + 「蒸馏到强化学习」两阶段训练 GUI grounding：先模仿、再用 RL 修正，兼顾数据效率与精度。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.32102.html">RISE: Reasoning with Implicit State Embeddings for GUI Agents</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.32102" target="_blank" rel="noopener">arXiv:2611.32102</a></div>
+<p class="note">RISE 用隐状态嵌入做 GUI agent 的推理，避免显式思维链的延迟；在保持决策质量的同时加快动作选择。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.31909.html">Your VLM Knows What to Inspect: Semantic Probe-Guided Adaptive Focusing for GUI Grounding</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.31909" target="_blank" rel="noopener">arXiv:2611.31909</a></div>
+<p class="note">让 VLM 用语义探针决定「该放大看哪里」：自适应聚焦比固定多视图更省 token，也更准。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.00985.html">Manina-4B-HD-1.0: Single-Pass Mobile GUI Grounding at a 1,280-Token Visual Budget</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.00985" target="_blank" rel="noopener">arXiv:2612.00985</a></div>
+<p class="note">Manina-4B-HD 在 1280 token 视觉预算下做单次移动端 GUI grounding；证明「小预算 + 好配方」可以在端侧可用。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.01720.html">PéPITE: Position-Preserving Image Token Exclusion for Efficient GUI Grounding</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01720" target="_blank" rel="noopener">arXiv:2612.01720</a></div>
+<p class="note">PéPITE 用「位置保持的图像 token 排除」降低 GUI grounding 的 prefill 与 KV-cache 成本；图像 token 是服务成本大头。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>效率、缩放与证据评测</h2><p>人类效率标尺、测试时缩放极限、细粒度诊断、证据 grounding、云运维评测、快速动作选择。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2611.41659.html">Time to Ground: Can GUI Grounding Match Human Efficiency?</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.41659" target="_blank" rel="noopener">arXiv:2611.41659</a></div>
+<p class="note">Time to Ground 用「人类完成同等 grounding 的时间」做效率标尺，指出高分模型可能慢到没有实用价值；把效率纳入评测。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.25297.html">ScaleDiag: Diagnosing the Limits of Test-Time Scaling in GUI Grounding</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.25297" target="_blank" rel="noopener">arXiv:2611.25297</a></div>
+<p class="note">ScaleDiag 系统检验 GUI grounding 的测试时缩放（视觉/指令/采样）极限，指出「堆算力」在密集界面上收益递减。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.31274.html">PointerBench: A Diagnostic Benchmark for Fine-Grained GUI Grounding</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.31274" target="_blank" rel="noopener">arXiv:2610.31274</a></div>
+<p class="note">PointerBench 做细粒度 GUI grounding 诊断，区分「大致对」与「精确对」，避免端到端成功率掩盖定位误差。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.20488.html">EVIDENT: Evaluating Evidence Grounding in GUI Agents</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.20488" target="_blank" rel="noopener">arXiv:2611.20488</a></div>
+<p class="note">EVIDENT 检验 GUI agent 的答案是否有导航过程中观察到的证据支撑；表面成功可能掩盖「瞎猜对了」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.38462.html">GUIOpsBench: Evaluating Multimodal Agents on GUI-Centric Cloud Operations</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.38462" target="_blank" rel="noopener">arXiv:2611.38462</a></div>
+<p class="note">GUIOpsBench 评测 GUI 中心的云运维任务：读仪表盘、跨控制台页面、按流程操作，填补通用 GUI 基准的空白。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.35786.html">GUI-JEV: Grounded Action Selection for Fast GUI Automation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.35786" target="_blank" rel="noopener">arXiv:2611.35786</a></div>
+<p class="note">GUI-JEV 做 grounded 动作选择：面向「无输入框」的日常流程（整理文件、调设置），强调进度跟踪与约束感知。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>ScreenSpot / ScreenSpot-Pro</td><td>GUI grounding 的标准评测，Pro 版针对高分辨率专业软件。</td></tr><tr><td>PointerBench / ScaleDiag</td><td>细粒度诊断与测试时缩放极限。</td></tr><tr><td>EVIDENT / GUIOpsBench</td><td>证据 grounding 与云运维任务评测。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2410.23218.html">OS-ATLAS: A Foundation Action Model for Generalist GUI Agents</a>、<a href="../paper/2504.07981.html">ScreenSpot-Pro: GUI Grounding for Professional High-Resolution Computer Use</a>、<a href="../paper/2510.03853.html">UGround: Towards Unified Visual Grounding with Unrolled Transformers</a></li><li><strong>进阶</strong>：<a href="../paper/2509.21552.html">Learning GUI Grounding with Spatial Reasoning from Visual Feedback</a>、<a href="../paper/2610.19100.html">GroundGUI: GUI Grounding by High-Quality Data and Distillation-to-Reinforcement Learning</a>、<a href="../paper/2611.32102.html">RISE: Reasoning with Implicit State Embeddings for GUI Agents</a></li><li><strong>前沿</strong>：<a href="../paper/2611.41659.html">Time to Ground: Can GUI Grounding Match Human Efficiency?</a>、<a href="../paper/2611.25297.html">ScaleDiag: Diagnosing the Limits of Test-Time Scaling in GUI Grounding</a>、<a href="../paper/2611.20488.html">EVIDENT: Evaluating Evidence Grounding in GUI Agents</a></li></ul><h2>趋势判断</h2><p>「准确率」与「可用性」脱节：Time to Ground 指出高分模型可能太慢，但多数论文仍只报准确率。</p>
+<p>高分辨率与小 token 预算的矛盾未解：密集界面需要高分辨率，但 token 成本随分辨率平方增长。</p>
+<p>证据 grounding 的自动评估很难：EVIDENT 依赖人工标注，规模化困难。</p>
+<p>跨平台迁移仍弱：桌面、移动、Web 的界面语言差异大，统一模型在各平台都「够用但不出色」。</p></div><div class="pager"><a href="B6.html">← B6 3D 生成、重建与空间推理</a><a href="B8.html">B8 世界模型、VLA 与具身智能 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

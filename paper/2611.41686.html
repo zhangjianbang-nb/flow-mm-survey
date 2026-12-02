@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No Trigger, No Clock: Calibrating Event-RGB Cameras for Dynamic 3D Geometry · 调研条目</title><meta name="description" content="No Trigger, No Clock: Calibrating Event-RGB Cameras for Dynamic 3D Geometry">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / 2611.41686</div>
+<div class="prose"><h1>No Trigger, No Clock: Calibrating Event-RGB Cameras for Dynamic 3D Geometry</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.41686</b></div></div>
+<p style="color:var(--muted);font-size:14px">Wanqi Yuan, Brendan Desjardins, Nianyi Li</p>
+<div class="note"><b>中文札记：</b>该条目暂无中文札记，见下方摘要。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">An event camera at a second viewpoint can constrain the depth of moving objects, but exploiting independently recorded event and RGB streams is difficult: the temporal offset is unknown, the pair is uncalibrated, and events have no direct counterpart in RGB images. We present EvSync4D, a framework that calibrates such a pair from an ordinary moving checkerboard, without a shared trigger or clock, and uses calibrated events to refine the metric geometry of moving objects. We first recover the recording offset by correlating cross-modal motion and refine it to sub-frame precision jointly with the epipolar geometry. Board poses from the RGB view then predict the moving grid, and aligning raw events with its projected lines jointly estimates the event-camera intrinsics and distortion, the metric extrinsics, and a residual offset, with no corner detection in the event view, intensity reconstruction, or task-specific training. On the calibrated static rig, sparse event correspondences correct the scale and local errors of a monocular depth prior, while pretrained RGB tracks, event-view consistency, and local shape preservation regularize moving-object geometry over time. Experiments on synthetic and real data demonstrate higher calibration accuracy and improved depth estimation accuracy for moving objects.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.41686" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.41686" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/B6.html">B6</a></p>
+<h2>同域论文</h2><ul><li><a href="2503.11651.html">VGGT: Visual Geometry Grounded Transformer</a>（2025）</li><li><a href="2505.10565.html">Depth Anything with Any Prior</a>（2025）</li><li><a href="2611.35307.html">MeRM: Large Mesh Reconstruction Model via Neural Geometry Tokens</a>（2026）</li><li><a href="2612.01792.html">TransLayers: Video Layered Depth Recovery in Transparent Scenes</a>（2026）</li><li><a href="2612.02447.html">SpatialPaw: Delegating Spatial Reasoning for Fast, Lightweight Training-Free Agents</a>（2026）</li><li><a href="2612.01507.html">SPIRE: Spatially-grounded Progressive Injection with Reciprocal Exchange for Medical Reasoning Segmentation</a>（2026）</li><li><a href="2612.00948.html">Humans in Space: Benchmarking Dynamic Human-Grounded Spatial Reasoning</a>（2026）</li><li><a href="2612.00896.html">Recognition Gains, Compositional Gaps: Rethinking Spatial Reasoning in Vision-Language Models</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

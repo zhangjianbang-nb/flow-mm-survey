@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>检索 · Flow/Diffusion 调研</title><meta name="description" content="跨两卷检索 flow matching、diffusion、多模态视觉论文。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="vol1.html" class="">卷一</a>
+<a href="vol2.html" class="">卷二</a>
+<a href="cross.html" class="">横切</a>
+<a href="search.html" class="on">检索</a>
+<a href="about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<header class="hero" style="padding:52px 0 20px"><div class="wrap"><h1 style="font-size:34px">检索</h1>
+<p class="lead" style="font-size:16px">跨两卷 21 个域检索标题、中文札记、摘要与领域编号。支持英文关键词与多词组合。</p></div></header>
+<main class="wrap"><div class="searchpage"><input id="q" class="big" placeholder="如：flow matching / GUI grounding / 蒸馏 / OCR / world model"></div>
+<p id="stat" style="color:#5b6773;font-size:13px;margin:10px 0 0"></p><div id="results" class="results"></div></main>
+<script src="assets/search.js"></script>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

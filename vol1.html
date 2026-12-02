@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卷一 · Flow / Diffusion 全领域</title><meta name="description" content="生成模型的主线，是把「从噪声到数据」的搬运过程写成一条可学习的动力学。八个领域回答三个问题：为什么成立、怎么构造与加速、被用来生成什么。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="vol1.html" class="on">卷一</a>
+<a href="vol2.html" class="">卷二</a>
+<a href="cross.html" class="">横切</a>
+<a href="search.html" class="">检索</a>
+<a href="about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<header class="hero"><div class="wrap">
+<div class="kicker" style="font-family:var(--mono);color:var(--dim);letter-spacing:2px">FLOW / DIFFUSION 全领域</div>
+<h1>卷一 · Flow / Diffusion 全领域</h1><p class="lead">生成模型的主线，是把「从噪声到数据」的搬运过程写成一条可学习的动力学。八个领域回答三个问题：为什么成立、怎么构造与加速、被用来生成什么。</p>
+</div></header>
+<main class="wrap">
+<div class="prose"><p><strong>一条主线，八个切面。</strong> 2020 年的 DDPM 把去噪写成离散马尔可夫链，2021 年的 score SDE 把它连续化，2022 年的 flow matching 与 rectified flow 把「噪声→数据」改写成常微分方程的速度场，2023 年的 stochastic interpolants 把 diffusion、flow、Schrödinger bridge 收进同一个插值框架。数学上的统一，直接带来了工程上的统一：训练目标从「预测噪声」扩展到「预测速度/score/平均速度」，采样器从几百步压到 1–4 步，应用从图像扩散到视频、音频、文本、分子与 PDE。</p>
+<p><strong>卷一的组织逻辑是「从原理到应用」的漏斗。</strong> A1 数学与理论基础回答「为什么这些生成过程在数学上成立」：score matching、概率流 ODE、最优传输与 Wasserstein 梯度流、采样收敛率。A2 动力学与生成算法回答「具体怎么构造、求解、加速」：DDPM/DDIM、EDM、flow matching、rectified flow、Schrödinger bridge、consistency、shortcut、MeanFlow。A3–A7 回答「动力学被用来生成什么」：图像、视频、音频、文本、3D/分子/材料。A8 回答「这些方法如何解决科学问题」：天气、PDE、粒子物理、分子动力学、天文、量子。</p>
+<p><strong>为什么把蒸馏单独放进 A 卷而不是只当加速技巧？</strong> 因为 2024–2026 年最重要的一条技术线，是「少步生成」从工程优化变成了建模问题：一致性模型把 ODE 轨迹上的任意点映射到起点，DMD 用分布匹配替代逐轨迹回归，Shortcut/MeanFlow 直接学习平均速度场，sDMD 用 Sinkhorn 修正分布匹配的几何偏差。蒸馏不再是「训完再压」，而是与预训练目标共同设计。A 卷把蒸馏放在 T3 横切里展开，A2 只保留与动力学强耦合的部分（MeanFlow、Shortcut）。</p>
+<p><strong>时间轴上的三次范式迁移。</strong> 第一次（2020–2022）是 diffusion 取代 GAN：DDPM、ADM、LDM 把图像生成做到可用；第二次（2023–2024）是 flow matching 取代纯 diffusion 成为新模型默认配方：SD3、Flux、HunyuanVideo、Wan 都用 rectified flow 或 flow matching；第三次（2024–2026）是「统一多模态 + 少步生成 + 强化学习」三线并进：视频模型开始吃音频与文本指令，蒸馏把采样压到实时，RL 把生成质量从「像」推向「对」。</p>
+<p><strong>读卷一之前需要的前置知识。</strong> 概率论（高斯分布、KL 散度、Fokker–Planck 方程）、随机微分方程（Itô 积分、逆向 SDE）、常微分方程数值解（Euler、Runge–Kutta）、最优传输（Wasserstein 距离、Benamou–Brenier 公式）。没有这些背景也能读应用域，但 A1/A2 的公式会难。每域开头的「核心公式」给出该域最关键的数学对象，正文札记尽量用一句话说清「这篇解决什么问题、方法的核心是什么」。</p>
+<p><strong>冷热判断（2026 年底视角）。</strong> A1 的 score matching 与概率流 ODE 已成熟，新的增长点在「采样收敛率」与「高维泛化理论」；A2 的 flow matching 已成默认配方，Schrödinger bridge 与 MeanFlow 是上升期；A3 图像生成进入「统一生成+编辑」的整合期，纯 T2I 论文的边际价值下降；A4 视频生成是最大热点，长视频、实时、音视频联合是三个缺口；A5 音频生成与音视频联合仍在早期；A6 离散扩散 LLM 是 2025–2026 最活跃的「非自回归」路线，但离主流部署还有距离；A7 分子/材料生成从「能生成」走向「能实验验证」；A8 天气与 PDE 是 diffusion 最成功的科学落地。</p></div>
+<div class="sec "><div class="kicker">DOMAINS</div><h2>8 个领域</h2></div>
+<div class="domlist"><a href="dom/A1.html"><b>A1</b><span>数学与理论基础</span></a><a href="dom/A2.html"><b>A2</b><span>流/扩散方法与蒸馏</span></a><a href="dom/A3.html"><b>A3</b><span>图像生成与扩散 Transformer</span></a><a href="dom/A4.html"><b>A4</b><span>视频生成与世界模型</span></a><a href="dom/A5.html"><b>A5</b><span>语音、音频与音视频联合生成</span></a><a href="dom/A6.html"><b>A6</b><span>文本流匹配与扩散语言模型</span></a><a href="dom/A7.html"><b>A7</b><span>分子、蛋白与材料生成</span></a><a href="dom/A8.html"><b>A8</b><span>天气、气候与物理仿真</span></a></div>
+<div class="prose"><h2>领域总表</h2><table><thead><tr><th>编号</th><th>领域</th><th>论文</th><th>年份</th><th>2025+</th><th>冷热</th></tr></thead><tbody><tr><td><a href="dom/A1.html"><b>A1</b></a></td><td>数学与理论基础</td><td>38</td><td>2019–2026</td><td>35</td><td>2026 年的理论热点：Wasserstein 梯度流「一步生成」、非线性 Schrödinger 桥、以及把流模型放进黎曼/离散/量子几何里的统一表述。</td></tr><tr><td><a href="dom/A2.html"><b>A2</b></a></td><td>流/扩散方法与蒸馏</td><td>72</td><td>2020–2026</td><td>61</td><td>2026 年的方法主线是「分布匹配 + 轨迹正则」的融合：DMD 一脉在诊断自身更新，flow map 一脉在追求任意步数都自洽的教师。</td></tr><tr><td><a href="dom/A3.html"><b>A3</b></a></td><td>图像生成与扩散 Transformer</td><td>32</td><td>2021–2026</td><td>25</td><td>2026 年的图像生成主线是「去冗余」：单 Transformer 吃掉编码器与生成器、线性注意力替换二次复杂度、RL 后训练被重新理解为激活引导。</td></tr><tr><td><a href="dom/A4.html"><b>A4</b></a></td><td>视频生成与世界模型</td><td>48</td><td>2019–2026</td><td>37</td><td>2026 年的主战场是流式自回归：因果教师、语义强制、单块反向传播、免训练分辨率外推，目标都是「低延迟、长时长、可交互」。</td></tr><tr><td><a href="dom/A5.html"><b>A5</b></a></td><td>语音、音频与音视频联合生成</td><td>42</td><td>2021–2026</td><td>35</td><td>2026 年的音视频联合生成进入「数据规模化 + 语义蓝图 + 蒸馏稳定化」阶段：GenAV-1.5M 补数据、Baton 补语义、OmniOPD 补训练稳定性。</td></tr><tr><td><a href="dom/A6.html"><b>A6</b></a></td><td>文本流匹配与扩散语言模型</td><td>32</td><td>2022–2026</td><td>28</td><td>2026 年的争议焦点：并行采样会不会改变分布（sampler drift）、推理调度该不该按任务自适应、以及离散流匹配能否在规模上追平自回归。</td></tr><tr><td><a href="dom/A7.html"><b>A7</b></a></td><td>分子、蛋白与材料生成</td><td>48</td><td>2022–2026</td><td>37</td><td>2026 年的材料发现主线是「更长的训练 + 更稳的采样」：身份锁定、数据结构感知、全周期表流模型都在解决「新颖性 vs 稳定性」的权衡。</td></tr><tr><td><a href="dom/A8.html"><b>A8</b></a></td><td>天气、气候与物理仿真</td><td>68</td><td>2019–2026</td><td>62</td><td>2026 年的天气生成主线是「评分规则驱动」：CRPS 直接进训练目标、蒸馏把集合采样压成一步、物理约束开始被写进流匹配。</td></tr></tbody></table></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

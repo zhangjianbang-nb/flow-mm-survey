@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A3 图像生成与扩散 Transformer · Flow/Diffusion 调研</title><meta name="description" content="从潜空间扩散到 DiT 规模化，再到 2026 年的单 Transformer 与线性注意力">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="on">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷一</h4><a href="A1.html" class=""><span class="num">A1</span>数学与理论基础</a><a href="A2.html" class=""><span class="num">A2</span>流/扩散方法与蒸馏</a><a href="A3.html" class="on"><span class="num">A3</span>图像生成与扩散 Transformer</a><a href="A4.html" class=""><span class="num">A4</span>视频生成与世界模型</a><a href="A5.html" class=""><span class="num">A5</span>语音、音频与音视频联合生成</a><a href="A6.html" class=""><span class="num">A6</span>文本流匹配与扩散语言模型</a><a href="A7.html" class=""><span class="num">A7</span>分子、蛋白与材料生成</a><a href="A8.html" class=""><span class="num">A8</span>天气、气候与物理仿真</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol1.html">卷一</a> / A3</div>
+<div class="prose"><h1>图像生成与扩散 Transformer</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Image Generation and Diffusion Transformers</div>
+<p style="color:var(--muted);font-size:17px">从潜空间扩散到 DiT 规模化，再到 2026 年的单 Transformer 与线性注意力</p>
+<div class="dstats"><div class="dstat">论文 <b>32</b></div><div class="dstat">年份 <b>2021–2026</b></div><div class="dstat">2025+ <b>25</b></div><div class="dstat">冷热 <b>2026 年的图像生成主线是「去冗余」：单 Transformer 吃掉编码器与生成器、线性注意力替换二次复杂度、RL 后训练被重新理解为激活引导。</b></div></div><p>图像生成是扩散模型最先证明自己的战场。2021 年 Diffusion Models Beat GANs 用分类器引导在 ImageNet 上超过 GAN；同年 Latent Diffusion 把扩散搬到 VAE 潜空间，让高分辨率生成第一次变得便宜；DALL·E 2 用 CLIP 潜变量做文本条件，把「文生图」推向大众视野。</p>
+<p>2022 年底 DiT 把 U-Net 换成 Transformer，并发现「模型越大、patch 越小，FID 越好」的清晰缩放规律。此后 SDXL、PixArt-α、SD3 沿这条线迭代：SDXL 用双文本编码器与更大 UNet，PixArt-α 用廉价训练配方，SD3 用 rectified flow 与 MM-DiT 把文本-图像双流分开建模。</p>
+<p>2025 年的旗舰模型把配方推到极致：Qwen-Image 用大规模数据与多任务训练把中文渲染与编辑能力做进基座；HunyuanImage 3.0 走原生多模态路线，用自回归框架统一理解与生成。这一阶段的竞争点从「FID 低不低」转向「文字渲染准不准、指令跟随稳不稳」。</p>
+<p>2026 年的研究焦点是效率与训练动力学。Single-Transformer Latent Diffusion 把编码器、生成器、解码器合并成一个网络；EnLA 用富化线性注意力替代 softmax 注意力以支持长 token 序列；DyLoMo-DiT 用动态循环 MoE 扩参数不扩算力；Asuka-FM 研究消费级单卡上的 DiT 预训练配方。</p>
+<p>一个有意思的转向：RL Post-Training in Diffusion Transformers Is Activation Steering 发现 RL 后训练带来的提升更像是「激活层面的引导」而非「学到新能力」，这挑战了「RL 让模型变聪明」的直觉。另一条线是 Back to Raw Motion：放弃学习式 codec，在原始数据空间做扩散，以保证条件精确可保。</p>
+<p>读这一域要区分三条叙事：架构（UNet → DiT → 单 Transformer）、训练（像素 → 潜空间 → rectified flow）、条件（分类器引导 → CFG → 多模态指令）。三条线交织，但每一篇论文通常只推进其中一条。</p><div class="formula">$$\tilde{\varepsilon}_\theta(x_t,t,c)=(1+w)\,\varepsilon_\theta(x_t,t,c)-w\,\varepsilon_\theta(x_t,t,\varnothing)$$<div class="cap">分类器无关引导（CFG）：把有条件与无条件预测外推，用 w 控制「贴合提示词」与「多样性/真实感」的权衡。它是文生图默认的采样技巧，也是蒸馏时最常被讨论的超参。</div></div><h2>从 GAN 到潜空间扩散</h2><p>扩散首次超过 GAN、潜空间降本、CLIP 潜变量做文本条件。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2105.05233.html">Diffusion Models Beat GANs on Image Synthesis</a></div>
+<div class="meta"><span class="yr">2021</span> <a href="https://arxiv.org/abs/2105.05233" target="_blank" rel="noopener">arXiv:2105.05233</a></div>
+<p class="note">用分类器引导（classifier guidance）把扩散采样往目标类别推，在 ImageNet 上首次全面超过 GAN 的 FID；同时系统分析架构与引导强度的取舍。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2112.10752.html">High-Resolution Image Synthesis with Latent Diffusion Models</a></div>
+<div class="meta"><span class="yr">2021</span> <a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener">arXiv:2112.10752</a></div>
+<p class="note">Latent Diffusion 把扩散过程搬到 VAE 潜空间，用交叉注意力注入文本/布局条件，训练与推理成本大幅下降。Stable Diffusion 的直接前身。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2204.06125.html">Hierarchical Text-Conditional Image Generation with CLIP Latents</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2204.06125" target="_blank" rel="noopener">arXiv:2204.06125</a></div>
+<p class="note">DALL·E 2 用 CLIP 图像编码器把图文对齐信息压成潜变量，再在其上训练扩散先验与解码器；展示了「两阶段生成」的威力与局限。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div></div><h2>DiT 架构与规模化</h2><p>Transformer 取代 U-Net，缩放规律、双流 MM-DiT 与训练配方迭代。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2212.09748.html">Scalable Diffusion Models with Transformers</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2212.09748" target="_blank" rel="noopener">arXiv:2212.09748</a></div>
+<p class="note">DiT 用 Transformer 替换 U-Net，以 adaLN-Zero 注入时间步与类别条件；发现模型越大、patch 越小 FID 越好，给出清晰的缩放规律。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2307.01952.html">SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2307.01952" target="_blank" rel="noopener">arXiv:2307.01952</a></div>
+<p class="note">SDXL 用双文本编码器、更大 UNet 与多尺度训练，把开源文生图质量推到新高度；同时暴露了「基座强、微调生态强」的工程路线。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2310.00426.html">PixArt-$\alpha$: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2310.00426" target="_blank" rel="noopener">arXiv:2310.00426</a></div>
+<p class="note">PixArt-α 用极低的训练成本（约 0.25% 于 SD 系）达到可比质量，核心是数据筛选、文本编码器替换与训练日程设计。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2403.03206.html">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2403.03206" target="_blank" rel="noopener">arXiv:2403.03206</a></div>
+<p class="note">SD3 用 rectified flow 训练 MM-DiT：文本与图像两条流各自过注意力再拼接，显著改善文字渲染与提示词跟随；是开源 DiT 的里程碑。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2410.08184.html">Scaling Laws For Diffusion Transformers</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2410.08184" target="_blank" rel="noopener">arXiv:2410.08184</a></div>
+<p class="note">系统拟合 DiT 的缩放规律，给出「给定算力下最优模型大小与数据量」的预测公式，并验证其在图像与视频生成上的适用性。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div></div><h2>2025 旗舰模型</h2><p>中文渲染、原生多模态、统一理解与生成——竞争点从 FID 转向可用性。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2508.02324.html">Qwen-Image Technical Report</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 1329</span> <a href="https://arxiv.org/abs/2508.02324" target="_blank" rel="noopener">arXiv:2508.02324</a></div>
+<p class="note">Qwen-Image 技术报告：大规模数据、多任务训练与强中文渲染能力，把图像生成与编辑统一进一个基座；在中文场景的可用性上明显领先开源同期。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2509.23951.html">HunyuanImage 3.0 Technical Report</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 173</span> <a href="https://arxiv.org/abs/2509.23951" target="_blank" rel="noopener">arXiv:2509.23951</a></div>
+<p class="note">HunyuanImage 3.0 走原生多模态自回归路线，把理解与生成放在同一框架内；图像生成模块公开，是「统一模型」路线的重要样本。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>2026 效率与训练动力学</h2><p>单 Transformer、线性注意力、动态 MoE、消费级单卡配方、RL 即激活引导。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2611.29064.html">Single-Transformer Latent Diffusion</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.29064" target="_blank" rel="noopener">arXiv:2611.29064</a></div>
+<p class="note">Single-Transformer Latent Diffusion 把编码器、生成器、解码器合并成一个网络，用单阶段训练完成「像素→潜空间→像素」的闭环，减少三网分离带来的信息损失。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.40678.html">EnLA: Enriching Linear Attention for Diffusion Transformers</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.40678" target="_blank" rel="noopener">arXiv:2611.40678</a></div>
+<p class="note">EnLA 指出线性注意力把所有 key-value 外积压成一个共享状态会损失细节，提出富化线性注意力，在长 token 序列上保持质量的同时去掉二次复杂度。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.30844.html">DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.30844" target="_blank" rel="noopener">arXiv:2611.30844</a></div>
+<p class="note">DyLoMo-DiT 用动态循环的 MoE 结构扩参数容量而不显著扩每 token 算力，缓解 DiT 规模化中的参数存储与推理成本问题。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.26437.html">Asuka-FM: A System-Architectural Co-Design Framework for Efficient Text-to-Image Pretraining on Consumer Hardware</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.26437" target="_blank" rel="noopener">arXiv:2611.26437</a></div>
+<p class="note">Asuka-FM 研究在单张 24GB 消费级显卡上从零预训练 DiT 的系统-架构协同设计，给出显存、吞吐与质量的三方权衡配方。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.26627.html">RL Post-Training in Diffusion Transformers Is Activation Steering</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.26627" target="_blank" rel="noopener">arXiv:2611.26627</a></div>
+<p class="note">发现 DiT 的 RL 后训练提升主要是「激活引导」：能力本已存在，RL 只是把激活推向正确方向；对「RL 教会模型新能力」的叙事提出反证。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.32793.html">Back to Raw Motion: Latent-Free Diffusion Transformers for Text-to-Motion and Exact Conditional Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.32793" target="_blank" rel="noopener">arXiv:2611.32793</a></div>
+<p class="note">放弃学习式 latent codec，在原始运动/像素空间做扩散，以保证给定条件被精确保留；对「codec 损失细节」的问题给出另一条解法。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>ImageNet 256×256 FID</td><td>类条件生成的经典基准，DiT、SiT、EDM 均以此对比。</td></tr><tr><td>GenEval / DPG-Bench</td><td>文生图的组合能力与提示词跟随评测，2025 年后成为旗舰模型的主战场。</td></tr><tr><td>OneIG / Chinese text rendering</td><td>中文文字渲染与指令跟随的专项评测，Qwen-Image 等模型的重点宣传口径。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2105.05233.html">Diffusion Models Beat GANs on Image Synthesis</a>、<a href="../paper/2112.10752.html">High-Resolution Image Synthesis with Latent Diffusion Models</a>、<a href="../paper/2212.09748.html">Scalable Diffusion Models with Transformers</a></li><li><strong>进阶</strong>：<a href="../paper/2403.03206.html">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis</a>、<a href="../paper/2410.08184.html">Scaling Laws For Diffusion Transformers</a>、<a href="../paper/2508.02324.html">Qwen-Image Technical Report</a></li><li><strong>前沿</strong>：<a href="../paper/2611.29064.html">Single-Transformer Latent Diffusion</a>、<a href="../paper/2611.40678.html">EnLA: Enriching Linear Attention for Diffusion Transformers</a>、<a href="../paper/2611.26627.html">RL Post-Training in Diffusion Transformers Is Activation Steering</a></li></ul><h2>趋势判断</h2><p>「单 Transformer」是否会成为主流仍不确定：合并编码器-生成器-解码器能减少信息损失，但训练稳定性与可解释性都更难。</p>
+<p>文字渲染与指令跟随的评测仍偏工程：GenEval 等基准与真实用户满意度之间的相关性缺乏系统研究。</p>
+<p>RL 后训练的机理争议（激活引导 vs 学新能力）会直接影响数据与算力分配策略，目前只有单篇证据。</p>
+<p>中文/多语言场景的数据与评测仍不透明，旗舰模型的「中文能力强」多为厂商自评。</p></div><div class="pager"><a href="A2.html">← A2 流/扩散方法与蒸馏</a><a href="A4.html">A4 视频生成与世界模型 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

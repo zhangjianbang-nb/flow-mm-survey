@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B8 世界模型、VLA 与具身智能 · Flow/Diffusion 调研</title><meta name="description" content="让模型「想象未来」再行动：从 Dreamer 到 world-action model">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="on">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷二</h4><a href="B1.html" class=""><span class="num">B1</span>多模态基础模型与统一理解生成</a><a href="B2.html" class=""><span class="num">B2</span>OCR 与文档解析</a><a href="B3.html" class=""><span class="num">B3</span>图像编辑与可控生成</a><a href="B4.html" class=""><span class="num">B4</span>视频理解与流式记忆</a><a href="B5.html" class=""><span class="num">B5</span>全模态交互与音视频联合生成</a><a href="B6.html" class=""><span class="num">B6</span>3D 生成、重建与空间推理</a><a href="B7.html" class=""><span class="num">B7</span>视觉定位、GUI 与具身 grounding</a><a href="B8.html" class="on"><span class="num">B8</span>世界模型、VLA 与具身智能</a><a href="B9.html" class=""><span class="num">B9</span>检索、嵌入与多模态 RAG</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol2.html">卷二</a> / B8</div>
+<div class="prose"><h1>世界模型、VLA 与具身智能</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">World Models, Vision-Language-Action and Embodied AI</div>
+<p style="color:var(--muted);font-size:17px">让模型「想象未来」再行动：从 Dreamer 到 world-action model</p>
+<div class="dstats"><div class="dstat">论文 <b>57</b></div><div class="dstat">年份 <b>2019–2026</b></div><div class="dstat">2025+ <b>49</b></div><div class="dstat">冷热 <b>2026 年的具身主线是「world-action model」：视频预测与动作生成联合训练，Kairos3.2 强调可操控性、Gravis 强调具身原生预训练。</b></div></div><p>世界模型的核心思想是「先想象、再行动」：模型学习环境动力学，在潜空间里预测未来状态，再用预测指导决策。2019 年 Dream to Control 用潜空间想象训练行为；2023 年 DreamerV3 用固定超参跨域掌握多种任务；2024 年 Genie 从无标注视频学习可交互的生成式环境；V-JEPA 则用特征预测目标学习视频表征。</p>
+<p>视频世界模型在 2025 年走向规模化：Cosmos 用大规模视频预训练构建「物理 AI」基础模型；DrivingGen 用生成式视频世界模型做自动驾驶评测；2026 年的 CohereWorld 用 RL 后训练强化交互世界模型的空间与长时一致性；ContextWorld 测潜世界模型的「上下文动力学适应」——环境动力学变化时，模型能否用交互历史调整预测。</p>
+<p>VLA（视觉-语言-动作）是另一条线。Diffusion Policy 用扩散生成动作序列，解决多模态动作分布；OpenVLA 用开源 VLM + 动作 token 做通用操作；π0 用流匹配做 VLA，兼顾多模态动作与实时性；LIBERO 提供终身机器人学习的基准，LIBERO-MAX 则测「世界变化后策略能否适应」。</p>
+<p>2026 年的关键词是「world-action model（WAM）」：把视频预测与动作生成放在一个模型里联合训练。World Action Models Are Strong Semi-Supervised Imitation Learners 证明 WAM 可以用无动作视频做半监督学习；DyWAM 用「想象动力学」提升推理效率；Gravis 做具身原生预训练，避免通用视频预训练「重内容、轻交互」的偏差；Kairos3.2 强调「可操控性」而非单纯物理能力。</p>
+<p>综述方面，Large Language and Vision-Language Models as World Models 系统梳理 LLM/VLM 作为「内部模拟器」的证据与局限，是理解「语言模型能不能当世界模型」的入门材料。</p>
+<p>读这一域要区分三种「世界模型」：潜空间动力学模型（Dreamer）、生成式视频模型（Genie/Cosmos）、world-action 联合模型（WAM）。三者的训练信号与评测目标不同：前者看任务回报，中者看生成质量与可控性，后者看操作成功率与泛化。</p><div class="formula">$$a_{0:T}\sim p_\theta\big(a_{0:T}\mid o_t,\,\ell\big),\qquad \mathcal{L}=\mathbb{E}\big\|a-\epsilon_\theta(a_t,t,o_t,\ell)\big\|^2$$<div class="cap">动作扩散/流策略：以当前观测 o_t 与语言指令 ℓ 为条件，生成动作序列 a_{0:T}。VLA 的关键是把「语言理解」与「动作生成」放进同一个条件路径。</div></div><h2>世界模型的基础</h2><p>潜空间想象、固定超参跨域、无标注视频学环境、特征预测表征。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/1912.01603.html">Dream to Control: Learning Behaviors by Latent Imagination</a></div>
+<div class="meta"><span class="yr">2019</span> <a href="https://arxiv.org/abs/1912.01603" target="_blank" rel="noopener">arXiv:1912.01603</a></div>
+<p class="note">Dream to Control 用潜空间动力学模型「想象」未来轨迹，在想象中训练行为策略；是「世界模型 + 想象训练」的开篇。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2301.04104.html">Mastering Diverse Domains through World Models</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2301.04104" target="_blank" rel="noopener">arXiv:2301.04104</a></div>
+<p class="note">DreamerV3 用固定超参跨域掌握 Minecraft 等任务，证明世界模型可以「一套配方打天下」；是潜空间世界模型的里程碑。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2402.15391.html">Genie: Generative Interactive Environments</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2402.15391" target="_blank" rel="noopener">arXiv:2402.15391</a></div>
+<p class="note">Genie 从无标注视频学习可交互的生成式环境：用视频 tokenizer + 动力学模型 + 动作条件，让用户「玩」生成的场景。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2404.08471.html">Revisiting Feature Prediction for Learning Visual Representations from Video</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2404.08471" target="_blank" rel="noopener">arXiv:2404.08471</a></div>
+<p class="note">V-JEPA 用特征预测目标（而非像素重建）学习视频表征，证明「预测未来特征」足以学到有用的视觉表示。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>视频世界模型与评测</h2><p>物理 AI 基础模型、自动驾驶生成评测、RL 后训练一致性、上下文动力学适应。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2501.03575.html">Cosmos World Foundation Model Platform for Physical AI</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 1132</span> <a href="https://arxiv.org/abs/2501.03575" target="_blank" rel="noopener">arXiv:2501.03575</a></div>
+<p class="note">Cosmos 用大规模视频预训练构建「物理 AI」基础模型家族，覆盖世界生成与动作条件预测；是视频世界模型规模化的代表。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2601.01528.html">DrivingGen: A Comprehensive Benchmark for Generative Video World Models in Autonomous Driving</a></div>
+<div class="meta"><span class="yr">2026</span> <span>International Conference on Learning Representations</span> <span>引用 29</span> <a href="https://arxiv.org/abs/2601.01528" target="_blank" rel="noopener">arXiv:2601.01528</a></div>
+<p class="note">DrivingGen 是生成式视频世界模型的自动驾驶评测基准：测生成视频的物理合理性、可控性与驾驶相关性。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.02452.html">CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.02452" target="_blank" rel="noopener">arXiv:2612.02452</a></div>
+<p class="note">CohereWorld 用 RL 后训练强化交互世界模型的空间与长时一致性：视角变化与长时间探索后仍保持场景身份与几何。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.01530.html">ContextWorld: Benchmarking In-Context Dynamics Adaptation in Latent World Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01530" target="_blank" rel="noopener">arXiv:2612.01530</a></div>
+<p class="note">ContextWorld 测潜世界模型的「上下文动力学适应」：环境动力学变化时，模型能否用交互历史调整预测，而非固守训练分布。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>VLA 与动作生成</h2><p>扩散策略、开源 VLA、流匹配 VLA、终身学习基准、世界变化适应。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2303.04137.html">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">arXiv:2303.04137</a></div>
+<p class="note">Diffusion Policy 用扩散模型生成机器人动作序列，解决多模态动作分布与高维动作空间；是「动作生成」的范式转移。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2406.09246.html">OpenVLA: An Open-Source Vision-Language-Action Model</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2406.09246" target="_blank" rel="noopener">arXiv:2406.09246</a></div>
+<p class="note">OpenVLA 用开源 VLM + 动作 token 做通用机器人操作，公开数据与训练配方；是开源 VLA 的基线。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2410.24164.html">$\pi_0$: A Vision-Language-Action Flow Model for General Robot Control</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener">arXiv:2410.24164</a></div>
+<p class="note">π0 用流匹配做 VLA：以视觉与语言为条件生成连续动作，兼顾多模态动作分布与实时推理；是「流匹配进机器人」的代表。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2306.03310.html">LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2306.03310" target="_blank" rel="noopener">arXiv:2306.03310</a></div>
+<p class="note">LIBERO 提供终身机器人学习的基准：多任务序列、知识迁移与遗忘评估；是 VLA 泛化研究的标准测试床。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2609.36518.html">LIBERO-MAX: Do Robot Policies Adapt When the World Changes?</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.36518" target="_blank" rel="noopener">arXiv:2609.36518</a></div>
+<p class="note">LIBERO-MAX 测「世界变化后策略能否适应」：目标移动、视角变化、障碍出现时，策略是否仍能完成任务。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>2026 world-action models</h2><p>LLM/VLM 作为世界模型综述、可操控性缩放、半监督模仿、想象动力学、具身原生预训练。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2612.00190.html">Large Language and Vision-Language Models as World Models: A Survey</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.00190" target="_blank" rel="noopener">arXiv:2612.00190</a></div>
+<p class="note">综述 LLM/VLM 作为世界模型的证据与局限：内部模拟器的定义、评测方法与「语言模型是否真的理解物理」的争论。</p>
+<div class="tags"><span class="tag survey">综述</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.00978.html">Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.00978" target="_blank" rel="noopener">arXiv:2612.00978</a></div>
+<p class="note">Kairos3.2 以「可操控性」为中心缩放 world-action 预训练：物理能力不等于可被可靠指挥，强调指令跟随与状态可控。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.02020.html">World Action Models Are Strong Semi-Supervised Imitation Learners</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.02020" target="_blank" rel="noopener">arXiv:2612.02020</a></div>
+<p class="note">证明 world-action model 是强半监督模仿学习器：用无动作视频学习动力学、用少量带动作演示学习控制，降低遥操作数据成本。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2612.01719.html">DyWAM: World Action Models with Imagination Dynamics for Efficient Robotic Manipulation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01719" target="_blank" rel="noopener">arXiv:2612.01719</a></div>
+<p class="note">DyWAM 用「想象动力学」提升 world-action model 的推理效率：只在关键节点展开想象，减少每步视频预测的开销。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.40617.html">Gravis: Embodied-Native Pretraining for Generalizable World Action Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.40617" target="_blank" rel="noopener">arXiv:2611.40617</a></div>
+<p class="note">Gravis 做具身原生预训练：通用视频预训练「重内容、轻交互」，Gravis 把交互与动作作为预训练目标，提升 world-action 模型的泛化。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>LIBERO / LIBERO-MAX</td><td>终身机器人学习与分布变化适应评测。</td></tr><tr><td>CALVIN / SimplerEnv</td><td>语言条件操作与仿真到现实评测。</td></tr><tr><td>DrivingGen / 世界模型一致性</td><td>生成式视频世界模型的物理与可控性评测。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/1912.01603.html">Dream to Control: Learning Behaviors by Latent Imagination</a>、<a href="../paper/2301.04104.html">Mastering Diverse Domains through World Models</a>、<a href="../paper/2303.04137.html">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</a></li><li><strong>进阶</strong>：<a href="../paper/2402.15391.html">Genie: Generative Interactive Environments</a>、<a href="../paper/2501.03575.html">Cosmos World Foundation Model Platform for Physical AI</a>、<a href="../paper/2410.24164.html">$\pi_0$: A Vision-Language-Action Flow Model for General Robot Control</a></li><li><strong>前沿</strong>：<a href="../paper/2612.00190.html">Large Language and Vision-Language Models as World Models: A Survey</a>、<a href="../paper/2612.02020.html">World Action Models Are Strong Semi-Supervised Imitation Learners</a>、<a href="../paper/2612.00978.html">Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents</a>、<a href="../paper/2611.40617.html">Gravis: Embodied-Native Pretraining for Generalizable World Action Models</a></li></ul><h2>趋势判断</h2><p>「世界模型」的定义过宽：潜空间动力学、视频生成、LLM 模拟器都被叫世界模型，评测不可比。</p>
+<p>长时一致性仍是硬伤：交互探索几分钟后场景漂移，CohereWorld 类方法只是缓解。</p>
+<p>动作数据的规模远小于视频：WAM 的半监督路线能否真正降低数据成本仍需验证。</p>
+<p>仿真到现实的差距没有系统度量：多数 VLA 只在仿真里评测。</p></div><div class="pager"><a href="B7.html">← B7 视觉定位、GUI 与具身 grounding</a><a href="B9.html">B9 检索、嵌入与多模态 RAG →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

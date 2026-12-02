@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VTK-Bench: A Diagnostic Benchmark for Distinguishing Language Priors and Text Modal Bias in Visual Language Models · 调研条目</title><meta name="description" content="VTK-Bench: A Diagnostic Benchmark for Distinguishing Language Priors and Text Modal Bias in Visual Language Models">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/T4.html">T4</a> / 2611.33725</div>
+<div class="prose"><h1>VTK-Bench: A Diagnostic Benchmark for Distinguishing Language Priors and Text Modal Bias in Visual Language Models</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.33725</b></div></div>
+<p style="color:var(--muted);font-size:14px">Yao Lu, Yuhang Zheng, Yaxin Gao, Zhe Tang, Zhaowei Zhu, Jiaheng Wei, Yunhao Wang, Shanqing Yu</p>
+<div class="note"><b>中文札记：</b>VTK-Bench 区分「语言先验」与「文本模态偏见」两种幻觉来源：前者靠常识猜，后者被题干文本带偏。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Visual language models (VLMs) have demonstrated exceptional capabilities across various multimodal tasks, but they remain susceptible to hallucinations, undermining their reliability. Existing hallucination benchmarks primarily focus on identifying hallucinations and describing their manifestations, often neglecting their underlying causes. Specifically, multimodal hallucinations can stem from two distinct failure modes: text modality bias (TMB), reflecting an over-reliance on misleading text input; and language prior (LP), reflecting a reliance on previously learned knowledge. To differentiate these failure modes, we propose VTK-Bench, a benchmark that explicitly separates three information sources: visual information (V), textual information (T), and prior knowledge (K). By establishing mutually exclusive answers corresponding to V, T, and K, VTK-Bench enables fine-grained attribution analysis of model responses. Furthermore, we introduce discrete attribution and soft attribution metrics to characterize information source preferences. Extensive experiments on 11 representative open-source VLMs show that LP is more prevalent than TMB in most evaluated models. Notably, TMB decreases substantially with model scaling, whereas LP exhibits relatively limited improvement and remains the dominant failure mode. These findings highlight the importance of different information source preferences for a deeper understanding of multimodal hallucinations.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.33725" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.33725" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/T4.html">T4</a></p>
+<h2>同域论文</h2><ul><li><a href="2612.00832.html">From Understanding to Recommendation: Benchmarking and Empowering Multimodal Large Language Models for Portrait Photography</a>（2026）</li><li><a href="2612.01883.html">Who Is in the Image? Benchmarking Any Identity Anonymization in Multimodal Large Language Models</a>（2026）</li><li><a href="2612.02269.html">Minimum-Sufficient Decoding for Hallucination Mitigation in Audio-Visual LLMs</a>（2026）</li><li><a href="2611.41580.html">OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory</a>（2026）</li><li><a href="2612.01413.html">3AGameFactory-GameBench: A Benchmark for Evaluating LLMs&#x27; Real-World Game Development Capabilities</a>（2026）</li><li><a href="2612.01254.html">ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages</a>（2026）</li><li><a href="2612.01089.html">Human-Centered Evaluation of Large Language Models: Multi-Problem Reasoning, Writing Competence, and Visual Referential Communication</a>（2026）</li><li><a href="2612.00540.html">Predicting LLM Benchmark Performance from Few Labels: LLM-Rated Item Difficulty and Hierarchical Shrinkage for Cold-Start Evaluation</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

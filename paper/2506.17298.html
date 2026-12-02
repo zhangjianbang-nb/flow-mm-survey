@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercury: Ultra-Fast Language Models Based on Diffusion · 调研条目</title><meta name="description" content="Mercury: Ultra-Fast Language Models Based on Diffusion">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A6.html">A6</a> / 2506.17298</div>
+<div class="prose"><h1>Mercury: Ultra-Fast Language Models Based on Diffusion</h1>
+<div class="dstats"><div class="dstat">年份 <b>2025</b></div><div class="dstat">引用 <b>274</b></div><div class="dstat">arXiv <b>2506.17298</b></div></div>
+<p style="color:var(--muted);font-size:14px">Samar Khanna, Siddhant Kharbanda, Shu-Fan Li, Harshit Varma, Eric Wang, Sawyer Birnbaum, Zi-Yang Luo, Yanis Miraoui</p>
+<div class="note"><b>中文札记：</b>Mercury 用扩散做超高速语言模型推理，在商用 GPU 上把吞吐推到自回归的数倍；是「扩散 LLM 商业化」的代表。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">We present Mercury, a new generation of commercial-scale large language models (LLMs) based on diffusion. These models are parameterized via the Transformer architecture and trained to predict multiple tokens in parallel. In this report, we detail Mercury Coder, our first set of diffusion LLMs designed for coding applications. Currently, Mercury Coder comes in two sizes: Mini and Small. These models set a new state-of-the-art on the speed-quality frontier. Based on independent evaluations conducted by Artificial Analysis, Mercury Coder Mini and Mercury Coder Small achieve state-of-the-art throughputs of 1109 tokens/sec and 737 tokens/sec, respectively, on NVIDIA H100 GPUs and outperform speed-optimized frontier models by up to 10x on average while maintaining comparable quality. We discuss additional results on a variety of code benchmarks spanning multiple languages and use-cases as well as real-world validation by developers on Copilot Arena, where the model currently ranks second on quality and is the fastest model overall. We also release a public API at https://platform.inceptionlabs.ai/ and free playground at https://chat.inceptionlabs.ai</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2506.17298" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2506.17298" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A6.html">A6</a></p>
+<h2>同域论文</h2><ul><li><a href="2508.15487.html">Dream 7B: Diffusion Large Language Models</a>（2025）</li><li><a href="2505.19223.html">LLaDA 1.5: Variance-Reduced Preference Optimization for Large Language Diffusion Models</a>（2025）</li><li><a href="2505.16933.html">LLaDA-V: Large Language Diffusion Models with Visual Instruction Tuning</a>（2025）</li><li><a href="2602.01326.html">DreamOn: Diffusion Language Models For Code Infilling Beyond Fixed-size Canvas</a>（2026）</li><li><a href="2611.28640.html">Mitigating Backdoors in Masked Diffusion Language Models</a>（2026）</li><li><a href="2603.19360.html">Warm-Start Flow Matching for Guaranteed Fast Text/Image Generation</a>（2026）</li><li><a href="2607.21427.html">Context-weighted Discrete Flow Matching</a>（2026）</li><li><a href="2612.01362.html">Circularly Sliced Transport Couplings for Riemannian Flow Matching</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

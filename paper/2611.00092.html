@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCRia-1 Technical Report · 调研条目</title><meta name="description" content="OCRia-1 Technical Report">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/B2.html">B2</a> / 2611.00092</div>
+<div class="prose"><h1>OCRia-1 Technical Report</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.00092</b></div></div>
+<p style="color:var(--muted);font-size:14px">Aman Rangapur, Antonio Jimeno Yepes, Daniel Bustamante, Nutchapol Dendumrongsup, Sebastián G. Acosta, Pierre-Loïc Doulcet, Simon Suo</p>
+<div class="note"><b>中文札记：</b>OCRia-1（4B）专注表格结构保留、图表数据抽取与文本格式还原，处理合并单元格、跨页表格等传统难点。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">We introduce OCRia-1, a 4B vision-language model (VLM) for document parsing that excels at preserving table structure, extracting chart data and retaining text formatting. OCRia-1 handles content that has traditionally been challenging in document parsing: merged cells and spanning headers, tables with thousands of cells, chart data, and meaningful text formatting such as bold, italics, subscripts and superscripts, preserving details needed for business-critical document analysis. At the time of this report, it achieves the highest scores on tables, charts and text formatting among the systems evaluated, including a 35B model and Mistral OCR 4.1. Its mean ParseBench score over the four dimensions we evaluate is 0.87, against 0.75 for the next-best system. We emphasize data quality and reward design in training OCRia-1. Synthetic pages provide exact ground truth for long tables and rich formatting, while real pages are transcribed using a pipeline grounded in the PDF text layer. We attribute OCRia-1&#x27;s performance primarily to careful data curation that prioritizes quality and diversity over quantity. Dimension-specific rewards evaluate table reconstruction, chart-data extraction and text-formatting fidelity. We train the model on the curated data using supervised fine-tuning (SFT), then refine it through reinforcement learning with verifiable rewards (RLVR). To our knowledge, OCRia-1 is the fastest published document-parsing VLM in its class, decoding at about 4,700 tokens per second with a single request on one B200 GPU, about nine times faster than the base model on stock vLLM. This is achieved through a block-diffusion speculator, quantization and custom kernels.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.00092" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.00092" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/B2.html">B2</a></p>
+<h2>同域论文</h2><ul><li><a href="2601.20552.html">DeepSeek-OCR 2: Visual Causal Flow</a>（2026）</li><li><a href="2601.21957.html">PaddleOCR-VL-1.5: Towards a Multi-Task 0.9B VLM for Robust In-the-Wild Document Parsing</a>（2026）</li><li><a href="2510.19817.html">olmOCR 2: Unit Test Rewards for Document OCR</a>（2025）</li><li><a href="2512.02498.html">dots.ocr: Multilingual Document Layout Parsing in a Single Vision-Language Model</a>（2025）</li><li><a href="2605.03903.html">CC-OCR V2: Fine-Grained Attribution of LMM Failures in Real-World Visual Document Understanding</a>（2026）</li><li><a href="2611.38018.html">OCRia-nano-1: Fast, Accurate CPU Parsing with 8.1M Parameters</a>（2026）</li><li><a href="2611.37351.html">Adaptable multimodal Key Information Extraction from Screenshots: Combining Vision and Language Information</a>（2026）</li><li><a href="2611.32446.html">When Ink Meets Pixel: Intent-Aware OCR with VLMs for Human-Corrected Financial Documents</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

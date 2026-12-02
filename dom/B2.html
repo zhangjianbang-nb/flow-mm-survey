@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B2 OCR 与文档解析 · Flow/Diffusion 调研</title><meta name="description" content="从「认字」到「读懂版面」：文档 VLM 正在吃掉传统 OCR 流水线">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="on">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷二</h4><a href="B1.html" class=""><span class="num">B1</span>多模态基础模型与统一理解生成</a><a href="B2.html" class="on"><span class="num">B2</span>OCR 与文档解析</a><a href="B3.html" class=""><span class="num">B3</span>图像编辑与可控生成</a><a href="B4.html" class=""><span class="num">B4</span>视频理解与流式记忆</a><a href="B5.html" class=""><span class="num">B5</span>全模态交互与音视频联合生成</a><a href="B6.html" class=""><span class="num">B6</span>3D 生成、重建与空间推理</a><a href="B7.html" class=""><span class="num">B7</span>视觉定位、GUI 与具身 grounding</a><a href="B8.html" class=""><span class="num">B8</span>世界模型、VLA 与具身智能</a><a href="B9.html" class=""><span class="num">B9</span>检索、嵌入与多模态 RAG</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol2.html">卷二</a> / B2</div>
+<div class="prose"><h1>OCR 与文档解析</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">OCR and Document Parsing</div>
+<p style="color:var(--muted);font-size:17px">从「认字」到「读懂版面」：文档 VLM 正在吃掉传统 OCR 流水线</p>
+<div class="dstats"><div class="dstat">论文 <b>42</b></div><div class="dstat">年份 <b>2024–2026</b></div><div class="dstat">2025+ <b>39</b></div><div class="dstat">冷热 <b>2026 年的竞争点是「小模型 + 高吞吐 + 真实畸变鲁棒」：0.8B 级模型扎堆，PaddleOCR-VL-1.5 把 OmniDocBench 推到 94.5%。</b></div></div><p>OCR 是 AI 最古老的应用之一，但「文档解析」远比认字复杂：版面检测、阅读顺序、表格结构、公式、图表、跨页关联，任何一环出错都会让下游 RAG 失效。传统流水线由多个专用模型串联，误差逐级放大；文档 VLM 则把整页图像直接映射成结构化文本，端到端消化这些问题。</p>
+<p>2024–2025 年是转折点。OCRBench 提供统一的 OCR 能力评测；OmniDocBench 用多样 PDF 页面做细粒度标注，暴露「单一指标高分但版面错乱」的问题；MinerU 用开源流水线做高精度内容抽取；dots.ocr 用单一 VLM 做多语言版面解析。</p>
+<p>旗舰模型方面，olmOCR 用 7B VLM 把 PDF 转成自然顺序的纯文本；DeepSeek-OCR 提出「上下文光学压缩」，把长文档压成少量视觉 token；DeepSeek-OCR 2 进一步研究「视觉因果流」；PaddleOCR-VL 用 0.9B 小模型做多语言文档解析，1.5 版在 OmniDocBench v1.5 上达到 94.5%。</p>
+<p>2026 年出现「紧凑专用模型」的扎堆：OCRia-1（4B）强调表格结构与图表数据保留；OCRia-nano-1 用 8.1M 参数在 CPU 上做快速解析；OvisOCR3（0.8B）统一文档解析、通用 OCR、关键信息抽取、图表 caption 与跨页表格重建；VenusOCR2.0（1B）用自建数据飞轮持续提升；Xiaomi-OCR-0（0.8B）统一文档解析与 OCR 中心任务。</p>
+<p>长文档是另一条线：Unlimited OCR Works 2 研究数百页文档的视觉上下文与计算成本；CC-OCR V2 做细粒度失败归因，指出「哪个环节错了」比「总分多少」更有用；ParseBench-2 提出严重度感知评测，区分「改变事实的错误」与「保持语义的改写」。</p>
+<p>还有一篇值得单独读的综述：OCR in the Foundation Model Era 把 OCR 定义为「忠实转录」，梳理从专用模型到统一模型的演化，并讨论「统一模型是否真的在所有任务上更好」。</p>
+<p>读这一域要抓住「评测口径」：编辑距离、BLEU、树编辑距离、端到端 RAG 命中率，四种口径对同一模型的排序可能完全不同。选模型前先明确下游任务需要什么。</p><div class="formula">$$p_\theta(y_{1:M}\mid I)=\prod_{m=1}^{M}p_\theta\big(y_m\mid y_{<m},I\big)$$<div class="cap">文档解析的条件转录目标：给定页面图像 I，自回归生成带版面标记的结构化文本 y。难点不在语言建模，而在「视觉 token 如何保留版面与表格结构」。</div></div><h2>评测基准与开源基线</h2><p>统一 OCR 评测、多样 PDF 细粒度标注、开源抽取流水线、单模型多语言版面解析。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2305.07895.html">OCRBench: On the Hidden Mystery of OCR in Large Multimodal Models</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2305.07895" target="_blank" rel="noopener">arXiv:2305.07895</a></div>
+<p class="note">OCRBench 是第一个系统评测多模态 LLM  OCR 能力的基准，覆盖文字识别、公式、图表与文档；暴露「通用 VLM 在细粒度 OCR 上很弱」的现实。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2412.07626.html">OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2412.07626" target="_blank" rel="noopener">arXiv:2412.07626</a></div>
+<p class="note">OmniDocBench 用多样 PDF 页面做细粒度标注（文本、公式、表格、阅读顺序），并指出单一编辑距离会掩盖版面错误；是文档解析最常用的评测集。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2409.18839.html">MinerU: An Open-Source Solution for Precise Document Content Extraction</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2409.18839" target="_blank" rel="noopener">arXiv:2409.18839</a></div>
+<p class="note">MinerU 是开源文档抽取流水线：版面检测、公式识别、表格解析、阅读顺序重排；在工程上被广泛用作 RAG 的前处理。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2512.02498.html">dots.ocr: Multilingual Document Layout Parsing in a Single Vision-Language Model</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 59</span> <a href="https://arxiv.org/abs/2512.02498" target="_blank" rel="noopener">arXiv:2512.02498</a></div>
+<p class="note">dots.ocr 用单一 VLM 做多语言文档版面解析，把检测、识别与关系理解放在一个模型里；代表「单模型替代流水线」的路线。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>旗舰文档 VLM</h2><p>7B 自然顺序抽取、光学压缩、视觉因果流、0.9B 多语言 SOTA、单元测试奖励。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2502.18443.html">olmOCR: Unlocking Trillions of Tokens in PDFs with Vision Language Models</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2502.18443" target="_blank" rel="noopener">arXiv:2502.18443</a></div>
+<p class="note">olmOCR 用 7B VLM 把 PDF 转成自然顺序纯文本，重点解决「阅读顺序」与「页眉页脚噪声」；配套公开数据与训练配方。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2510.18234.html">DeepSeek-OCR: Contexts Optical Compression</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2510.18234" target="_blank" rel="noopener">arXiv:2510.18234</a></div>
+<p class="note">DeepSeek-OCR 提出「上下文光学压缩」：把长文档压成少量视觉 token 再由 LLM 解码，大幅降低长文档的 token 成本。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2601.20552.html">DeepSeek-OCR 2: Visual Causal Flow</a></div>
+<div class="meta"><span class="yr">2026</span> <span>arXiv.org</span> <span>引用 95</span> <a href="https://arxiv.org/abs/2601.20552" target="_blank" rel="noopener">arXiv:2601.20552</a></div>
+<p class="note">DeepSeek-OCR 2 研究「视觉因果流」：让模型按阅读顺序因果地处理视觉 token，而非平铺所有 patch；对阅读顺序与跨页关联更友好。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2601.21957.html">PaddleOCR-VL-1.5: Towards a Multi-Task 0.9B VLM for Robust In-the-Wild Document Parsing</a></div>
+<div class="meta"><span class="yr">2026</span> <span>arXiv.org</span> <span>引用 70</span> <a href="https://arxiv.org/abs/2601.21957" target="_blank" rel="noopener">arXiv:2601.21957</a></div>
+<p class="note">PaddleOCR-VL-1.5 用 0.9B 小模型做多任务文档解析，在 OmniDocBench v1.5 上达到 94.5%，并系统评测扫描、倾斜、透视等真实畸变。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2510.19817.html">olmOCR 2: Unit Test Rewards for Document OCR</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 65</span> <a href="https://arxiv.org/abs/2510.19817" target="_blank" rel="noopener">arXiv:2510.19817</a></div>
+<p class="note">olmOCR 2 用「单元测试奖励」训练 OCR：把解析结果与可验证的结构断言对齐，减少幻觉与格式漂移。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>2026 紧凑专用模型</h2><p>4B 表格结构、8.1M CPU 解析、0.8B 多任务统一、1B 数据飞轮、0.8B 中文场景。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2611.00092.html">OCRia-1 Technical Report</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.00092" target="_blank" rel="noopener">arXiv:2611.00092</a></div>
+<p class="note">OCRia-1（4B）专注表格结构保留、图表数据抽取与文本格式还原，处理合并单元格、跨页表格等传统难点。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.38018.html">OCRia-nano-1: Fast, Accurate CPU Parsing with 8.1M Parameters</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.38018" target="_blank" rel="noopener">arXiv:2611.38018</a></div>
+<p class="note">OCRia-nano-1 用 8.1M 参数在 CPU 上做文档解析，强调表格与版面重建的准确性；代表「端侧/低成本 OCR」方向。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.33066.html">OvisOCR3 Technical Report</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.33066" target="_blank" rel="noopener">arXiv:2610.33066</a></div>
+<p class="note">OvisOCR3（0.8B）统一文档解析、通用 OCR、关键信息抽取、图表 caption 与跨页表格重建五类任务。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.32617.html">VenusOCR2.0: Towards Efficient and Effective Document Parsing</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.32617" target="_blank" rel="noopener">arXiv:2611.32617</a></div>
+<p class="note">VenusOCR2.0（1B）用自建数据飞轮持续提升识别质量而不自训练坍缩，兼顾准确率与吞吐。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2609.36136.html">Xiaomi-OCR-0 Technical Report</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.36136" target="_blank" rel="noopener">arXiv:2609.36136</a></div>
+<p class="note">Xiaomi-OCR-0（0.8B）统一文档解析与 OCR 中心任务，强调低成本监督下的中文场景可用性。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>长文档、失败归因与综述</h2><p>数百页上下文、严重度感知评测、细粒度失败归因、OCR 综述、合成数据。</p><div class="papers"><div class="paper b">
+<div class="pt"><a href="../paper/2610.39308.html">Unlimited OCR Works 2</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.39308" target="_blank" rel="noopener">arXiv:2610.39308</a></div>
+<p class="note">Unlimited OCR Works 2 研究数百页文档的长时程解析：视觉上下文增长带来的计算成本与工作记忆管理。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.17400.html">ParseBench-2: Severity-Aware Evaluation of Document Parsing</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.17400" target="_blank" rel="noopener">arXiv:2611.17400</a></div>
+<p class="note">ParseBench-2 提出严重度感知评测：区分「改变事实的错误」与「保持语义的改写」，比单一编辑距离更贴近实际影响。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2605.03903.html">CC-OCR V2: Fine-Grained Attribution of LMM Failures in Real-World Visual Document Understanding</a></div>
+<div class="meta"><span class="yr">2026</span> <span>引用 2</span> <a href="https://arxiv.org/abs/2605.03903" target="_blank" rel="noopener">arXiv:2605.03903</a></div>
+<p class="note">CC-OCR V2 做细粒度失败归因：不只报总分，而是指出模型在哪个环节（检测/识别/结构/推理）失败。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.04874.html">OCR in the Foundation Model Era: From Specialist Models to Unified Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.04874" target="_blank" rel="noopener">arXiv:2611.04874</a></div>
+<p class="note">OCR 综述：把 OCR 定义为「忠实转录」，梳理从专用模型到统一模型的演化，并讨论统一模型的边界。</p>
+<div class="tags"><span class="tag survey">综述</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2611.27319.html">SAVIOR: Sample-efficient Adaptation of Vision-Language Models for OCR Representation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.27319" target="_blank" rel="noopener">arXiv:2611.27319</a></div>
+<p class="note">SAVIOR 研究 OCR 表征的样本高效适配：用少量样本把通用 VLM 适配到特定文档域。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper b">
+<div class="pt"><a href="../paper/2610.34148.html">MuSTEL: A Large-Scale Multilingual Synthetic Text-Line Image Dataset for OCR</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.34148" target="_blank" rel="noopener">arXiv:2610.34148</a></div>
+<p class="note">MuSTEL 放出大规模多语言合成文本行图像数据集，用于 OCR 训练；合成数据是低资源语言 OCR 的主要补剂。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>OmniDocBench (v1.5)</td><td>文档解析的综合基准：文本、公式、表格、阅读顺序，细粒度标注。</td></tr><tr><td>OCRBench</td><td>多模态 LLM 的 OCR 能力评测，覆盖识别、公式、图表与文档。</td></tr><tr><td>ParseBench-2 / CC-OCR V2</td><td>严重度感知与失败归因的新一代评测口径。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2305.07895.html">OCRBench: On the Hidden Mystery of OCR in Large Multimodal Models</a>、<a href="../paper/2412.07626.html">OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations</a>、<a href="../paper/2409.18839.html">MinerU: An Open-Source Solution for Precise Document Content Extraction</a></li><li><strong>进阶</strong>：<a href="../paper/2502.18443.html">olmOCR: Unlocking Trillions of Tokens in PDFs with Vision Language Models</a>、<a href="../paper/2510.18234.html">DeepSeek-OCR: Contexts Optical Compression</a>、<a href="../paper/2601.21957.html">PaddleOCR-VL-1.5: Towards a Multi-Task 0.9B VLM for Robust In-the-Wild Document Parsing</a></li><li><strong>前沿</strong>：<a href="../paper/2611.00092.html">OCRia-1 Technical Report</a>、<a href="../paper/2610.33066.html">OvisOCR3 Technical Report</a>、<a href="../paper/2611.17400.html">ParseBench-2: Severity-Aware Evaluation of Document Parsing</a>、<a href="../paper/2611.04874.html">OCR in the Foundation Model Era: From Specialist Models to Unified Models</a></li></ul><h2>趋势判断</h2><p>「小模型 SOTA」的可信度待验证：0.8B 级模型在 OmniDocBench 上接近大模型，但在真实畸变与长尾版面上是否同样稳健缺乏独立复现。</p>
+<p>评测与下游脱节：编辑距离高分不等于 RAG 命中率高，端到端评测很少。</p>
+<p>表格与公式仍是硬骨头：合并单元格、跨页表格、复杂公式的结构还原远未解决。</p>
+<p>多语言覆盖不均：中文/英文之外的低资源语言仍依赖合成数据。</p></div><div class="pager"><a href="B1.html">← B1 多模态基础模型与统一理解生成</a><a href="B3.html">B3 图像编辑与可控生成 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

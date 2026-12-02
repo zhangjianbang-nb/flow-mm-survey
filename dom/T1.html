@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T1 数据、训练与后训练配方 · Flow/Diffusion 调研</title><meta name="description" content="多模态能力的来源不是模型结构，而是「数据 × 配方」的全流水线">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="on">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>横切</h4><a href="T1.html" class="on"><span class="num">T1</span>数据、训练与后训练配方</a><a href="T2.html" class=""><span class="num">T2</span>强化学习、偏好对齐与推理</a><a href="T3.html" class=""><span class="num">T3</span>蒸馏、压缩与加速</a><a href="T4.html" class=""><span class="num">T4</span>评测、基准与幻觉</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../cross.html">横切</a> / T1</div>
+<div class="prose"><h1>数据、训练与后训练配方</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Data, Training and Post-Training Recipes</div>
+<p style="color:var(--muted);font-size:17px">多模态能力的来源不是模型结构，而是「数据 × 配方」的全流水线</p>
+<div class="dstats"><div class="dstat">论文 <b>22</b></div><div class="dstat">年份 <b>2022–2026</b></div><div class="dstat">2025+ <b>19</b></div><div class="dstat">冷热 <b>2026 年的主线是「数据自举」：Piccolo 用 agentic 数据工程与递归自改进让模型与数据共同进化，MSP 用模态自博弈绕开配对数据瓶颈。</b></div></div><p>多模态模型的能力上限，很大程度上由数据决定。CLIP 证明了 4 亿图文对的威力；LAION-5B 把这套规模公开化，让开源社区第一次拥有十亿级图文数据；DataComp 把「数据集设计」本身变成可比较的实验——固定训练配方，只变数据，看谁更好。</p>
+<p>数据质量比数量更难。ShareGPT4V 用 GPT-4V 生成高质量详细描述，证明「更好的 caption」能显著提升多模态模型；这条线后来演化为「用强模型合成数据、再用数据训强模型」的循环。</p>
+<p>2026 年，数据工程开始「agent 化 + 自举」。Piccolo 用 Agentic Data Engineering 与递归自改进（RSI）让决策模型与训练数据共同进化：模型变强 → 生成更好的数据 → 数据再训出更强的模型。MSP（Modality Self-Play）则用模态自博弈训练多模态 LLM，绕开「配对跨模态数据昂贵」的瓶颈——让模型自己在模态间互相提问、互相回答。</p>
+<p>训练全流程的视角也在回归。A Comprehensive Framework for All Stages of Large-Model Training 把数据与 tokenization、预训练、后训练（SFT、偏好对齐、RL）串成一条流水线，强调「阶段之间的接口」而非单点技巧；这类工作对工程团队比单篇算法更有用。</p>
+<p>领域规模化是另一条线。Sage-Med 系统研究医疗多模态 LLM 的缩放规律，发现现有医疗模型常不如前沿通用模型，提出「领域数据 + 规模」的正确配方；Ropedia W0 用人类经验数据把 loco-manipulation 世界模型跨具身缩放，解决异构动作空间与多模态监督不足。</p>
+<p>后训练一侧，2026 年的关键词是「多教师 + 可恢复」。M3OPD-Reasoner 给出多教师 on-policy 蒸馏的开放配方：一个学生从多个领域教师的自生成回答中学习；Rescuing Your Pruning 则指出视觉 token 剪枝造成的性能下降不是「必然代价」，可以用后训练恢复——把「剪枝 + 恢复」做成一套流程。</p>
+<p>读这一域要抓住一个判断：多模态的「数据」不只是图文对，还包括交错文档、视频-音频、动作轨迹、GUI 截图、3D 扫描。不同数据形态对应不同的 tokenization 与训练目标，不能指望一套配方通吃。</p><div class="formula">$$L(N,D)=E+A\,N^{-\alpha}+B\,D^{-\beta}$$<div class="cap">缩放规律的经典形式：损失由不可约项 E、模型规模项与数据规模项组成。多模态的复杂性在于 N 与 D 之外还有「模态配比」与「数据质量」两个隐形维度。</div></div><h2>数据规模化与质量</h2><p>十亿级图文对、数据集设计实验、强模型合成高质量描述。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2210.08402.html">LAION-5B: An open large-scale dataset for training next generation image-text models</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2210.08402" target="_blank" rel="noopener">arXiv:2210.08402</a></div>
+<p class="note">LAION-5B 是 58.5 亿图文对的开放数据集，把 CLIP 级规模的训练数据公开化；配套 LAION-5B 工具链与过滤策略，是开源多模态的基石。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2304.14108.html">DataComp: In search of the next generation of multimodal datasets</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2304.14108" target="_blank" rel="noopener">arXiv:2304.14108</a></div>
+<p class="note">DataComp 把「数据集设计」变成受控实验：固定训练配方与计算预算，只变数据筛选策略，看哪种数据能训出最好的模型。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2311.12793.html">ShareGPT4V: Improving Large Multi-Modal Models with Better Captions</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2311.12793" target="_blank" rel="noopener">arXiv:2311.12793</a></div>
+<p class="note">ShareGPT4V 用 GPT-4V 生成高质量详细描述，证明「更好的 caption」能显著提升多模态模型；开启「强模型合成数据」的循环。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>全流程框架与数据自举</h2><p>数据到后训练的全流水线、模态自博弈、agentic 数据工程 + 递归自改进。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2610.33451.html">A Comprehensive Framework for All Stages of Large-Model Training: From Data and Tokenization, through Pretraining, to Post-Training Alignment</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.33451" target="_blank" rel="noopener">arXiv:2610.33451</a></div>
+<p class="note">把数据与 tokenization、预训练、SFT、偏好对齐、RL 串成一条完整流水线，强调阶段之间的接口设计；是工程视角的全景材料。</p>
+<div class="tags"><span class="tag survey">综述</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2610.20965.html">MSP: Modality Self-Play for Training Multimodal LLMs Without Paired Cross-Modal Data</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.20965" target="_blank" rel="noopener">arXiv:2610.20965</a></div>
+<p class="note">MSP 用模态自博弈训练多模态 LLM：让模型在不同模态间互相出题、互相回答，绕开昂贵且稀缺的配对跨模态数据。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2611.24651.html">Piccolo: Co-Evolving Decision Models and Data through Recursive Self-Improvement</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.24651" target="_blank" rel="noopener">arXiv:2611.24651</a></div>
+<p class="note">Piccolo 用 Agentic Data Engineering 与递归自改进让决策模型（0.8B–27B）与训练数据共同进化：模型变强生成更好数据，数据再训出更强模型。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>领域规模化</h2><p>医疗多模态缩放规律、跨具身 loco-manipulation 世界模型。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2611.34575.html">Sage-Med: Scaling Medical Multimodal Intelligence</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.34575" target="_blank" rel="noopener">arXiv:2611.34575</a></div>
+<p class="note">Sage-Med 系统研究医疗多模态 LLM 的缩放规律：现有医疗模型常不如前沿通用模型，作者给出「领域数据 + 规模」的正确配方。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2610.26855.html">Ropedia W0: Scaling Loco-Manipulation World Models across Embodiments with Human Experience</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.26855" target="_blank" rel="noopener">arXiv:2610.26855</a></div>
+<p class="note">Ropedia W0 用人类经验数据把 loco-manipulation 世界模型跨具身缩放，解决异构动作空间与多模态监督不足的问题。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>后训练与蒸馏配方</h2><p>多教师 on-policy 蒸馏开放配方、剪枝后的后训练恢复。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2611.23034.html">M3OPD-Reasoner: An Open Recipe for Post-Training Multimodal Reasoning with Multi-Teacher On-Policy Distillation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.23034" target="_blank" rel="noopener">arXiv:2611.23034</a></div>
+<p class="note">M3OPD-Reasoner 给出多教师 on-policy 蒸馏的开放配方：一个学生从多个领域教师的自生成回答中学习，吸收多域推理能力。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2610.33688.html">Rescuing Your Pruning: Rethinking Visual Token Pruning and Post-Training Recovery in MLLMs</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.33688" target="_blank" rel="noopener">arXiv:2610.33688</a></div>
+<p class="note">Rescuing Your Pruning 指出视觉 token 剪枝的性能下降不是「必然代价」，可以用后训练恢复；把「剪枝 + 恢复」做成一套可复现流程。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>DataComp</td><td>数据集设计的受控比较基准。</td></tr><tr><td>MMMU / MMBench</td><td>多模态能力的综合评测，常被用作训练配方的验收。</td></tr><tr><td>医疗多模态基准（Sage-Med 口径）</td><td>领域缩放规律的评测集合。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2210.08402.html">LAION-5B: An open large-scale dataset for training next generation image-text models</a>、<a href="../paper/2304.14108.html">DataComp: In search of the next generation of multimodal datasets</a>、<a href="../paper/2311.12793.html">ShareGPT4V: Improving Large Multi-Modal Models with Better Captions</a></li><li><strong>进阶</strong>：<a href="../paper/2610.33451.html">A Comprehensive Framework for All Stages of Large-Model Training: From Data and Tokenization, through Pretraining, to Post-Training Alignment</a>、<a href="../paper/2611.23034.html">M3OPD-Reasoner: An Open Recipe for Post-Training Multimodal Reasoning with Multi-Teacher On-Policy Distillation</a>、<a href="../paper/2611.34575.html">Sage-Med: Scaling Medical Multimodal Intelligence</a></li><li><strong>前沿</strong>：<a href="../paper/2610.20965.html">MSP: Modality Self-Play for Training Multimodal LLMs Without Paired Cross-Modal Data</a>、<a href="../paper/2611.24651.html">Piccolo: Co-Evolving Decision Models and Data through Recursive Self-Improvement</a>、<a href="../paper/2610.33688.html">Rescuing Your Pruning: Rethinking Visual Token Pruning and Post-Training Recovery in MLLMs</a></li></ul><h2>趋势判断</h2><p>数据自举的「自我强化偏差」缺少理论：模型生成的数据会放大自身偏好，长期可能收敛到狭窄分布。</p>
+<p>配对数据瓶颈没有根本解法：MSP 类方法绕开配对，但跨模态语义对齐仍弱。</p>
+<p>领域缩放的规律不通用：医疗、遥感、机器人各有各的数据结构，Sage-Med 的结论未必可迁移。</p>
+<p>数据质量评估仍是人工/强模型打分：缺少可解释、可复现的质量度量。</p></div><div class="pager"><a href="B9.html">← B9 检索、嵌入与多模态 RAG</a><a href="T2.html">T2 强化学习、偏好对齐与推理 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

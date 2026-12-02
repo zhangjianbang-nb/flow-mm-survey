@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GroundCascade: Selective Second Opinions for GUI Grounding · 调研条目</title><meta name="description" content="GroundCascade: Selective Second Opinions for GUI Grounding">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / 2611.13177</div>
+<div class="prose"><h1>GroundCascade: Selective Second Opinions for GUI Grounding</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.13177</b></div></div>
+<p style="color:var(--muted);font-size:14px">Adrian Phoulady, Hady Ahmady Phoulady</p>
+<div class="note"><b>中文札记：</b>该条目暂无中文札记，见下方摘要。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Graphical user interface (GUI) grounding maps a screenshot and a natural-language instruction to the screen location where an agent should act. Zoomed views can reveal small targets but may lose the context needed to identify them. We introduce GroundCascade, a training-free controller that uses agreement between a grounder&#x27;s full-screen and zoomed predictions to decide when to consult a complementary model. It selects between zoomed predictions while preserving corroborated full-screen locations. An optional Finalizer predicts from an unmarked joint crop when disagreement remains (Full); omitting it yields the two-stage Selective variant. GroundCascade reaches 85.33% on ScreenSpot-Pro with Indeed-UI-32B/8B/32B and 88.43% on the visible-target OSWorld-G-Refined subset with Qwen3.6-27B/3.8-27B/3.8-27B, gains of 2.66 and 2.35 percentage points over the stronger standalone two-pass grounder. On UI-Vision, GroundCascade reaches 72.20% category-balanced accuracy, with Selective slightly higher at 72.28%. Across these three evaluations, GroundCascade in Full mode uses 2.42-2.73 calls per request, 31-39% fewer than unconditionally acquiring both models&#x27; two-pass predictions. At matched second-model call budgets, selective acquisition gains 1.52-2.56 points over standalone Two-pass, compared with 0.22-0.69 points from stratified random acquisition. GroundCascade leads the official ScreenSpot-Pro leaderboard and exceeds reported GUI-specialist comparisons on OSWorld-G-Refined and UI-Vision, subject to differences in external evaluation protocols.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.13177" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.13177" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/B7.html">B7</a></p>
+<h2>同域论文</h2><ul><li><a href="2504.07981.html">ScreenSpot-Pro: GUI Grounding for Professional High-Resolution Computer Use</a>（2025）</li><li><a href="2510.03853.html">UGround: Towards Unified Visual Grounding with Unrolled Transformers</a>（2025）</li><li><a href="2509.25794.html">Point-It-Out: Benchmarking Embodied Reasoning for Vision Language Models in Multi-Stage Visual Grounding</a>（2025）</li><li><a href="2509.21552.html">Learning GUI Grounding with Spatial Reasoning from Visual Feedback</a>（2025）</li><li><a href="2610.19100.html">GroundGUI: GUI Grounding by High-Quality Data and Distillation-to-Reinforcement Learning</a>（2026）</li><li><a href="2610.31274.html">PointerBench: A Diagnostic Benchmark for Fine-Grained GUI Grounding</a>（2026）</li><li><a href="2612.01946.html">ARGO: Agentic Reconstruction of Physics-Grounded Growing Orchards from Videos</a>（2026）</li><li><a href="2612.01720.html">PéPITE: Position-Preserving Image Token Exclusion for Efficient GUI Grounding</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

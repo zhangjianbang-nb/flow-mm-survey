@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A1 数学与理论基础 · Flow/Diffusion 调研</title><meta name="description" content="从得分匹配到概率流 ODE，再到 Schrödinger 桥与 Wasserstein 梯度流——生成模型的数学骨架">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="on">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷一</h4><a href="A1.html" class="on"><span class="num">A1</span>数学与理论基础</a><a href="A2.html" class=""><span class="num">A2</span>流/扩散方法与蒸馏</a><a href="A3.html" class=""><span class="num">A3</span>图像生成与扩散 Transformer</a><a href="A4.html" class=""><span class="num">A4</span>视频生成与世界模型</a><a href="A5.html" class=""><span class="num">A5</span>语音、音频与音视频联合生成</a><a href="A6.html" class=""><span class="num">A6</span>文本流匹配与扩散语言模型</a><a href="A7.html" class=""><span class="num">A7</span>分子、蛋白与材料生成</a><a href="A8.html" class=""><span class="num">A8</span>天气、气候与物理仿真</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol1.html">卷一</a> / A1</div>
+<div class="prose"><h1>数学与理论基础</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Mathematics of Flow and Diffusion</div>
+<p style="color:var(--muted);font-size:17px">从得分匹配到概率流 ODE，再到 Schrödinger 桥与 Wasserstein 梯度流——生成模型的数学骨架</p>
+<div class="dstats"><div class="dstat">论文 <b>38</b></div><div class="dstat">年份 <b>2019–2026</b></div><div class="dstat">2025+ <b>35</b></div><div class="dstat">冷热 <b>2026 年的理论热点：Wasserstein 梯度流「一步生成」、非线性 Schrödinger 桥、以及把流模型放进黎曼/离散/量子几何里的统一表述。</b></div></div><p>这一域回答一个最朴素的问题：把噪声变成数据，数学上到底在做什么？答案是一条从简单分布到数据分布的概率路径。扩散模型沿着「加噪—去噪」的随机微分方程走，流模型沿着「速度场」的常微分方程走，二者在连续性方程这一层是同一件事的两种参数化。</p>
+<p>历史主线有三条。第一条是得分匹配：2019 年 NCSN 用多尺度高斯扰动加 Langevin 动力学采样，证明了「估计数据分布的对数密度梯度」可以绕开归一化常数；2020 年 Score SDE 把离散的噪声层级写成连续的随机微分方程，并给出反向 SDE 与概率流 ODE 的等价性；2021 年 VDM 把变分下界推到似然最优，说明扩散模型不只是采样器，也是密度模型。</p>
+<p>第二条是流匹配与插值：不再预设前向加噪过程，而是直接指定两端分布之间的插值路径，回归条件速度场。这条线让「生成」变成「运输」，与最优传输、Wasserstein 几何自然接轨。2026 年的理论工作把它推进到带噪低维结构、位置-尺度族上的测地线、以及椭圆型插值调度等更细的设定。</p>
+<p>第三条是 Schrödinger 桥：在两端分布约束下找「最省能量」的随机过程，是熵正则最优传输的动态版本。它天然适合单细胞轨迹、Boltzmann 采样、非平衡态等问题；2026 年出现了无模拟的无平衡桥、Yasue 作用量神经求解器、软约束桥的近似保证等一批工作。</p>
+<p>再往外一层是 Wasserstein 梯度流：把生成建模看成「粒子在概率空间里沿 KL 泛函的梯度下降」，训练时把迭代 refinement 摊销进生成器，推理时一步出样本。2026 年这条线从欧氏空间扩展到黎曼流形、离散状态空间与量子采样。</p>
+<p>读这一域的建议：先抓住「连续性方程 + 条件期望速度」这一根主轴，其余（得分、插值、桥、梯度流）都是在这根主轴上换度量、换约束、换几何。公式不必全推，但要知道每个符号在概率空间里对应什么操作。</p><div class="formula">$$\partial_t p_t(x) = -\nabla\cdot\big(p_t(x)\,v_t(x)\big),\qquad v_t(x)=\mathbb{E}\big[\dot x_t \mid x_t=x\big]$$<div class="cap">连续性方程把概率路径 p_t 与速度场 v_t 绑定；flow matching 回归的正是条件期望速度。扩散模型的概率流 ODE 是它的一个特例，得分 s_t = ∇log p_t 通过 v_t = f_t - ½g_t² s_t 与之相连。</div></div><h2>从得分匹配到扩散 SDE</h2><p>三次跳跃：多尺度去噪得分、连续时间 SDE、以及似然最优的变分视角。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/1907.05600.html">Generative Modeling by Estimating Gradients of the Data Distribution</a></div>
+<div class="meta"><span class="yr">2019</span> <a href="https://arxiv.org/abs/1907.05600" target="_blank" rel="noopener">arXiv:1907.05600</a></div>
+<p class="note">NCSN 用不同强度的高斯噪声扰动数据、联合估计各层得分，再用退火 Langevin 动力学采样。它第一次证明「只学梯度、不学密度」也能生成高质量样本，是扩散模型的前身。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2011.13456.html">Score-Based Generative Modeling through Stochastic Differential Equations</a></div>
+<div class="meta"><span class="yr">2020</span> <a href="https://arxiv.org/abs/2011.13456" target="_blank" rel="noopener">arXiv:2011.13456</a></div>
+<p class="note">Score SDE 把离散噪声层级写成连续的 Itô SDE，推导出反向 SDE 与确定性概率流 ODE，并给出 PC 采样器。它确立了「扩散 = 概率路径」的现代语言，后续几乎所有理论都在这个框架里表述。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2107.00630.html">Variational Diffusion Models</a></div>
+<div class="meta"><span class="yr">2021</span> <a href="https://arxiv.org/abs/2107.00630" target="_blank" rel="noopener">arXiv:2107.00630</a></div>
+<p class="note">VDM 用傅里叶特征参数化噪声调度，把扩散的变分下界写成可解析优化的形式，首次在标准图像密度估计上拿到 SOTA 似然。它说明扩散模型可以同时是优秀的采样器和密度模型。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div></div><h2>流匹配的几何与收敛</h2><p>插值路径怎么选、速度场学得准不准、有限样本下终端分布长什么样。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2609.38918.html">Flow Matching under Noisy Latent Structure: Beyond Exact Low-Dimensional Support</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.38918" target="_blank" rel="noopener">arXiv:2609.38918</a></div>
+<p class="note">研究线性 flow matching 在「低维 Hölder 结构 + 环境高斯噪声」下的有限样本理论，把此前「数据精确落在低维集合」的假设放宽到带噪情形，给出速度场估计与终端分布误差的界。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2609.34613.html">Probabilistic Geodesic Flow Matching on Location-Scale Families</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.34613" target="_blank" rel="noopener">arXiv:2609.34613</a></div>
+<p class="note">在位置-尺度族上构造概率测地线，把 flow matching 的插值路径几何化；相比线性插值，测地线路径在尺度差异大的分布对上更短、更稳定。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.18542.html">Elliptic Sampling: Optimal Interpolant Schedules for Gaussians and Beyond</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.18542" target="_blank" rel="noopener">arXiv:2611.18542</a></div>
+<p class="note">从 ODE 解的复解析性出发，联合设计插值调度与离散化方案；对高斯族给出最优调度的闭式解，并推广到一般分布。属于「调度也是理论对象」这一新方向。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.27653.html">Late-Time Dynamics of Flow Matching: Distance Geometry and Learning</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.27653" target="_blank" rel="noopener">arXiv:2611.27653</a></div>
+<p class="note">分析有限训练集下 flow matching 的晚期动力学：样本间的平方距离几何如何决定终端速度场与各样本被分配的概率质量。回答了「模型会不会记住训练点」的理论问题。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.12107.html">Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.12107" target="_blank" rel="noopener">arXiv:2611.12107</a></div>
+<p class="note">2026 年的长篇综述，把 flow/diffusion 统一在三种几何（Wasserstein、信息几何、最优传输）与随机分析的语言下，覆盖图像、视频、蛋白质、分子、物理场与语言。适合作为本卷的数学地图。</p>
+<div class="tags"><span class="tag survey">综述</span><span class="tag new">2025+</span></div>
+</div></div><h2>Schrödinger 桥：熵正则最优传输的动态版</h2><p>两端约束下的最省能量随机过程，以及它在单细胞、Boltzmann 采样中的落地。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2611.24763.html">Elysium: Simulation-Free Unbalanced Schrödinger Bridges</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.24763" target="_blank" rel="noopener">arXiv:2611.24763</a></div>
+<p class="note">Elysium 做「无模拟的非平衡 Schrödinger 桥」：不模拟随机微分方程，直接用增长项处理细胞增殖/凋亡带来的质量变化，从单细胞快照重建动力学。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.41958.html">WASABI: Wasserstein Sampling via Bridge Interpolants</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.41958" target="_blank" rel="noopener">arXiv:2610.41958</a></div>
+<p class="note">WASABI 只给能量函数、不给样本，用桥插值训练扩散模型来采样 Boltzmann 分布；把「能量已知」这一物理先验变成训练信号，绕开正反向 KL 的模态坍缩。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.29476.html">Generative Modeling via Nonlinear Schrödinger Bridges and Branching Diffusions</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.29476" target="_blank" rel="noopener">arXiv:2610.29476</a></div>
+<p class="note">用平均场博弈的前向-后向 PDE 重新解释非线性 Schrödinger 系统，构造分支扩散式的生成框架；把「多粒子交互」纳入桥的表述。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.28623.html">Neural Schrödinger Bridge via Yasue Action with Applications to Generative Modeling</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.28623" target="_blank" rel="noopener">arXiv:2611.28623</a></div>
+<p class="note">以 Yasue 作用量的鞍点形式求解 Schrödinger 桥，学的是 ODE 的最优速度而不是随机控制量；在生成建模任务上验证了连续状态演化的可学性。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.20312.html">Soft-constrained Schrödinger bridge for generative AI: numerical algorithms and approximation guarantees</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.20312" target="_blank" rel="noopener">arXiv:2611.20312</a></div>
+<p class="note">把终端分布约束松弛成罚项，得到无约束的 McKean–Vlasov 随机控制问题，并给出数值算法与近似保证。软约束桥在目标分布只能近似满足时更稳健。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>Wasserstein 梯度流与一步生成</h2><p>把迭代 refinement 搬进训练、把采样压成一次前向；欧氏、流形、离散、量子四个版本。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2610.04454.html">One-Step Generation via Riemannian Wasserstein Gradient Flows</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.04454" target="_blank" rel="noopener">arXiv:2610.04454</a></div>
+<p class="note">把 drifting model / Wasserstein 梯度流从欧氏空间搬到黎曼流形，训练时完成迭代 refinement、推理一步出样本；解决了流形数据上粒子无法均匀移动的问题。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.01355.html">Discrete Wasserstein Flows for One-Step Generative Modeling</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.01355" target="_blank" rel="noopener">arXiv:2610.01355</a></div>
+<p class="note">在有限状态空间上用离散 Wasserstein 几何定义相对 KL 的梯度流，通过马尔可夫跳转在粒子层实现，并摊销成一步生成器。是「离散扩散 + 一步生成」的理论接口。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2609.39271.html">RW-Flow: One-Step Generation on Compact Manifolds via Wasserstein Gradient Flows</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.39271" target="_blank" rel="noopener">arXiv:2609.39271</a></div>
+<p class="note">RW-Flow 在紧流形上用 Wasserstein 梯度流做一步生成，面向地震位置、分子扭转角等流形值数据；把「流形上的概率运输」从理论推到可用算法。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.37522.html">Quantum measure transport for universal sampling and generative artificial intelligence</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.37522" target="_blank" rel="noopener">arXiv:2611.37522</a></div>
+<p class="note">讨论量子计算机上的测度传输：用量子态制备实现从简单参考分布到目标分布的映射，并论证其在采样与生成上的潜在优势。属于生成模型与量子算法的交叉。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.16275.html">A Survey of Flow Matching in Reinforcement Learning</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.16275" target="_blank" rel="noopener">arXiv:2610.16275</a></div>
+<p class="note">综述 flow matching 在强化学习中的用法：把策略参数化为确定性概率运输，替代随机去噪链，兼顾多模态动作分布与 ODE 采样效率。连接本卷与卷二的世界模型/VLA 域。</p>
+<div class="tags"><span class="tag survey">综述</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>密度估计（CIFAR-10 / ImageNet 32×32）</td><td>VDM 一脉用 bits/dim 衡量似然；是检验「扩散是不是好密度模型」的标准口径。</td></tr><tr><td>采样质量（FID / KID）</td><td>Score SDE、EDM 一脉的标准指标；理论论文也常用 2-Wasserstein 距离做分布层面的断言。</td></tr><tr><td>低维/流形合成分布</td><td>理论工作常用螺旋、环面、高斯混合等可控分布验证收敛界与几何假设。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/1907.05600.html">Generative Modeling by Estimating Gradients of the Data Distribution</a>、<a href="../paper/2011.13456.html">Score-Based Generative Modeling through Stochastic Differential Equations</a>、<a href="../paper/2107.00630.html">Variational Diffusion Models</a></li><li><strong>进阶</strong>：<a href="../paper/2611.12107.html">Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey</a>、<a href="../paper/2609.38918.html">Flow Matching under Noisy Latent Structure: Beyond Exact Low-Dimensional Support</a>、<a href="../paper/2609.34613.html">Probabilistic Geodesic Flow Matching on Location-Scale Families</a>、<a href="../paper/2611.18542.html">Elliptic Sampling: Optimal Interpolant Schedules for Gaussians and Beyond</a></li><li><strong>前沿</strong>：<a href="../paper/2611.24763.html">Elysium: Simulation-Free Unbalanced Schrödinger Bridges</a>、<a href="../paper/2610.29476.html">Generative Modeling via Nonlinear Schrödinger Bridges and Branching Diffusions</a>、<a href="../paper/2611.28623.html">Neural Schrödinger Bridge via Yasue Action with Applications to Generative Modeling</a>、<a href="../paper/2610.04454.html">One-Step Generation via Riemannian Wasserstein Gradient Flows</a>、<a href="../paper/2610.01355.html">Discrete Wasserstein Flows for One-Step Generative Modeling</a></li></ul><h2>趋势判断</h2><p>统一表述仍在收敛：得分、插值、桥、梯度流四套语言各自有社区，2026 年的综述开始尝试合并，但「哪个几何是本质的」尚无定论。</p>
+<p>一步生成的理论保证还很薄：Wasserstein 梯度流版本给出了渐近结论，但有限步、有限样本的界仍缺失。</p>
+<p>带结构的数据（流形、离散、量子）是下一个战场：现有理论大多假设欧氏空间与非退化噪声。</p>
+<p>理论论文的评测口径不统一：FID、似然、Wasserstein 距离各说各话，跨论文比较困难。</p></div><div class="pager"><span></span><a href="A2.html">A2 流/扩散方法与蒸馏 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

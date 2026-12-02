@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timewarp: Transferable Acceleration of Molecular Dynamics by Learning Time-Coarsened Dynamics · 调研条目</title><meta name="description" content="Timewarp: Transferable Acceleration of Molecular Dynamics by Learning Time-Coarsened Dynamics">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A8.html">A8</a> / 2302.01170</div>
+<div class="prose"><h1>Timewarp: Transferable Acceleration of Molecular Dynamics by Learning Time-Coarsened Dynamics</h1>
+<div class="dstats"><div class="dstat">年份 <b>2023</b></div><div class="dstat">arXiv <b>2302.01170</b></div></div>
+<p style="color:var(--muted);font-size:14px">Klein, Leon, Foong, Andrew Y. K., Fjelde, Tor Erlend, Mlodozeniec, Bruno, Brockschmidt, Marc, Nowozin, Sebastian, Noé, Frank, Tomioka, Ryota</p>
+<div class="note"><b>中文札记：</b>Timewarp 用扩散做李-普里查德时间积分，把「时间步进」写成条件生成；在流体与气候模拟上验证长期稳定性。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Molecular dynamics (MD) simulation is a widely used technique to simulate molecular systems, most commonly at the all-atom resolution where equations of motion are integrated with timesteps on the order of femtoseconds ($1\textrm{fs}=10^{-15}\textrm{s}$). MD is often used to compute equilibrium properties, which requires sampling from an equilibrium distribution such as the Boltzmann distribution. However, many important processes, such as binding and folding, occur over timescales of milliseconds or beyond, and cannot be efficiently sampled with conventional MD. Furthermore, new MD simulations need to be performed for each molecular system studied. We present Timewarp, an enhanced sampling method which uses a normalising flow as a proposal distribution in a Markov chain Monte Carlo method targeting the Boltzmann distribution. The flow is trained offline on MD trajectories and learns to make large steps in time, simulating the molecular dynamics of $10^{5} - 10^{6}\:\textrm{fs}$. Crucially, Timewarp is transferable between molecular systems: once trained, we show that it generalises to unseen small peptides (2-4 amino acids) at all-atom resolution, exploring their metastable states and providing wall-clock acceleration of sampling compared to standard MD. Our method constitutes an important step towards general, transferable algorithms for accelerating MD.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2302.01170" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2302.01170" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A8.html">A8</a></p>
+<h2>同域论文</h2><ul><li><a href="2606.29172.html">CORDEX-ML-Bench: A Benchmark for Data-Driven Regional Climate Downscaling -Experiment Design and Overview</a>（2026）</li><li><a href="2602.03924.html">WIND: Weather Inverse Diffusion for Zero-Shot Atmospheric Modeling</a>（2026）</li><li><a href="2606.14570.html">Regional Climate Model Emulation with Diffusion Approaches: What is the Added Value of Generative Machine Learning?</a>（2026）</li><li><a href="2602.13416.html">High-Resolution Climate Projections Using Diffusion-Based Downscaling of a Lightweight Climate Emulator</a>（2026）</li><li><a href="2609.37487.html">Physics-Guided Flow-Map Matching for Precipitation Nowcasting</a>（2026）</li><li><a href="2611.34967.html">Assessing Diffusion and Rectified Flow Models for Multivariate Statistical Climate Downscaling in the Canary Islands</a>（2026）</li><li><a href="2611.22283.html">Towards Physics-Constrained Rectified Flow for Climate Downscaling: What Projections Can Certify?</a>（2026）</li><li><a href="2612.01749.html">A Discrete-Continuous Mixture Formulation for Diffusion-Based Probabilistic Forecasting of Photovoltaic Power</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

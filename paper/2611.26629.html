@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posterior Matching Distillation · 调研条目</title><meta name="description" content="Posterior Matching Distillation">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/T3.html">T3</a> / 2611.26629</div>
+<div class="prose"><h1>Posterior Matching Distillation</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.26629</b></div></div>
+<p style="color:var(--muted);font-size:14px">Hidir Yesiltepe, Julius Berner, Arash Vahdat, Pinar Yanardag</p>
+<div class="note"><b>中文札记：</b>Posterior Matching Distillation 匹配后验而非边际分布：在给定条件下对齐学生的后验，缓解多模态条件的模式塌缩。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Diffusion distillation accelerates image and video generation by compressing a pretrained teacher&#x27;s iterative sampling process into a few network evaluations. Distribution-based methods achieve this by matching the student&#x27;s output distribution to the teacher&#x27;s. This matching is often driven by reverse-KL objectives, whose mode-seeking bias favors dominant teacher modes at the expense of diversity across samples. We introduce Posterior Matching Distillation (PMD), a new member of the distribution-based distillation family that combines mode-covering posterior sampling with any-step generation. At zero population loss, PMD recovers the teacher&#x27;s full posterior of clean images at each trained noise level. Its stochastic student supports any-step sampling budgets within the trained timestep grid without further training. To learn these posteriors, PMD matches exponentially reweighted averages of student samples conditioned on a fixed noisy state to corresponding teacher posterior means. Under Gaussian corruption, exponentially tilted posterior mean is a single teacher evaluation at a shifted input. We prove that, matching tilted means over an open neighborhood uniquely identifies the full posterior. PMD thus supervises the entire conditional distribution through a family of mean constraints, without any auxiliary student-score network. Experiments on SDXL and FLUX.2 [klein] 4B demonstrate that PMD achieves the best FID among 4-step methods on both models, while maintaining competitive or leading performance across prompt-alignment and perceptual-quality metrics.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.26629" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.26629" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/T3.html">T3</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.03895.html">LLaVA-Mini: Efficient Image and Video Large Multimodal Models with One Vision Token</a>（2025）</li><li><a href="2606.11155.html">Mean Flow Distillation: Robust and Stable Distillation for Flow Matching Models</a>（2026）</li><li><a href="2509.15704.html">Pyramid Token Pruning for High-Resolution Large Vision-Language Models via Region, Token, and Instruction-Guided Importance</a>（2025）</li><li><a href="2511.13019.html">MeanFlow Transformers with Representation Autoencoders</a>（2025）</li><li><a href="2601.01513.html">FastV-RAG: Towards Fast and Fine-Grained Video QA with Retrieval-Augmented Generation</a>（2026）</li><li><a href="2610.39889.html">sDMD: Sinkhorn Distribution Matching Distillation</a>（2026）</li><li><a href="2412.04467.html">VisionZip: Longer is Better but Not Necessary in Vision Language Models</a>（2026）</li><li><a href="2610.37503.html">ALADDIN: Adversarial Latent Diffusion Distillation for One-Step Identity Swapping</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

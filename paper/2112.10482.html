@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScanQA: 3D Question Answering for Spatial Scene Understanding · 调研条目</title><meta name="description" content="ScanQA: 3D Question Answering for Spatial Scene Understanding">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/B6.html">B6</a> / 2112.10482</div>
+<div class="prose"><h1>ScanQA: 3D Question Answering for Spatial Scene Understanding</h1>
+<div class="dstats"><div class="dstat">年份 <b>2022</b></div><div class="dstat">arXiv <b>2112.10482</b></div></div>
+<p style="color:var(--muted);font-size:14px">Daichi Azuma, Taiki Miyanishi, Shuhei Kurita, Motoaki Kawanabe</p>
+<div class="note"><b>中文札记：</b>ScanQA 是最早的 3D 场景问答基准：给定扫描点云与问题，要求模型定位物体并回答；把「语言 grounding」扩展到三维空间。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">We propose a new 3D spatial understanding task of 3D Question Answering (3D-QA). In the 3D-QA task, models receive visual information from the entire 3D scene of the rich RGB-D indoor scan and answer the given textual questions about the 3D scene. Unlike the 2D-question answering of VQA, the conventional 2D-QA models suffer from problems with spatial understanding of object alignment and directions and fail the object identification from the textual questions in 3D-QA. We propose a baseline model for 3D-QA, named ScanQA model, where the model learns a fused descriptor from 3D object proposals and encoded sentence embeddings. This learned descriptor correlates the language expressions with the underlying geometric features of the 3D scan and facilitates the regression of 3D bounding boxes to determine described objects in textual questions and outputs correct answers. We collected human-edited question-answer pairs with free-form answers that are grounded to 3D objects in each 3D scene. Our new ScanQA dataset contains over 40K question-answer pairs from the 800 indoor scenes drawn from the ScanNet dataset. To the best of our knowledge, the proposed 3D-QA task is the first large-scale effort to perform object-grounded question-answering in 3D environments.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2112.10482" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2112.10482" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/B6.html">B6</a></p>
+<h2>同域论文</h2><ul><li><a href="2503.11651.html">VGGT: Visual Geometry Grounded Transformer</a>（2025）</li><li><a href="2505.10565.html">Depth Anything with Any Prior</a>（2025）</li><li><a href="2611.35307.html">MeRM: Large Mesh Reconstruction Model via Neural Geometry Tokens</a>（2026）</li><li><a href="2612.01792.html">TransLayers: Video Layered Depth Recovery in Transparent Scenes</a>（2026）</li><li><a href="2612.02447.html">SpatialPaw: Delegating Spatial Reasoning for Fast, Lightweight Training-Free Agents</a>（2026）</li><li><a href="2612.01507.html">SPIRE: Spatially-grounded Progressive Injection with Reciprocal Exchange for Medical Reasoning Segmentation</a>（2026）</li><li><a href="2612.00948.html">Humans in Space: Benchmarking Dynamic Human-Grounded Spatial Reasoning</a>（2026）</li><li><a href="2612.00896.html">Recognition Gains, Compositional Gaps: Rethinking Spatial Reasoning in Vision-Language Models</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

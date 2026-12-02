@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SERA: Coupling Representative Selection and Budget Allocation for Video Token Compression · 调研条目</title><meta name="description" content="SERA: Coupling Representative Selection and Budget Allocation for Video Token Compression">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/B4.html">B4</a> / 2612.01812</div>
+<div class="prose"><h1>SERA: Coupling Representative Selection and Budget Allocation for Video Token Compression</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2612.01812</b></div></div>
+<p style="color:var(--muted);font-size:14px">Yangjian Chen, Yiting Wang, Libin Ma, Baokun Pan, Xing Gao</p>
+<div class="note"><b>中文札记：</b>SERA 把「代表选择」与「预算分配」耦合：不同片段的信息密度不同，统一预算会浪费或不足；用显式建模联合优化。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Video large language models have advanced video understanding, but redundant visual tokens limit their inference efficiency. Token compression methods often select representatives and allocate budgets using separate criteria, without explicitly accounting for how well the selected tokens preserve scene context and temporal changes. We introduce SERA (State--Event Representation and Allocation), a training-free framework that couples representative selection and budget allocation through a shared reconstruction criterion. For each candidate region, SERA selects a representative token by minimizing the larger of its normalized state and change-weighted event reconstruction errors. The resulting regional costs guide spatial partitioning and frame-level token allocation under a shared budget. Across eleven benchmarks spanning general, temporal, and long-video understanding, SERA achieves state-of-the-art mean accuracy in Qwen3-VL-8B comparisons at all seven evaluated retention rates ranging from 5% to 30%, with 32- and 64-frame inputs. With 32 input frames and only 5% of visual tokens retained, SERA preserves 90.5% of the uncompressed accuracy on average while maintaining competitive inference efficiency. The results on LLaVA-OneVision-7B, LLaVA-Video-7B, and the larger Qwen3.5-27B further demonstrate the effectiveness of SERA across model families and scales.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2612.01812" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2612.01812" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/B4.html">B4</a> <a class="tag" href="../dom/T3.html">T3</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.13826.html">Video-MMMU: Evaluating Knowledge Acquisition from Multi-Discipline Professional Videos</a>（2025）</li><li><a href="2501.03895.html">LLaVA-Mini: Efficient Image and Video Large Multimodal Models with One Vision Token</a>（2025）</li><li><a href="2606.11155.html">Mean Flow Distillation: Robust and Stable Distillation for Flow Matching Models</a>（2026）</li><li><a href="2509.15704.html">Pyramid Token Pruning for High-Resolution Large Vision-Language Models via Region, Token, and Instruction-Guided Importance</a>（2025）</li><li><a href="2511.13019.html">MeanFlow Transformers with Representation Autoencoders</a>（2025）</li><li><a href="2507.04909.html">HumanVideo-MME: Benchmarking MLLMs for Human-Centric Video Understanding</a>（2025）</li><li><a href="2601.01513.html">FastV-RAG: Towards Fast and Fine-Grained Video QA with Retrieval-Augmented Generation</a>（2026）</li><li><a href="2610.39889.html">sDMD: Sinkhorn Distribution Matching Distillation</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

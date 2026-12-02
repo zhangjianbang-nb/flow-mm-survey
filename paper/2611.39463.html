@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sampler Drift and Learning Error in Self-Distilled Masked Diffusion Language Models · 调研条目</title><meta name="description" content="Sampler Drift and Learning Error in Self-Distilled Masked Diffusion Language Models">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A6.html">A6</a> / 2611.39463</div>
+<div class="prose"><h1>Sampler Drift and Learning Error in Self-Distilled Masked Diffusion Language Models</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.39463</b></div></div>
+<p style="color:var(--muted);font-size:14px">Zhong Han</p>
+<div class="note"><b>中文札记：</b>证明掩码扩散的并行采样器即使在学习完美时也会漂移：并行独立采样不保持训练分布，误差随自蒸馏循环累积。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Masked diffusion language models decode several tokens per step, sampling them independently given the decoded context, and a growing set of methods trains them on their own outputs. Such a loop drifts even when learning is perfect, because a parallel sampler $S$ does not reproduce the distribution it samples from; a self-distilled model may be degraded by its sampler or by its training, and its outputs do not show which. We study one round as the map $q\mapsto\lambda p+(1-\lambda)S(q)$, with a fraction $\lambda$ of real data $p$, and give tools that tell the two sources apart. Under perfect learning, schedules that do not look at the state multiply each interaction among positions, near independence, by an explicit factor per round, and real data set the fixed point; far from independence, one round can make a rare event frequent; with $n$ tokens per step and an end-token probability that ignores content, a round lowers the probability of no end token before a block end at most to its $n$-th power, a speed limit. In small models with exact conditionals, neighbouring dependence follows the map under such schedules and keeps drifting under deterministic confidence rules, where the map stops. In four rounds of self-distilling LLaDA-8B and Dream-7B with random remasking, the mean position of the first end token moves from $199.4$ to $47.0$ and from $169.6$ to $52.9$ while text continues after it; in the first round of both models, learning error moves it about as far as the trained model&#x27;s parallel step, which stays within the speed limit; LLaDA&#x27;s round exceeds the limit through learning error. With low-confidence remasking, the rule used in practice, answers grow more alike and, unless filtered, accuracy falls.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.39463" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.39463" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A6.html">A6</a></p>
+<h2>同域论文</h2><ul><li><a href="2508.15487.html">Dream 7B: Diffusion Large Language Models</a>（2025）</li><li><a href="2505.19223.html">LLaDA 1.5: Variance-Reduced Preference Optimization for Large Language Diffusion Models</a>（2025）</li><li><a href="2506.17298.html">Mercury: Ultra-Fast Language Models Based on Diffusion</a>（2025）</li><li><a href="2505.16933.html">LLaDA-V: Large Language Diffusion Models with Visual Instruction Tuning</a>（2025）</li><li><a href="2602.01326.html">DreamOn: Diffusion Language Models For Code Infilling Beyond Fixed-size Canvas</a>（2026）</li><li><a href="2611.28640.html">Mitigating Backdoors in Masked Diffusion Language Models</a>（2026）</li><li><a href="2603.19360.html">Warm-Start Flow Matching for Guaranteed Fast Text/Image Generation</a>（2026）</li><li><a href="2607.21427.html">Context-weighted Discrete Flow Matching</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

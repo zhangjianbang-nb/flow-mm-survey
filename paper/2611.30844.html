@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers · 调研条目</title><meta name="description" content="DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A3.html">A3</a> / 2611.30844</div>
+<div class="prose"><h1>DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.30844</b></div></div>
+<p style="color:var(--muted);font-size:14px">Lernie Li, Yuanliu Liu, Pengfei Xiong, Wei Zhang</p>
+<div class="note"><b>中文札记：</b>DyLoMo-DiT 用动态循环的 MoE 结构扩参数容量而不显著扩每 token 算力，缓解 DiT 规模化中的参数存储与推理成本问题。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Diffusion Transformers (DiTs) scale model capacity by increasing both parameter count and computation. Mixture-of-Experts (MoE) variants expand parameter capacity while keeping per-token computation roughly fixed, but still require substantial parameter storage. In this paper, we propose Dynamic Looped MoE DiT (DyLoMo-DiT), which reuses parameters rather than adding them: a weight-shared loop repeatedly applies the middle layers, while sparse experts allocate parameter capacity across tokens. This design deepens the network without adding parameters, freeing the parameter budget for other uses, such as more experts or more distinct layers. It also allocates compute dynamically, varying the number of passes across noise levels. Experiments show that DyLoMo-DiT makes more effective use of parameter and compute budgets, with further gains from assigning more passes to low-noise steps. On ImageNet $256\times256$, DyLoMo-DiT reduces FID by 11-24% relative to DiT and 36-56% relative to DiT-MoE at matched parameter and compute budgets. For text-to-image generation, a scaled DyLoMo-DiT achieves a higher GenEval score than FLUX.1 (0.714 vs. 0.673), with less than one tenth of its active parameters (1.05B vs. 12B).</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.30844" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.30844" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A3.html">A3</a></p>
+<h2>同域论文</h2><ul><li><a href="2508.02324.html">Qwen-Image Technical Report</a>（2025）</li><li><a href="2509.23951.html">HunyuanImage 3.0 Technical Report</a>（2025）</li><li><a href="2410.08184.html">Scaling Laws For Diffusion Transformers</a>（2026）</li><li><a href="2611.40678.html">EnLA: Enriching Linear Attention for Diffusion Transformers</a>（2026）</li><li><a href="2611.38712.html">SPECTRA: Source-Preserving Editing with Cross-Scale Transform and Representation Adaptation</a>（2026）</li><li><a href="2611.34929.html">High-Fidelity Image Matting with Pixel-Space Diffusion Transformers</a>（2026）</li><li><a href="2611.32793.html">Back to Raw Motion: Latent-Free Diffusion Transformers for Text-to-Motion and Exact Conditional Generation</a>（2026）</li><li><a href="2611.29436.html">Seeing Through Preferences: Recovering Hidden Local Preference Neighborhoods for Text-to-Image Alignment</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

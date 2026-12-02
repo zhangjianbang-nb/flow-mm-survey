@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A6 文本流匹配与扩散语言模型 · Flow/Diffusion 调研</title><meta name="description" content="当「生成」发生在离散 token 上：掩码扩散、离散流匹配与 textflow 的方向之争">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="on">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷一</h4><a href="A1.html" class=""><span class="num">A1</span>数学与理论基础</a><a href="A2.html" class=""><span class="num">A2</span>流/扩散方法与蒸馏</a><a href="A3.html" class=""><span class="num">A3</span>图像生成与扩散 Transformer</a><a href="A4.html" class=""><span class="num">A4</span>视频生成与世界模型</a><a href="A5.html" class=""><span class="num">A5</span>语音、音频与音视频联合生成</a><a href="A6.html" class="on"><span class="num">A6</span>文本流匹配与扩散语言模型</a><a href="A7.html" class=""><span class="num">A7</span>分子、蛋白与材料生成</a><a href="A8.html" class=""><span class="num">A8</span>天气、气候与物理仿真</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol1.html">卷一</a> / A6</div>
+<div class="prose"><h1>文本流匹配与扩散语言模型</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Text Flow Matching and Diffusion Language Models</div>
+<p style="color:var(--muted);font-size:17px">当「生成」发生在离散 token 上：掩码扩散、离散流匹配与 textflow 的方向之争</p>
+<div class="dstats"><div class="dstat">论文 <b>32</b></div><div class="dstat">年份 <b>2022–2026</b></div><div class="dstat">2025+ <b>28</b></div><div class="dstat">冷热 <b>2026 年的争议焦点：并行采样会不会改变分布（sampler drift）、推理调度该不该按任务自适应、以及离散流匹配能否在规模上追平自回归。</b></div></div><p>语言是离散的，扩散是连续的——把两者接起来，是过去三年最活跃的方向之一。2022 年 Diffusion-LM 用高斯扩散建模连续词嵌入，再用舍入步骤还原 token；它证明了「非自回归生成」可行，但连续-离散的鸿沟始终存在。</p>
+<p>2023–2024 年，离散扩散走向成熟。SEDD 用「得分熵」估计离散分布的比率，MDLM 把掩码扩散化简成极简的训练目标（只预测被掩码的 token），Discrete Flow Matching 则把流匹配的连续性方程搬到 CTMC 上，用速率矩阵代替速度场。这三篇确立了「离散扩散/流」的基本语言。</p>
+<p>2025 年是大规模扩散 LLM 的爆发年：LLaDA 用 8B 参数验证了掩码扩散可以做到与 LLaMA 级自回归可比的质量；LLaDA-V 把它扩展到视觉指令微调；Dream 7B 用扩散做任意顺序生成；Mercury 用扩散做超高速推理；LLaDA 1.5 则引入方差缩减的偏好优化。</p>
+<p>Textflow（文本流匹配）是这条线上更「物理」的一支：不预设掩码过程，而是在离散状态空间上直接指定从噪声分布到数据分布的速率矩阵，训练目标与连续流匹配同构。2026 年的 Context-weighted Discrete Flow Matching 指出标准因子化目标会让「好预测的 token」与「高熵 token」混在一起，提出按上下文难度加权。</p>
+<p>2026 年的研究开始正视「并行采样的代价」：Sampler Drift and Learning Error 证明即使学习完美，并行采样器也不会复现训练分布，误差会随步数累积；SpecCTMC 用精确的 CTMC 推测采样来消除这种近似；Open CDLM 则提供统一基准，指出似然评估与生成分布评估必须同时做。</p>
+<p>还有两条值得注意的支线：Logical Equivariance 研究「改写问题但不改答案」时模型行为是否稳定，发现平均准确率几乎不变但个体样本会翻转；Adaptive Inference Schedules 主张推理调度应按任务、模型、采样器自适应，而不是一套 schedule 用到底。</p>
+<p>读这一域要分清三种「流」：连续扩散（Diffusion-LM）、掩码扩散（MDLM/LLaDA）、离散流匹配（DFM/textflow）。它们共享「任意顺序生成」的直觉，但训练目标、采样器与理论保证各不相同。</p><div class="formula">$$\partial_t p_t(x)=\sum_{y\neq x}\Big[p_t(y)\,u_t(y,x)-p_t(x)\,u_t(x,y)\Big]$$<div class="cap">离散空间的连续性方程（CTMC 主方程）：p_t 是 token 分布，u_t(x,y) 是从 x 跳到 y 的速率。离散流匹配学的就是速率矩阵；掩码扩散是它的一个特例（只允许 mask→token 的跳转）。</div></div><h2>扩散语言模型的起点</h2><p>连续嵌入扩散、得分熵离散扩散、极简掩码目标、离散流匹配框架。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2205.14217.html">Diffusion-LM Improves Controllable Text Generation</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2205.14217" target="_blank" rel="noopener">arXiv:2205.14217</a></div>
+<p class="note">Diffusion-LM 在连续词嵌入空间做高斯扩散，再用舍入步骤还原 token；支持细粒度控制（句法树、长度、情感），是「非自回归文本生成」的开篇。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2310.16834.html">Discrete Diffusion Modeling by Estimating the Ratios of the Data Distribution</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2310.16834" target="_blank" rel="noopener">arXiv:2310.16834</a></div>
+<p class="note">SEDD 用得分熵（score entropy）估计离散分布的比率，把连续得分匹配的思想严格搬到离散状态空间；训练目标比变分下界更稳定。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2406.07524.html">Simple and Effective Masked Diffusion Language Models</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2406.07524" target="_blank" rel="noopener">arXiv:2406.07524</a></div>
+<p class="note">MDLM 把掩码扩散化简成「只预测被掩码 token」的极简目标，去掉辅助损失与复杂调度，证明简单配方也能达到强质量。是后续 LLaDA 一脉的训练基础。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2407.15595.html">Discrete Flow Matching</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2407.15595" target="_blank" rel="noopener">arXiv:2407.15595</a></div>
+<p class="note">Discrete Flow Matching 在 CTMC 上定义概率路径与速率矩阵，把连续流匹配的框架完整搬到离散空间；textflow 方向的理论底座。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div></div><h2>大规模扩散 LLM</h2><p>8B 级掩码扩散、视觉指令微调、任意顺序生成、超高速推理、偏好优化。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2502.09992.html">Large Language Diffusion Models</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2502.09992" target="_blank" rel="noopener">arXiv:2502.09992</a></div>
+<p class="note">LLaDA 用 8B 参数从零训练掩码扩散语言模型，在多项基准上与 LLaMA 级自回归可比；首次证明离散扩散可以规模化。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2505.16933.html">LLaDA-V: Large Language Diffusion Models with Visual Instruction Tuning</a></div>
+<div class="meta"><span class="yr">2025</span> <span>Computer Vision and Pattern Recognition</span> <span>引用 189</span> <a href="https://arxiv.org/abs/2505.16933" target="_blank" rel="noopener">arXiv:2505.16933</a></div>
+<p class="note">LLaDA-V 把 LLaDA 扩展到视觉指令微调：视觉 token 与文本 token 一起做掩码扩散，验证多模态扩散 LLM 的可行性。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2508.15487.html">Dream 7B: Diffusion Large Language Models</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 642</span> <a href="https://arxiv.org/abs/2508.15487" target="_blank" rel="noopener">arXiv:2508.15487</a></div>
+<p class="note">Dream 7B 用扩散做任意顺序生成，强调「全局规划再落笔」的能力；在代码、数学等需要长程结构的任务上展示优势。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2506.17298.html">Mercury: Ultra-Fast Language Models Based on Diffusion</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 274</span> <a href="https://arxiv.org/abs/2506.17298" target="_blank" rel="noopener">arXiv:2506.17298</a></div>
+<p class="note">Mercury 用扩散做超高速语言模型推理，在商用 GPU 上把吞吐推到自回归的数倍；是「扩散 LLM 商业化」的代表。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2505.19223.html">LLaDA 1.5: Variance-Reduced Preference Optimization for Large Language Diffusion Models</a></div>
+<div class="meta"><span class="yr">2025</span> <span>Annual Meeting of the Association for Computational Linguistics</span> <span>引用 327</span> <a href="https://arxiv.org/abs/2505.19223" target="_blank" rel="noopener">arXiv:2505.19223</a></div>
+<p class="note">LLaDA 1.5 引入方差缩减的偏好优化（VRPO），把 RLHF 式对齐搬到扩散 LLM；解决掩码扩散中策略梯度方差过大的问题。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div></div><h2>Textflow：离散流匹配的进展</h2><p>热启动流匹配、上下文加权目标、自回归转扩散、层次化掩码扩散。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2603.19360.html">Warm-Start Flow Matching for Guaranteed Fast Text/Image Generation</a></div>
+<div class="meta"><span class="yr">2026</span> <span>arXiv.org</span> <a href="https://arxiv.org/abs/2603.19360" target="_blank" rel="noopener">arXiv:2603.19360</a></div>
+<p class="note">Warm-Start Flow Matching 用「热启动」初始化概率路径，减少文本/图像生成所需的采样步数，并给出快速生成的保证。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2607.21427.html">Context-weighted Discrete Flow Matching</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2607.21427" target="_blank" rel="noopener">arXiv:2607.21427</a></div>
+<p class="note">Context-weighted Discrete Flow Matching 指出标准因子化目标把「可预测 token」与「高熵 token」混在一起，提出按上下文难度加权的训练目标。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.33919.html">DiCALM: Converting Autoregressive Convolution-Attention Language Models into Discrete Diffusion Language Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.33919" target="_blank" rel="noopener">arXiv:2611.33919</a></div>
+<p class="note">DiCALM 把卷积-注意力混合架构（LFM2 系）转成离散扩散 LM，填补「高效混合架构如何做扩散」的空白。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.37093.html">Bidirectional Across Items, Sequential Within IDs: Hierarchy-Preserving Masked Discrete Diffusion for Generative Recommendation</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.37093" target="_blank" rel="noopener">arXiv:2611.37093</a></div>
+<p class="note">面向生成式推荐：层次化语义 ID 需要「跨 item 双向、item 内顺序」的分解，作者提出保层次的掩码离散扩散。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>2026 推理、评测与理论</h2><p>变长代码填充、统一基准、自适应调度、采样漂移、逻辑等变性、精确推测采样。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2602.01326.html">DreamOn: Diffusion Language Models For Code Infilling Beyond Fixed-size Canvas</a></div>
+<div class="meta"><span class="yr">2026</span> <span>International Conference on Learning Representations</span> <span>引用 48</span> <a href="https://arxiv.org/abs/2602.01326" target="_blank" rel="noopener">arXiv:2602.01326</a></div>
+<p class="note">DreamOn 让扩散 LM 做变长代码填充，突破「固定长度掩码画布」的限制；对 IDE 场景的任意位置补全更实用。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.27536.html">Open CDLM: A Benchmark and Library for Continuous Diffusion Language Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.27536" target="_blank" rel="noopener">arXiv:2611.27536</a></div>
+<p class="note">Open CDLM 是连续扩散语言模型的统一基准与库，指出「只报变分上界」不够，必须同时评估生成文本的分布质量。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.25895.html">One Schedule Does Not Fit All: Adaptive Inference Schedules for Diffusion Language Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.25895" target="_blank" rel="noopener">arXiv:2611.25895</a></div>
+<p class="note">TCDA 主张推理调度应按任务/模型/采样器自适应，并给出带误差保证的部署规则；挑战「一套 schedule 用到底」的惯例。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.39463.html">Sampler Drift and Learning Error in Self-Distilled Masked Diffusion Language Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.39463" target="_blank" rel="noopener">arXiv:2611.39463</a></div>
+<p class="note">证明掩码扩散的并行采样器即使在学习完美时也会漂移：并行独立采样不保持训练分布，误差随自蒸馏循环累积。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.39068.html">Logical Equivariance in Diffusion Language Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.39068" target="_blank" rel="noopener">arXiv:2611.39068</a></div>
+<p class="note">研究扩散 LM 的逻辑等变性：改写问题但不改答案时，平均准确率几乎不变，个体样本却会翻转；用配对评估揭示这种不稳定性。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.08362.html">SpecCTMC: Exact Speculative Simulation of Diffusion Language Model Continuous-Time Markov Chains</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.08362" target="_blank" rel="noopener">arXiv:2611.08362</a></div>
+<p class="note">SpecCTMC 用精确的连续时间马尔可夫链推测采样，消除并行采样的分布偏差，同时保持多 token 并行的速度。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>GSM8K / MATH / HumanEval</td><td>扩散 LLM 的推理与代码能力基准，LLaDA、Dream、Mercury 均报告。</td></tr><tr><td>MMLU / ARC / HellaSwag</td><td>通用语言理解基准，用于与自回归基线对比。</td></tr><tr><td>生成分布评估（Open CDLM）</td><td>除似然外，还需评估生成文本的多样性、重复率与分布距离。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/2205.14217.html">Diffusion-LM Improves Controllable Text Generation</a>、<a href="../paper/2406.07524.html">Simple and Effective Masked Diffusion Language Models</a>、<a href="../paper/2407.15595.html">Discrete Flow Matching</a></li><li><strong>进阶</strong>：<a href="../paper/2502.09992.html">Large Language Diffusion Models</a>、<a href="../paper/2508.15487.html">Dream 7B: Diffusion Large Language Models</a>、<a href="../paper/2506.17298.html">Mercury: Ultra-Fast Language Models Based on Diffusion</a></li><li><strong>前沿</strong>：<a href="../paper/2611.39463.html">Sampler Drift and Learning Error in Self-Distilled Masked Diffusion Language Models</a>、<a href="../paper/2611.25895.html">One Schedule Does Not Fit All: Adaptive Inference Schedules for Diffusion Language Models</a>、<a href="../paper/2611.27536.html">Open CDLM: A Benchmark and Library for Continuous Diffusion Language Models</a></li></ul><h2>趋势判断</h2><p>textflow 与掩码扩散的关系仍未统一：两者都能写成 CTMC，但「哪种速率矩阵更好训练」缺乏系统比较。</p>
+<p>并行采样的分布偏差是结构性难题：SpecCTMC 给出精确解但代价高，近似方法的误差界仍缺。</p>
+<p>规模上限未知：目前最大扩散 LLM 约 8B–100B 级，与自回归的万亿级仍有差距。</p>
+<p>评测口径分裂：似然、生成质量、推理速度三套指标很少同时报告，跨论文比较困难。</p></div><div class="pager"><a href="A5.html">← A5 语音、音频与音视频联合生成</a><a href="A7.html">A7 分子、蛋白与材料生成 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

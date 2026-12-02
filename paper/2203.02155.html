@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training language models to follow instructions with human feedback · 调研条目</title><meta name="description" content="Training language models to follow instructions with human feedback">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/T2.html">T2</a> / 2203.02155</div>
+<div class="prose"><h1>Training language models to follow instructions with human feedback</h1>
+<div class="dstats"><div class="dstat">年份 <b>2022</b></div><div class="dstat">arXiv <b>2203.02155</b></div></div>
+<p style="color:var(--muted);font-size:14px">Ouyang, Long, Wu, Jeff, Jiang, Xu, Almeida, Diogo, Wainwright, Carroll L., Mishkin, Pamela, Zhang, Chong, Agarwal, Sandhini</p>
+<div class="note"><b>中文札记：</b>InstructGPT 把 RLHF 工程化为 SFT → 奖励模型 → PPO 三段式，让语言模型学会遵循指令；是 ChatGPT 对齐范式的直接来源。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Making language models bigger does not inherently make them better at following a user&#x27;s intent. For example, large language models can generate outputs that are untruthful, toxic, or simply not helpful to the user. In other words, these models are not aligned with their users. In this paper, we show an avenue for aligning language models with user intent on a wide range of tasks by fine-tuning with human feedback. Starting with a set of labeler-written prompts and prompts submitted through the OpenAI API, we collect a dataset of labeler demonstrations of the desired model behavior, which we use to fine-tune GPT-3 using supervised learning. We then collect a dataset of rankings of model outputs, which we use to further fine-tune this supervised model using reinforcement learning from human feedback. We call the resulting models InstructGPT. In human evaluations on our prompt distribution, outputs from the 1.3B parameter InstructGPT model are preferred to outputs from the 175B GPT-3, despite having 100x fewer parameters. Moreover, InstructGPT models show improvements in truthfulness and reductions in toxic output generation while having minimal performance regressions on public NLP datasets. Even though InstructGPT still makes simple mistakes, our results show that fine-tuning with human feedback is a promising direction for aligning language models with human intent.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2203.02155" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/T2.html">T2</a></p>
+<h2>同域论文</h2><ul><li><a href="2503.12937.html">R1-VL: Learning to Reason with Multimodal Large Language Models via Step-Wise Group Relative Policy Optimization</a>（2025）</li><li><a href="2502.10391.html">MM-RLHF: The Next Step Forward in Multimodal LLM Alignment</a>（2025）</li><li><a href="2604.13602.html">Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges</a>（2026）</li><li><a href="2511.17889.html">MobileVLA-R1: Reinforcing Vision-Language-Action for Mobile Robots</a>（2025）</li><li><a href="2605.08354.html">Auto-Rubric as Reward: From Implicit Preferences to Explicit Multimodal Generative Criteria</a>（2026）</li><li><a href="2602.00846.html">Omni-RRM: Advancing Omni Reward Modeling via Automatic Rubric-Grounded Preference Synthesis</a>（2026）</li><li><a href="2512.13240.html">Reflective Preference Optimization (RPO): Enhancing On-Policy Alignment via Hint-Guided Reflection</a>（2025）</li><li><a href="2511.00509.html">Reimagining Safety Alignment with An Image</a>（2025）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

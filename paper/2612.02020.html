@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Action Models Are Strong Semi-Supervised Imitation Learners · 调研条目</title><meta name="description" content="World Action Models Are Strong Semi-Supervised Imitation Learners">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/B8.html">B8</a> / 2612.02020</div>
+<div class="prose"><h1>World Action Models Are Strong Semi-Supervised Imitation Learners</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2612.02020</b></div></div>
+<p style="color:var(--muted);font-size:14px">Jiachen Jiang, Zheda Mai, Huminhao Zhu, Yifei Yao, Zhihui Zhu</p>
+<div class="note"><b>中文札记：</b>证明 world-action model 是强半监督模仿学习器：用无动作视频学习动力学、用少量带动作演示学习控制，降低遥操作数据成本。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">World action models (WAMs) jointly predict future video and robot actions, but post-training them relies on costly teleoperated actions for every demonstration. Semi-supervised imitation learning (SSIL) instead learns from a small set of video-action demonstrations and a much larger set of video-only demonstrations of the same tasks. We show on two simulated benchmarks that a WAM post-trained in this setting matches one post-trained with all actions, whereas the small video-action set alone falls far behind. Unlike earlier SSIL methods, the WAM needs no inferred actions. To understand the mechanism, we design probes and causal tests and find that the two parts of the policy need different amounts of data to generalize. Future prediction maps the current frame to an imagined future and needs many videos, which many video-only demonstrations supply. The action readout maps this future to actions and needs only a few video-action demonstrations. This suggests a collection rule: for a new condition, record video-only demonstrations first and add a few video-action demonstrations only where the readout does not transfer.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2612.02020" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2612.02020" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/B8.html">B8</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.03575.html">Cosmos World Foundation Model Platform for Physical AI</a>（2025）</li><li><a href="2601.01528.html">DrivingGen: A Comprehensive Benchmark for Generative Video World Models in Autonomous Driving</a>（2026）</li><li><a href="2506.17103.html">TransDreamerV3: Implanting Transformer In DreamerV3</a>（2025）</li><li><a href="2609.36518.html">LIBERO-MAX: Do Robot Policies Adapt When the World Changes?</a>（2026）</li><li><a href="2612.00190.html">Large Language and Vision-Language Models as World Models: A Survey</a>（2026）</li><li><a href="2612.02234.html">ENACT: Single-Image Human-Scene Interaction Motion from Language via Foundation-Model Orchestration</a>（2026）</li><li><a href="2612.01826.html">Fit-o3: Spatio-Temporally Grounded Action Quality Assessment in Fitness Videos</a>（2026）</li><li><a href="2612.01651.html">World Models on Segmentation Features enable Mask-Guided Planning</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

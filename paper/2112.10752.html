@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>High-Resolution Image Synthesis with Latent Diffusion Models · 调研条目</title><meta name="description" content="High-Resolution Image Synthesis with Latent Diffusion Models">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A3.html">A3</a> / 2112.10752</div>
+<div class="prose"><h1>High-Resolution Image Synthesis with Latent Diffusion Models</h1>
+<div class="dstats"><div class="dstat">年份 <b>2021</b></div><div class="dstat">arXiv <b>2112.10752</b></div></div>
+<p style="color:var(--muted);font-size:14px">Rombach, Robin, Blattmann, Andreas, Lorenz, Dominik, Esser, Patrick, Ommer, Björn</p>
+<div class="note"><b>中文札记：</b>Latent Diffusion 把扩散过程搬到 VAE 潜空间，用交叉注意力注入文本/布局条件，训练与推理成本大幅下降。Stable Diffusion 的直接前身。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">By decomposing the image formation process into a sequential application of denoising autoencoders, diffusion models (DMs) achieve state-of-the-art synthesis results on image data and beyond. Additionally, their formulation allows for a guiding mechanism to control the image generation process without retraining. However, since these models typically operate directly in pixel space, optimization of powerful DMs often consumes hundreds of GPU days and inference is expensive due to sequential evaluations. To enable DM training on limited computational resources while retaining their quality and flexibility, we apply them in the latent space of powerful pretrained autoencoders. In contrast to previous work, training diffusion models on such a representation allows for the first time to reach a near-optimal point between complexity reduction and detail preservation, greatly boosting visual fidelity. By introducing cross-attention layers into the model architecture, we turn diffusion models into powerful and flexible generators for general conditioning inputs such as text or bounding boxes and high-resolution synthesis becomes possible in a convolutional manner. Our latent diffusion models (LDMs) achieve a new state of the art for image inpainting and highly competitive performance on various tasks, including unconditional image generation, semantic scene synthesis, and super-resolution, while significantly reducing computational requirements compared to pixel-based DMs. Code is available at this https URL .</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2112.10752" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A3.html">A3</a></p>
+<h2>同域论文</h2><ul><li><a href="2508.02324.html">Qwen-Image Technical Report</a>（2025）</li><li><a href="2509.23951.html">HunyuanImage 3.0 Technical Report</a>（2025）</li><li><a href="2410.08184.html">Scaling Laws For Diffusion Transformers</a>（2026）</li><li><a href="2611.40678.html">EnLA: Enriching Linear Attention for Diffusion Transformers</a>（2026）</li><li><a href="2611.38712.html">SPECTRA: Source-Preserving Editing with Cross-Scale Transform and Representation Adaptation</a>（2026）</li><li><a href="2611.34929.html">High-Fidelity Image Matting with Pixel-Space Diffusion Transformers</a>（2026）</li><li><a href="2611.32793.html">Back to Raw Motion: Latent-Free Diffusion Transformers for Text-to-Motion and Exact Conditional Generation</a>（2026）</li><li><a href="2611.30844.html">DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

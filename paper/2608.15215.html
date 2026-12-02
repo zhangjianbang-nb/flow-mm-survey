@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Distributional View of Knowledge Distillation · 调研条目</title><meta name="description" content="The Distributional View of Knowledge Distillation">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/A2.html">A2</a> / 2608.15215</div>
+<div class="prose"><h1>The Distributional View of Knowledge Distillation</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2608.15215</b></div></div>
+<p style="color:var(--muted);font-size:14px">Gordei Verbii, Juho Lee</p>
+<div class="note"><b>中文札记：</b>从分布视角重写知识蒸馏：教师不应被表示成单个软化输出，而应表示成一个分布族；指出逐点 KL 对「错误 token 分到多少概率」是盲的。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Token-level knowledge distillation (KD) matches two conditional distributions per position, yet the standard objectives compare them pointwise: a Kullback-Leibler gradient is blind to which wrong token receives probability mass. We develop a distributional view in which the teacher is represented not by a single softened output but by a family of multi-temperature views - marginals of the annealing path of its logits - and the student is trained against a geometry-aware aggregate of these views under an embedding-based ground cost. We formalize the resulting design space (mixtures, log-linear pooling, entropic Wasserstein barycenters, and a debiased Sinkhorn-divergence flagship in hub and path forms), prove an exact collapse result showing log-linear pooling of tempered views is equivalent to a single temperature, and give a multi-marginal Schrodinger-bridge reading that yields falsifiable predictions. On instruction-tuned Pythia pairs, experiments yield three empirical laws: (i) dispersion law - the benefit of multi-temperature aggregation grows monotonically with the effective temperature dispersion of the views, not with their number; (ii) dispersed views unlock the aggregation operator - the barycenter separates from the arithmetic mixture exactly when transport-based aggregation starts to beat averaging; and (iii) two-regime picture governed by the ceiling gap $\Gamma=\mathrm{PPL}_{\mathrm{SFT}}-\mathrm{PPL}_{T}$: when the fine-tuned teacher barely beats a supervised student the gentle transport objective is the best KD loss but no KD beats supervised fine-tuning, whereas at a real ceiling the ranking inverts - and the sign of the fidelity-generalization correlation flips. We argue that &quot;which distillation loss is the best&quot; is not a fixed property of the loss but a function of $\Gamma$.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2608.15215" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2608.15215" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A2.html">A2</a></p>
+<h2>同域论文</h2><ul><li><a href="2506.14603.html">Align Your Flow: Scaling Continuous-Time Flow Map Distillation</a>（2025）</li><li><a href="2505.12674.html">Few-Step Diffusion via Score identity Distillation</a>（2025）</li><li><a href="2511.13019.html">MeanFlow Transformers with Representation Autoencoders</a>（2025）</li><li><a href="2607.16987.html">Twisted Schrödinger Bridge Matching</a>（2026）</li><li><a href="2611.39667.html">Road-Guided Stochastic Interpolants for Refined Trajectory Generation</a>（2026）</li><li><a href="2612.01427.html">DQ-Flow: Depth-Supervised Query Flow Matching for Humanoid Whole-Body Loco-Manipulation</a>（2026）</li><li><a href="2612.00998.html">MRes-PIFM: Physics-Informed Flow Matching for Multi-Resolution Molecular Backmapping</a>（2026）</li><li><a href="2612.00997.html">SpikeFlowVLA: Vision-Language-Action Modeling with Logic-Gated Spiking Flow Matching</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

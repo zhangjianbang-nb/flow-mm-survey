@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A8 天气、气候与物理仿真 · Flow/Diffusion 调研</title><meta name="description" content="把扩散与流放进物理场：集合预报、降尺度、PDE 求解与格点场采样">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="on">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>卷一</h4><a href="A1.html" class=""><span class="num">A1</span>数学与理论基础</a><a href="A2.html" class=""><span class="num">A2</span>流/扩散方法与蒸馏</a><a href="A3.html" class=""><span class="num">A3</span>图像生成与扩散 Transformer</a><a href="A4.html" class=""><span class="num">A4</span>视频生成与世界模型</a><a href="A5.html" class=""><span class="num">A5</span>语音、音频与音视频联合生成</a><a href="A6.html" class=""><span class="num">A6</span>文本流匹配与扩散语言模型</a><a href="A7.html" class=""><span class="num">A7</span>分子、蛋白与材料生成</a><a href="A8.html" class="on"><span class="num">A8</span>天气、气候与物理仿真</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../vol1.html">卷一</a> / A8</div>
+<div class="prose"><h1>天气、气候与物理仿真</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Weather, Climate and Physical Simulation</div>
+<p style="color:var(--muted);font-size:17px">把扩散与流放进物理场：集合预报、降尺度、PDE 求解与格点场采样</p>
+<div class="dstats"><div class="dstat">论文 <b>68</b></div><div class="dstat">年份 <b>2019–2026</b></div><div class="dstat">2025+ <b>62</b></div><div class="dstat">冷热 <b>2026 年的天气生成主线是「评分规则驱动」：CRPS 直接进训练目标、蒸馏把集合采样压成一步、物理约束开始被写进流匹配。</b></div></div><p>物理场的生成与自然图像不同：变量有单位、场要满足守恒律、评价要看集合概率而非单张图。扩散模型在这里的第一次成功来自格点场论——2019 年 Flow-based generative models 用流模型做马尔可夫链蒙特卡洛，2020 年 Boltzmann Generators 用归一化流采样平衡态，它们证明「生成模型可以当物理采样器」。</p>
+<p>高能物理一侧，CaloDiffusion 用扩散生成量能器簇射，Timewarp 用扩散做李-普里查德时间积分；这些工作把「物理仿真」变成「条件生成」，用生成模型替代昂贵的数值模拟。</p>
+<p>天气预报是最大的应用场。GenCast 用扩散做 15 天集合预报，在 CRPS 与极端事件指标上超过 ENS；CorrDiff 用残差扩散做公里级降尺度；2026 年的 Physics-Guided Flow-Map Matching 把流映射匹配用到降水临近预报，处理混沌动力学与重尾强度。</p>
+<p>2026 年的方法论转向是「评分规则进损失」。Proper Scoring Rule-based Diffusion 直接用 CRPS 训练单步集合成员；Just Weather Scoring 用分布扩散做端到端临近预报；Diffusion Distillation for Efficient Weather Ensembles 把多步教师蒸成一步学生，用能量距离对齐。这些工作共同回答「生成模型怎样才算预报得好」。</p>
+<p>气候降尺度一侧，研究开始追问「生成场是否守恒」。Towards Physics-Constrained Rectified Flow 检验扩散/流模型生成的锐利场是否破坏粗分辨率输入的守恒律，并提出物理约束的 rectified flow；Assessing Diffusion and Rectified Flow 则在加那利群岛做系统性对比，指出经典深度学习降尺度容易过度平滑。</p>
+<p>PDE 求解是另一条线：PhysDial 把预训练视频模型适配到变化物理条件下的 PDE 仿真；PING 用物理信息图网络做平流-扩散；PSTO 用 PDE 结构的传输算子做多尺度对流-扩散-反应；TB-Transolver 用时间捆绑做长时程并行 rollout。它们的共同目标是「用生成模型替代数值求解器」。</p>
+<p>读这一域要抓住「评价」这根线：天气用 CRPS/ACC/极端事件指标，物理用能量守恒/分布距离，PDE 用轨迹误差/长期稳定性。不同子域的「好」定义不同，跨域比较要先对齐口径。</p><div class="formula">$$\mathrm{CRPS}(F,y)=\int_{-\infty}^{\infty}\big(F(z)-\mathbb{1}[z\ge y]\big)^2\,dz$$<div class="cap">连续排序概率评分（CRPS）：衡量预报分布 F 与观测 y 的差距，越小越好。它是概率天气预报的核心指标，2026 年多篇工作直接把它写进扩散训练目标。</div></div><h2>物理场的生成式采样</h2><p>格点场论的流模型 MCMC、Boltzmann 采样、量能器簇射、时间积分。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/1904.12072.html">Flow-based generative models for Markov chain Monte Carlo in lattice field theory</a></div>
+<div class="meta"><span class="yr">2019</span> <a href="https://arxiv.org/abs/1904.12072" target="_blank" rel="noopener">arXiv:1904.12072</a></div>
+<p class="note">用流模型（归一化流）做格点场论的马尔可夫链蒙特卡洛：学习玻尔兹曼分布的映射，再在潜空间做独立采样；是「生成模型当物理采样器」的早期证明。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/1812.01729.html">Boltzmann Generators -- Sampling Equilibrium States of Many-Body Systems with Deep Learning</a></div>
+<div class="meta"><span class="yr">2019</span> <a href="https://arxiv.org/abs/1812.01729" target="_blank" rel="noopener">arXiv:1812.01729</a></div>
+<p class="note">Boltzmann Generators 用可逆网络学习平衡态分布，并用「能量重加权」修正模型偏差；为分子与统计物理的生成采样建立范式。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2308.03876.html">Denoising diffusion models with geometry adaptation for high fidelity calorimeter simulation</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2308.03876" target="_blank" rel="noopener">arXiv:2308.03876</a></div>
+<p class="note">CaloDiffusion 用扩散生成量能器簇射：以入射粒子能量/角度为条件，生成高维能量沉积；用于高能物理的快速模拟。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2302.01170.html">Timewarp: Transferable Acceleration of Molecular Dynamics by Learning Time-Coarsened Dynamics</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2302.01170" target="_blank" rel="noopener">arXiv:2302.01170</a></div>
+<p class="note">Timewarp 用扩散做李-普里查德时间积分，把「时间步进」写成条件生成；在流体与气候模拟上验证长期稳定性。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>集合天气预报</h2><p>GenCast、CorrDiff、流映射临近预报、CRPS 训练、一步蒸馏、稀疏站网。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2312.15796.html">GenCast: Diffusion-based ensemble forecasting for medium-range weather</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2312.15796" target="_blank" rel="noopener">arXiv:2312.15796</a></div>
+<p class="note">GenCast 用扩散做 15 天集合预报，在 CRPS 与极端事件指标上超过业务集合预报 ENS；是「生成式天气预报」的里程碑。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2309.15214.html">Residual Corrective Diffusion Modeling for Km-scale Atmospheric Downscaling</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2309.15214" target="_blank" rel="noopener">arXiv:2309.15214</a></div>
+<p class="note">CorrDiff 用残差扩散做公里级大气降尺度：以粗分辨率场为条件生成高分辨率残差，兼顾锐利度与物理一致性。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2609.37487.html">Physics-Guided Flow-Map Matching for Precipitation Nowcasting</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.37487" target="_blank" rel="noopener">arXiv:2609.37487</a></div>
+<p class="note">Physics-Guided Flow-Map Matching 把流映射匹配用于降水临近预报，针对混沌动力学、重尾强度与稀有极端事件设计物理引导。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.12189.html">Just Weather Scoring: Efficient End-to-end Nowcasting with Distributional Diffusion</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.12189" target="_blank" rel="noopener">arXiv:2610.12189</a></div>
+<p class="note">Just Weather Scoring 用分布扩散做端到端临近预报，去掉单独训练的压缩/确定性组件，并用评分规则直接优化。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2609.38632.html">Proper Scoring Rule-based Diffusion for Probabilistic Weather Forecasting</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.38632" target="_blank" rel="noopener">arXiv:2609.38632</a></div>
+<p class="note">用 CRPS 训练单步集合成员：每个成员一次前向出结果，避免迭代采样；指出仅靠预报上下文学分布会低估不确定性。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2608.27728.html">Diffusion Distillation for Efficient Weather Ensembles</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2608.27728" target="_blank" rel="noopener">arXiv:2608.27728</a></div>
+<p class="note">用监督式能量距离蒸馏把多步天气扩散教师压成一步学生，在保持集合技巧的同时把采样成本降一个量级。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2609.22217.html">UniGIO: Unified Generative Global In-situ Weather Modeling from Spatiotemporal Incomplete Observations</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.22217" target="_blank" rel="noopener">arXiv:2609.22217</a></div>
+<p class="note">UniGIO 从稀疏站点观测做全球地面天气建模：处理时空不完整观测，补足卫星格点数据难以覆盖的局地瞬变。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>气候降尺度与观测填补</h2><p>系统对比、物理约束 rectified flow、因子相关扩散、雷达盲区填补。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2611.34967.html">Assessing Diffusion and Rectified Flow Models for Multivariate Statistical Climate Downscaling in the Canary Islands</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.34967" target="_blank" rel="noopener">arXiv:2611.34967</a></div>
+<p class="note">在加那利群岛系统对比扩散与 rectified flow 的多变量统计降尺度，指出经典深度学习降尺度容易过度平滑、生成模型更锐利但需检验守恒。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.22283.html">Towards Physics-Constrained Rectified Flow for Climate Downscaling: What Projections Can Certify?</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.22283" target="_blank" rel="noopener">arXiv:2611.22283</a></div>
+<p class="note">提出物理约束 rectified flow（PC-RF），检验生成场是否破坏粗输入的质量/能量守恒，并讨论「投影能证明什么」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.06166.html">FaCoDiff: Factor-Correlated Diffusion for Multivariate Probabilistic Forecasting</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.06166" target="_blank" rel="noopener">arXiv:2611.06166</a></div>
+<p class="note">FaCoDiff 用因子相关扩散做多变量概率预报：在控制边际噪声尺度的同时建模跨变量依赖，避免稠密协方差的开销。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.04768.html">RadarFill: Observation-Constrained Gap Filling of Systematic Blind Zones in 3-D Weather Radar Reflectivity Mosaics</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.04768" target="_blank" rel="noopener">arXiv:2611.04768</a></div>
+<p class="note">RadarFill 用观测约束的条件扩散填补 3D 雷达反射率的系统性盲区（低空），在没有完整真值的情况下做物理合理的补全。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>PDE 与物理仿真</h2><p>视频模型适配 PDE、物理信息图网络、PDE 结构算子、长时程并行 rollout、站网 PDE。</p><div class="papers"><div class="paper ">
+<div class="pt"><a href="../paper/2611.23498.html">PhysDial: Adapting Pretrained Video Models for PDE Simulation under Changing Physical Conditions</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.23498" target="_blank" rel="noopener">arXiv:2611.23498</a></div>
+<p class="note">PhysDial 把预训练视频模型适配到「物理条件变化」下的 PDE 仿真，并用反事实测试衡量模型对条件变化的响应距离。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2610.18280.html">PING: physics informed graph neural network for advection-diffusion processes with applications to solar power forecasting</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2610.18280" target="_blank" rel="noopener">arXiv:2610.18280</a></div>
+<p class="note">PING 用物理信息图神经网络建模平流-扩散过程，应用于太阳能功率预报中的云运动预测。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.25607.html">PSTO: A PDE-structured transport operator with shared implicit updates for multiscale CDR systems</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.25607" target="_blank" rel="noopener">arXiv:2611.25607</a></div>
+<p class="note">PSTO 用 PDE 结构的传输算子 + 共享隐式更新求解多尺度对流-扩散-反应系统，减少对耦合训练数据的依赖。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2611.04063.html">TB-Transolver: Parallelized and Coherent Long-Horizon Rollouts via Temporal Bundling for Time-Dependent PDEs</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.04063" target="_blank" rel="noopener">arXiv:2611.04063</a></div>
+<p class="note">TB-Transolver 用时间捆绑（temporal bundling）做长时程并行 rollout，缓解自回归 PDE 求解的误差累积与串行开销。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper ">
+<div class="pt"><a href="../paper/2609.22123.html">StationPDE: Station-Oriented Surface PDE Learning for Multi-Station Multivariate Weather Forecasting</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.22123" target="_blank" rel="noopener">arXiv:2609.22123</a></div>
+<p class="note">StationPDE 把多站多变量天气预报写成「站点导向的表面 PDE 学习」，在统计依赖之外加入显式物理结构。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>WeatherBench 2</td><td>全球天气预报的标准基准：RMSE、ACC、CRPS 与极端事件指标。</td></tr><tr><td>ENS / 业务集合对比</td><td>GenCast 一脉与欧洲中期天气预报中心集合预报的对比口径。</td></tr><tr><td>PDEBench / 长期 rollout 误差</td><td>PDE 求解的轨迹误差、守恒量与长期稳定性。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/1812.01729.html">Boltzmann Generators -- Sampling Equilibrium States of Many-Body Systems with Deep Learning</a>、<a href="../paper/2312.15796.html">GenCast: Diffusion-based ensemble forecasting for medium-range weather</a>、<a href="../paper/2309.15214.html">Residual Corrective Diffusion Modeling for Km-scale Atmospheric Downscaling</a></li><li><strong>进阶</strong>：<a href="../paper/2609.38632.html">Proper Scoring Rule-based Diffusion for Probabilistic Weather Forecasting</a>、<a href="../paper/2611.22283.html">Towards Physics-Constrained Rectified Flow for Climate Downscaling: What Projections Can Certify?</a>、<a href="../paper/2611.23498.html">PhysDial: Adapting Pretrained Video Models for PDE Simulation under Changing Physical Conditions</a></li><li><strong>前沿</strong>：<a href="../paper/2609.37487.html">Physics-Guided Flow-Map Matching for Precipitation Nowcasting</a>、<a href="../paper/2608.27728.html">Diffusion Distillation for Efficient Weather Ensembles</a>、<a href="../paper/2611.04063.html">TB-Transolver: Parallelized and Coherent Long-Horizon Rollouts via Temporal Bundling for Time-Dependent PDEs</a></li></ul><h2>趋势判断</h2><p>物理约束与生成锐利度存在张力：约束越强越平滑，越平滑越不像真实极端事件。</p>
+<p>CRPS 训练的计算成本高：需要多个集合成员或解析近似，规模化到高分辨率仍是问题。</p>
+<p>PDE 生成的长期稳定性缺乏理论：多数工作只报短期误差，rollout 数百步后的漂移很少系统研究。</p>
+<p>跨域迁移未验证：天气模型能否直接用于气候尺度（几十年）仍是开放问题。</p></div><div class="pager"><a href="A7.html">← A7 分子、蛋白与材料生成</a><a href="B1.html">B1 多模态基础模型与统一理解生成 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

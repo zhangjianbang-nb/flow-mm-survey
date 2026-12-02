@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models · 调研条目</title><meta name="description" content="An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/T3.html">T3</a> / 2403.06764</div>
+<div class="prose"><h1>An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models</h1>
+<div class="dstats"><div class="dstat">年份 <b>2024</b></div><div class="dstat">arXiv <b>2403.06764</b></div></div>
+<p style="color:var(--muted);font-size:14px">Chen, Liang, Zhao, Haozhe, Liu, Tianyu, Bai, Shuai, Lin, Junyang, Zhou, Chang, Chang, Baobao</p>
+<div class="note"><b>中文札记：</b>FastV 发现深层图像 token 的信息量骤降，可在第 2 层后剪掉一半以上而不掉点；是视觉 token 剪枝的起点。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">In this study, we identify the inefficient attention phenomena in Large Vision-Language Models (LVLMs), notably within prominent models like LLaVA-1.5, QwenVL-Chat and Video-LLaVA. We find out that the attention computation over visual tokens is of extreme inefficiency in the deep layers of popular LVLMs, suggesting a need for a sparser approach compared to textual data handling. To this end, we introduce FastV, a versatile plug-and-play method designed to optimize computational efficiency by learning adaptive attention patterns in early layers and pruning visual tokens in subsequent ones. Our evaluations demonstrate FastV&#x27;s ability to dramatically reduce computational costs (e.g., a 45 reduction in FLOPs for LLaVA-1.5-13B) without sacrificing performance in a wide range of image and video understanding tasks. The computational efficiency and performance trade-off of FastV are highly customizable and pareto-efficient. It can compress the FLOPs of a 13B-parameter model to achieve a lower budget than that of a 7B-parameter model, while still maintaining superior performance. We believe FastV has practical values for deployment of LVLMs in edge devices and commercial models. Code is released at this https URL.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2403.06764" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2403.06764" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/T3.html">T3</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.03895.html">LLaVA-Mini: Efficient Image and Video Large Multimodal Models with One Vision Token</a>（2025）</li><li><a href="2606.11155.html">Mean Flow Distillation: Robust and Stable Distillation for Flow Matching Models</a>（2026）</li><li><a href="2509.15704.html">Pyramid Token Pruning for High-Resolution Large Vision-Language Models via Region, Token, and Instruction-Guided Importance</a>（2025）</li><li><a href="2511.13019.html">MeanFlow Transformers with Representation Autoencoders</a>（2025）</li><li><a href="2601.01513.html">FastV-RAG: Towards Fast and Fine-Grained Video QA with Retrieval-Augmented Generation</a>（2026）</li><li><a href="2610.39889.html">sDMD: Sinkhorn Distribution Matching Distillation</a>（2026）</li><li><a href="2412.04467.html">VisionZip: Longer is Better but Not Necessary in Vision Language Models</a>（2026）</li><li><a href="2610.37503.html">ALADDIN: Adversarial Latent Diffusion Distillation for One-Step Identity Swapping</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

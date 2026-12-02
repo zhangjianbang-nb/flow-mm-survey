@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowStride: Few-Step Flow Matching Policies for Distilling Multi-Gait Humanoid Locomotion · 调研条目</title><meta name="description" content="FlowStride: Few-Step Flow Matching Policies for Distilling Multi-Gait Humanoid Locomotion">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="crumbs"><a href="../index.html">首页</a> / <a href="../dom/T3.html">T3</a> / 2611.41600</div>
+<div class="prose"><h1>FlowStride: Few-Step Flow Matching Policies for Distilling Multi-Gait Humanoid Locomotion</h1>
+<div class="dstats"><div class="dstat">年份 <b>2026</b></div><div class="dstat">arXiv <b>2611.41600</b></div></div>
+<p style="color:var(--muted);font-size:14px">Savio Williams, Siddhanth Ramesh, Daan Visser</p>
+<div class="note"><b>中文札记：</b>FlowStride 把多个步态控制器蒸馏成一个少步流匹配策略；处理「同一观测对应多种步态」的多模态动作分布。</div>
+<h2>摘要</h2><p style="color:#b6c2cd;font-size:14.5px">Humanoid robots often come with several locomotion controllers, and distilling them offline into a single policy is attractive. The pooled data are multimodal, however, because different experts respond to the same observation with different gaits. Diffusion policies can represent this multimodality, but they need tens of sequential network evaluations per control step, and their stochastic sampling can switch gaits from one step to the next. We present FlowStride, a conditional flow-matching policy for bipedal locomotion that maps a proprioceptive history to short chunks of joint-position targets with a few Euler steps of a deterministic ODE. Its velocity field is parameterised through a denoiser, and a warm-started receding-horizon variant reuses the shifted previous chunk. We prove three properties. A single cold-start Euler step collapses to behaviour cloning. With fixed noise the policy is a Lipschitz feedback law, whereas fresh-noise samplers have an action-jitter floor. The distributional error of warm-starting is bounded in Wasserstein distance. We evaluate on a multi-gait distillation task on the Unitree G1 in MuJoCo, in which a fast and a slow gait expert are pooled into 500,000 offline samples without the signal that distinguishes them. With four network evaluations(14.6x fewer floating-point operations than a 60-step DDPM policy), FlowStride walks in all flat-ground episodes, including at held-out and extrapolated speeds. It tracks velocity best among the learned policies, reproduces both gaits, and switches gait 3.1x less often within an episode than DDPM. Behaviour cloning falls in 18% of the episodes and collapses mostly onto one gait. Under severe unseen perturbations, all distilled policies fail where the experts partially succeed, a limitation we analyse.</p>
+<h2>链接</h2><ul><li><a href="https://arxiv.org/abs/2611.41600" target="_blank" rel="noopener">arXiv 摘要页</a></li><li><a href="https://arxiv.org/pdf/2611.41600" target="_blank" rel="noopener">PDF</a></li></ul>
+<h2>所属领域</h2><p><a class="tag" href="../dom/A2.html">A2</a> <a class="tag" href="../dom/T3.html">T3</a></p>
+<h2>同域论文</h2><ul><li><a href="2501.03895.html">LLaVA-Mini: Efficient Image and Video Large Multimodal Models with One Vision Token</a>（2025）</li><li><a href="2506.14603.html">Align Your Flow: Scaling Continuous-Time Flow Map Distillation</a>（2025）</li><li><a href="2505.12674.html">Few-Step Diffusion via Score identity Distillation</a>（2025）</li><li><a href="2606.11155.html">Mean Flow Distillation: Robust and Stable Distillation for Flow Matching Models</a>（2026）</li><li><a href="2509.15704.html">Pyramid Token Pruning for High-Resolution Large Vision-Language Models via Region, Token, and Instruction-Guided Importance</a>（2025）</li><li><a href="2511.13019.html">MeanFlow Transformers with Representation Autoencoders</a>（2025）</li><li><a href="2607.16987.html">Twisted Schrödinger Bridge Matching</a>（2026）</li><li><a href="2601.01513.html">FastV-RAG: Towards Fast and Fine-Grained Video QA with Retrieval-Augmented Generation</a>（2026）</li></ul>
+</div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>

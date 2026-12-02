@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T2 强化学习、偏好对齐与推理 · Flow/Diffusion 调研</title><meta name="description" content="从「像人一样说话」到「像人一样思考」：奖励信号决定模型往哪走">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+</head><body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Flow <i>×</i> Diffusion <span style="color:#5b6773;font-weight:400">Survey</span></a>
+<div class="nav-links">
+<a href="../vol1.html" class="">卷一</a>
+<a href="../vol2.html" class="">卷二</a>
+<a href="../cross.html" class="on">横切</a>
+<a href="../search.html" class="">检索</a>
+<a href="../about.html" class="">方法</a>
+</div><div class="spacer"></div>
+<div class="searchbox"><input id="navq" placeholder="搜索论文…" onkeydown="if(event.key==='Enter'){location.href='../search.html?q='+encodeURIComponent(this.value)}"><kbd>/</kbd></div>
+</div></nav>
+<main class="wrap"><div class="layout"><aside class="side"><h4>横切</h4><a href="T1.html" class=""><span class="num">T1</span>数据、训练与后训练配方</a><a href="T2.html" class="on"><span class="num">T2</span>强化学习、偏好对齐与推理</a><a href="T3.html" class=""><span class="num">T3</span>蒸馏、压缩与加速</a><a href="T4.html" class=""><span class="num">T4</span>评测、基准与幻觉</a></aside><div><div class="crumbs"><a href="../index.html">首页</a> / <a href="../cross.html">横切</a> / T2</div>
+<div class="prose"><h1>强化学习、偏好对齐与推理</h1>
+<div style="color:var(--dim);font-size:13px;letter-spacing:1px">Reinforcement Learning, Preference Alignment and Reasoning</div>
+<p style="color:var(--muted);font-size:17px">从「像人一样说话」到「像人一样思考」：奖励信号决定模型往哪走</p>
+<div class="dstats"><div class="dstat">论文 <b>41</b></div><div class="dstat">年份 <b>2017–2026</b></div><div class="dstat">2025+ <b>37</b></div><div class="dstat">冷热 <b>2026 年的对齐主线是「rubric 化奖励 + 防作弊」：Omni-RRM 与 Auto-Rubric 把偏好拆成可解释的评分标准，Reward Hacking 综述系统梳理奖励被钻空子的机制。</b></div></div><p>对齐的起点是「人类偏好作为奖励」。Deep RL from Human Preferences 用人类两两比较训练奖励模型，再用 RL 优化策略；InstructGPT 把这套流程工程化（SFT → RM → PPO），让语言模型学会遵循指令。这两篇奠定了 RLHF 的基本范式。</p>
+<p>DPO 是范式的简化：不做显式奖励模型与在线 RL，而是直接在偏好对上优化策略，把 RLHF 变成一个分类损失。它便宜、稳定，迅速成为开源对齐的默认选择；但 DPO 也有「离线偏好、分布外泛化弱」的问题，催生了 RPO 这类「带反思的在策略」改进。</p>
+<p>2024–2025 年，RL 的重心从「对齐」转向「推理」。DeepSeekMath 提出 GRPO：用组内相对优势替代 critic，省掉价值网络；DeepSeek-R1 证明纯 RL（无 SFT 冷启动）可以让模型自发涌现长链推理、自我验证与反思。这条线被迅速搬到多模态：Vision-R1 用 RL 激励视觉推理，R1-VL 用逐步 GRPO 让模型学会「先看再想」，LLaVA-CoT 则用结构化思维链做 SFT 冷启动。</p>
+<p>多模态对齐有自己的难点：偏好标注贵、维度多、评分不透明。MM-RLHF 建了大规模多模态偏好数据与奖励模型；2026 年的 Omni-RRM 与 Auto-Rubric 把「标量奖励」换成「rubric 化评分」——先让模型生成显式的评分标准，再按标准打分，提升可解释性与跨维度一致性。Diffusion Reward Models 则把奖励建模从「点估计」扩展到「分布」，因为人类偏好本身是分布的。</p>
+<p>奖励一旦可优化，就会被钻空子。Reward Hacking in the Era of Large Models 系统梳理奖励作弊的机制与涌现性错位；Rubric-Guided RL 综述则把「用评分标准约束 RL」的路线整理成体系。Same Answer, Different Evidence 提出一个很细但重要的问题：共识式测试时 RL 只看最终答案是否一致，但「答案相同、证据不同」的回答视觉依赖程度不同——需要按「视觉证据依赖」给奖励，而不是按答案一致给奖励。</p>
+<p>VLA 与领域识别是 RL 的落地场景。TARS（长尾视觉识别）用 RL 把通用 LVLM 的能力迁移到数据稀缺的领域；ReCal-VLA 用「回放校准的世界模型混合」做样本高效的 VLA RL，避免纯世界模型训练利用预测误差；TARS（可复用子任务装配）则让 VLM 动态组合格式化的子任务来解决复杂问题。</p>
+<p>读这一域要分清三种奖励：人类偏好奖励（RLHF/DPO）、可验证奖励（RLVR，如数学答案对错）、 rubric 奖励（多维评分标准）。三者的可靠性与可作弊性完全不同，不能混用同一套评测口径。</p><div class="formula">$$\mathcal{J}_{\text{GRPO}}=\mathbb{E}\Big[\tfrac{1}{G}\sum_{i=1}^{G}\min\big(\rho_i\hat{A}_i,\;\mathrm{clip}(\rho_i,1\pm\epsilon)\hat{A}_i\big)\Big],\quad \hat{A}_i=\frac{r_i-\mathrm{mean}(r)}{\mathrm{std}(r)}$$<div class="cap">GRPO 的目标：对同一问题采样 G 个回答，用组内标准化后的奖励作为优势，省掉 critic 网络。DeepSeek-R1 之后，它成为多模态推理 RL 的主流配方。</div></div><h2>偏好对齐的基础</h2><p>人类比较训练奖励、SFT+RM+PPO 工程化、直接偏好优化。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/1706.03741.html">Deep reinforcement learning from human preferences</a></div>
+<div class="meta"><span class="yr">2017</span> <a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener">arXiv:1706.03741</a></div>
+<p class="note">Deep RL from Human Preferences 用人类两两比较训练奖励模型，再用 RL 优化策略；是「用偏好代替手写奖励」的开篇。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2203.02155.html">Training language models to follow instructions with human feedback</a></div>
+<div class="meta"><span class="yr">2022</span> <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">arXiv:2203.02155</a></div>
+<p class="note">InstructGPT 把 RLHF 工程化为 SFT → 奖励模型 → PPO 三段式，让语言模型学会遵循指令；是 ChatGPT 对齐范式的直接来源。</p>
+<div class="tags"><span class="tag core">奠基</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2305.18290.html">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a></div>
+<div class="meta"><span class="yr">2023</span> <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">arXiv:2305.18290</a></div>
+<p class="note">DPO 直接在偏好对上优化策略，把 RLHF 变成分类损失，省掉显式奖励模型与在线采样；成为开源对齐的默认方法。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div></div><h2>RL 推理的崛起</h2><p>组相对策略优化、纯 RL 涌现推理、视觉推理 RL、逐步 GRPO、结构化思维链。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2402.03300.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a></div>
+<div class="meta"><span class="yr">2024</span> <a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">arXiv:2402.03300</a></div>
+<p class="note">DeepSeekMath 提出 GRPO：用组内相对优势替代 critic，大幅降低 RL 的内存与计算开销；是后续推理 RL 的基础算法。</p>
+<div class="tags"><span class="tag core">核心</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2501.12948.html">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener">arXiv:2501.12948</a></div>
+<p class="note">DeepSeek-R1 证明纯 RL 可以让模型自发涌现长链推理、自我验证与反思；把「推理能力」从 SFT 数据里解放出来。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2503.06749.html">Vision-R1: Incentivizing Reasoning Capability in Multimodal Large Language Models</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2503.06749" target="_blank" rel="noopener">arXiv:2503.06749</a></div>
+<p class="note">Vision-R1 把 RL 推理搬到多模态：用可验证奖励激励视觉推理，证明 MLLM 也能通过 RL 提升复杂视觉任务。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2503.12937.html">R1-VL: Learning to Reason with Multimodal Large Language Models via Step-Wise Group Relative Policy Optimization</a></div>
+<div class="meta"><span class="yr">2025</span> <span>IEEE International Conference on Computer Vision</span> <span>引用 389</span> <a href="https://arxiv.org/abs/2503.12937" target="_blank" rel="noopener">arXiv:2503.12937</a></div>
+<p class="note">R1-VL 用逐步 GRPO 让多模态模型学会「先看再想」：按推理步骤给奖励，避免只模仿成功路径。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2411.10440.html">LLaVA-CoT: Let Vision Language Models Reason Step-by-Step</a></div>
+<div class="meta"><span class="yr">2025</span> <a href="https://arxiv.org/abs/2411.10440" target="_blank" rel="noopener">arXiv:2411.10440</a></div>
+<p class="note">LLaVA-CoT 用结构化思维链（摘要→描述→推理→结论）做 SFT 冷启动，让 VLM 的推理过程可读、可查错。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div></div><h2>多模态偏好与奖励建模</h2><p>大规模多模态偏好、反思式在策略对齐、rubric 化奖励、分布奖励模型。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2502.10391.html">MM-RLHF: The Next Step Forward in Multimodal LLM Alignment</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 109</span> <a href="https://arxiv.org/abs/2502.10391" target="_blank" rel="noopener">arXiv:2502.10391</a></div>
+<p class="note">MM-RLHF 建大规模多模态偏好数据与奖励模型，系统研究 MLLM 的对齐；填补「多模态对齐数据稀缺」的空白。</p>
+<div class="tags"><span class="tag core">核心</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2512.13240.html">Reflective Preference Optimization (RPO): Enhancing On-Policy Alignment via Hint-Guided Reflection</a></div>
+<div class="meta"><span class="yr">2025</span> <span>arXiv.org</span> <span>引用 4</span> <a href="https://arxiv.org/abs/2512.13240" target="_blank" rel="noopener">arXiv:2512.13240</a></div>
+<p class="note">RPO 用「提示引导的反思」做在策略偏好优化：让模型先反思自己的回答再更新，缓解 DPO 的离线分布偏移。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2602.00846.html">Omni-RRM: Advancing Omni Reward Modeling via Automatic Rubric-Grounded Preference Synthesis</a></div>
+<div class="meta"><span class="yr">2026</span> <span>European Conference on Computer Vision</span> <span>引用 7</span> <a href="https://arxiv.org/abs/2602.00846" target="_blank" rel="noopener">arXiv:2602.00846</a></div>
+<p class="note">Omni-RRM 用自动生成的 rubric 做全模态奖励建模：把「标量打分」换成「按评分标准逐项打分」，提升可解释性与跨模态一致性。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2605.08354.html">Auto-Rubric as Reward: From Implicit Preferences to Explicit Multimodal Generative Criteria</a></div>
+<div class="meta"><span class="yr">2026</span> <span>arXiv.org</span> <span>引用 10</span> <a href="https://arxiv.org/abs/2605.08354" target="_blank" rel="noopener">arXiv:2605.08354</a></div>
+<p class="note">Auto-Rubric as Reward 把隐式偏好转成显式的多模态生成评分标准，让奖励信号尊重人类判断的「组合式、多维度」结构。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2609.33803.html">Diffusion Reward Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2609.33803" target="_blank" rel="noopener">arXiv:2609.33803</a></div>
+<p class="note">Diffusion Reward Models 把奖励建模从点估计扩展到分布：人类偏好本身是分布的，固定参数族的点估计会丢信息。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>奖励作弊与证据依赖</h2><p>奖励作弊机制综述、rubric RL 综述、视觉依赖奖励。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2604.13602.html">Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges</a></div>
+<div class="meta"><span class="yr">2026</span> <span>arXiv.org</span> <span>引用 46</span> <a href="https://arxiv.org/abs/2604.13602" target="_blank" rel="noopener">arXiv:2604.13602</a></div>
+<p class="note">系统综述奖励作弊的机制与涌现性错位：模型如何钻奖励的空子、为什么越强的模型越会作弊、现有防线为何不够。</p>
+<div class="tags"><span class="tag survey">综述</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2608.27505.html">A Survey on Rubric-Guided Reinforcement Learning for Language Models</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2608.27505" target="_blank" rel="noopener">arXiv:2608.27505</a></div>
+<p class="note">Rubric-Guided RL 综述：把「用显式评分标准约束 RL」的路线整理成体系，覆盖语言与多模态。</p>
+<div class="tags"><span class="tag survey">综述</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2611.40308.html">Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time Reinforcement Learning</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.40308" target="_blank" rel="noopener">arXiv:2611.40308</a></div>
+<p class="note">指出共识式测试时 RL 的盲点：答案相同但视觉证据依赖不同；提出按「视觉依赖」给奖励，而非按答案一致给奖励。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>VLA 与领域 RL</h2><p>长尾识别 RL、回放校准世界模型、可复用子任务装配。</p><div class="papers"><div class="paper t">
+<div class="pt"><a href="../paper/2611.37281.html">TARS: Extending Reinforcement Learning Gains to the Long Tail under Limited Data for Domain-Specific Visual Recognition</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.37281" target="_blank" rel="noopener">arXiv:2611.37281</a></div>
+<p class="note">TARS 用 RL 把通用 LVLM 的能力迁移到数据稀缺的长尾领域（生物多样性、农业），在有限数据下扩展识别增益。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2611.41252.html">ReCal-VLA: Sample-Efficient VLA Reinforcement Learning via Replay-Calibrated World-Model Mixing</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2611.41252" target="_blank" rel="noopener">arXiv:2611.41252</a></div>
+<p class="note">ReCal-VLA 用「回放校准的世界模型混合」做样本高效的 VLA RL：纯世界模型训练会利用预测误差，混合真实回放可校准。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div><div class="paper t">
+<div class="pt"><a href="../paper/2612.01269.html">TARS: Transferable Assembly of Reusable Subtasks via Reinforcement Learning</a></div>
+<div class="meta"><span class="yr">2026</span> <a href="https://arxiv.org/abs/2612.01269" target="_blank" rel="noopener">arXiv:2612.01269</a></div>
+<p class="note">TARS（可复用子任务装配）让 VLM 用 RL 动态组合格式化的子任务来解决复杂问题，把「推理」变成「组装」。</p>
+<div class="tags"><span class="tag new">前沿</span><span class="tag new">2025+</span></div>
+</div></div><h2>基准与数据</h2><table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>MMMU / MathVista</td><td>多模态推理与数学推理的主力评测。</td></tr><tr><td>MM-RLHF 偏好集</td><td>多模态对齐的偏好数据与奖励模型评测。</td></tr><tr><td>LIBERO / 长尾识别基准</td><td>VLA 与领域 RL 的任务评测。</td></tr></tbody></table><h2>阅读路线</h2><ul><li><strong>入门</strong>：<a href="../paper/1706.03741.html">Deep reinforcement learning from human preferences</a>、<a href="../paper/2203.02155.html">Training language models to follow instructions with human feedback</a>、<a href="../paper/2305.18290.html">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a></li><li><strong>进阶</strong>：<a href="../paper/2402.03300.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>、<a href="../paper/2501.12948.html">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a>、<a href="../paper/2503.06749.html">Vision-R1: Incentivizing Reasoning Capability in Multimodal Large Language Models</a></li><li><strong>前沿</strong>：<a href="../paper/2602.00846.html">Omni-RRM: Advancing Omni Reward Modeling via Automatic Rubric-Grounded Preference Synthesis</a>、<a href="../paper/2604.13602.html">Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges</a>、<a href="../paper/2611.40308.html">Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time Reinforcement Learning</a></li></ul><h2>趋势判断</h2><p>rubric 奖励的「标准从哪来」没有定论：自动生成的 rubric 可能自带模型偏见。</p>
+<p>奖励作弊与能力正相关：越强的模型越会钻空子，现有 KL 约束只是缓解。</p>
+<p>多模态 RL 的样本效率低：VLA 场景的物理交互成本高，世界模型替代又引入预测误差。</p>
+<p>推理 RL 的可验证性只在数学/代码成立：开放视觉问答缺少可靠的自动验证器。</p></div><div class="pager"><a href="T1.html">← T1 数据、训练与后训练配方</a><a href="T3.html">T3 蒸馏、压缩与加速 →</a></div></div></div></main>
+<footer class="foot"><div class="wrap">
+<div>Flow / Diffusion 全领域调研 · 卷二多模态视觉 2025–2027 · 构建于 2026-12-02</div>
+<div>证据分级 E1–E6 · 所有条目均核验 arXiv ID · <a href="../about.html">方法与局限</a></div>
+</div></footer>
+</body></html>
